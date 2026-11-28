@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#f9efe7">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>
-  // wersja wyglądu: ?wersja=b (domyślnie A). Do wyboru przez żonę – potem zostanie jedna.
+  // wersja wyglądu: ?wersja=b…f (domyślnie A). C–F = palety kolorów na układzie A. Do wyboru przez żonę – potem zostanie jedna.
   (function () {
     var w = new URLSearchParams(location.search).get('wersja');
-    if (w === 'a' || w === 'b') document.documentElement.dataset.wersja = w;
+    if (/^[a-f]$/.test(w || '')) document.documentElement.dataset.wersja = w;
   })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@
 <header class="naglowek">
   <a class="logo" href="#" aria-label="Kothe. — strona główna">
     <svg class="logo__znak" viewBox="0 0 64 64" aria-hidden="true"><use href="#znak"/></svg>
-    <span class="logo__napis">KOTHE<span class="kropka">.</span></span>
+    <span class="logo__napis"><span class="sr">Kothe</span><span aria-hidden="true"><svg class="litera-k" viewBox="0 0 80 100"><use class="litera-k__szeryf" href="#litera-k"/><use class="litera-k__lekka" href="#litera-k-lekka"/></svg>OTHE</span><span class="kropka">.</span></span>
   </a>
   <button class="menu__przycisk" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav class="menu" id="menu" aria-label="Menu">
@@ -51,7 +51,7 @@
   </div>
   <div class="hero__tekst">
     <svg class="hero__znak" viewBox="0 0 64 64" aria-hidden="true"><use href="#znak"/></svg>
-    <h1 class="hero__tytul">KOTHE<span class="kropka">.</span></h1>
+    <h1 class="hero__tytul"><span class="sr">Kothe</span><span aria-hidden="true"><svg class="litera-k" viewBox="0 0 80 100"><use class="litera-k__szeryf" href="#litera-k"/><use class="litera-k__lekka" href="#litera-k-lekka"/></svg>OTHE</span><span class="kropka">.</span></h1>
     <p class="hero__haslo">twarzogniotki</p>
     <p class="hero__lead"><em>Sztuka troski o Twoją twarz.</em> Japońskie i&nbsp;manualne masaże twarzy, które działają od środka — na krążenie, limfę, powięź i&nbsp;mięśnie.</p>
     <div class="hero__przyciski">
@@ -259,6 +259,29 @@
     <li><span class="kroki__nr">2</span><h3>Zabieg</h3><p>Ciepły gabinet, wygodny fotel, naturalne olejki. Makijaż zmywam na miejscu — nie musisz przychodzić bez niego.</p></li>
     <li><span class="kroki__nr">3</span><h3>Zalecenia na dom</h3><p>Dostajesz 2–3 proste ćwiczenia automasażu i&nbsp;wskazówkę, kiedy wrócić, żeby efekt się utrwalił.</p></li>
   </ol>
+
+  <div class="pielegnacja" id="pielegnacja">
+    <div class="pielegnacja__karta">
+      <h3>Przed wizytą</h3>
+      <ul>
+        <li>Przyjdź tak, jak lubisz — makijaż zmyję na miejscu.</li>
+        <li>Dzień wcześniej i rano pij więcej wody; skóra i limfa lepiej reagują na masaż.</li>
+        <li>Na 2 tygodnie przed nie rób peelingów kwasami, laseroterapii ani zabiegów igłowych.</li>
+        <li>Po botoksie odczekaj 2 tygodnie, po wypełniaczu — 4. Powiedz mi o nich przy rozmowie.</li>
+        <li>Masz gorączkę, opryszczkę albo świeże podrażnienie? Przełóżmy wizytę bez opłaty.</li>
+      </ul>
+    </div>
+    <div class="pielegnacja__karta">
+      <h3>Po zabiegu</h3>
+      <ul>
+        <li>Lekkie zaczerwienienie i ciepło skóry to normalne — mija po 1–2 godzinach.</li>
+        <li>Do wieczora odpuść makijaż, saunę, basen i intensywny trening.</li>
+        <li>Pij wodę lub ziołową herbatę — wspiera odpływ limfy.</li>
+        <li>Plastry po tapingu noś tyle, ile zalecę (zwykle kilka godzin lub noc), zdejmuj powoli, z olejkiem.</li>
+        <li>Rób w domu ćwiczenia, które pokażę — 5 minut dziennie przedłuża efekt.</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <!-- ============ CENNIK ============ -->
@@ -305,7 +328,7 @@
       <div class="bon" aria-hidden="true">
         <svg class="bon__liscie" viewBox="0 0 300 180" preserveAspectRatio="xMaxYMid slice"><g fill="none" stroke="var(--bon-linie)" stroke-width="1.2" opacity=".7"><path d="M300 10 C 240 40, 200 90, 190 180"/><path d="M300 50 C 250 70, 220 120, 220 180"/><path d="M300 90 C 270 110, 250 140, 250 180"/><path d="M250 30 C 230 50, 215 80, 205 110"/></g></svg>
         <svg class="bon__znak" viewBox="0 0 64 64"><use href="#znak"/></svg>
-        <span class="bon__marka">KOTHE<span class="kropka">.</span></span>
+        <span class="bon__marka"><span class="sr">Kothe</span><span aria-hidden="true"><svg class="litera-k" viewBox="0 0 80 100"><use class="litera-k__szeryf" href="#litera-k"/><use class="litera-k__lekka" href="#litera-k-lekka"/></svg>OTHE</span><span class="kropka">.</span></span>
         <span class="bon__haslo">twarzogniotki</span>
         <span class="bon__tytul" data-bon-wartosc>Voucher · 250 zł</span>
         <span class="bon__dla" data-bon-dla>dla Ciebie</span>
@@ -422,10 +445,49 @@
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section class="sekcja" id="pytania">
+<!-- ============ EFEKTY (placeholdery – zdjęcia tylko za pisemną zgodą klientek) ============ -->
+<section class="sekcja" id="efekty">
   <div class="sekcja__srodek">
-    <p class="etykieta"><span class="rozdzial">Rozdział IX · </span>Pytania</p>
+  <p class="etykieta"><span class="rozdzial">Rozdział IX · </span>Efekty</p>
+  <h2>Przed <em>i po</em></h2>
+  <p class="sekcja__lead">Przesuń suwak, żeby porównać. Zdjęcia robię w tym samym świetle i bez makijażu, a publikuję wyłącznie za zgodą klientek.</p>
+  <div class="efekty">
+    <figure class="porownanie">
+      <div class="porownanie__okno" style="--poz: 50%">
+        <div class="porownanie__foto porownanie__foto--przed"><span>przed</span></div>
+        <div class="porownanie__foto porownanie__foto--po"><span>po</span></div>
+        <span class="porownanie__linia" aria-hidden="true"></span>
+        <input class="porownanie__suwak" type="range" min="0" max="100" value="50" aria-label="Porównanie przed i po: Kobido">
+      </div>
+      <figcaption><strong>Kobido</strong> · seria 5 zabiegów <span class="przyklad">miejsce na zdjęcie</span></figcaption>
+    </figure>
+    <figure class="porownanie">
+      <div class="porownanie__okno" style="--poz: 50%">
+        <div class="porownanie__foto porownanie__foto--przed"><span>przed</span></div>
+        <div class="porownanie__foto porownanie__foto--po"><span>po</span></div>
+        <span class="porownanie__linia" aria-hidden="true"></span>
+        <input class="porownanie__suwak" type="range" min="0" max="100" value="50" aria-label="Porównanie przed i po: Zoga Face Integration">
+      </div>
+      <figcaption><strong>Zoga Face Integration</strong> · 3 zabiegi <span class="przyklad">miejsce na zdjęcie</span></figcaption>
+    </figure>
+    <figure class="porownanie">
+      <div class="porownanie__okno" style="--poz: 50%">
+        <div class="porownanie__foto porownanie__foto--przed"><span>przed</span></div>
+        <div class="porownanie__foto porownanie__foto--po"><span>po</span></div>
+        <span class="porownanie__linia" aria-hidden="true"></span>
+        <input class="porownanie__suwak" type="range" min="0" max="100" value="50" aria-label="Porównanie przed i po: taping">
+      </div>
+      <figcaption><strong>Taping twarzy</strong> · po jednej nocy <span class="przyklad">miejsce na zdjęcie</span></figcaption>
+    </figure>
+  </div>
+  <p class="efekty__uwaga">Efekty są indywidualne i zależą od skóry, wieku i regularności zabiegów.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sekcja sekcja--pas" id="pytania">
+  <div class="sekcja__srodek">
+    <p class="etykieta"><span class="rozdzial">Rozdział X · </span>Pytania</p>
     <h2>Pytania <em>przed wizytą</em></h2>
     <div class="faq">
       <details><summary>Jak przygotować się do zabiegu?</summary><p>Nie trzeba niczego specjalnego. Możesz przyjść w makijażu — zmyję go na miejscu. Dzień przed i w dniu zabiegu warto pić więcej wody i nie robić peelingów kwasowych.</p></details>
@@ -440,7 +502,7 @@
 
 <!-- ============ REZERWACJA ============ -->
 <section class="sekcja" id="rezerwacja">
-  <p class="etykieta"><span class="rozdzial">Rozdział X · </span>Rezerwacja</p>
+  <p class="etykieta"><span class="rozdzial">Rozdział XI · </span>Rezerwacja</p>
   <h2>Zarezerwuj <em>termin</em></h2>
   <p class="sekcja__lead">Wybierz zabieg, dzień i godzinę. Potwierdzę wizytę SMS-em.</p>
 
@@ -502,7 +564,7 @@
 <!-- ============ NEWSLETTER ============ -->
 <section class="sekcja newsletter" id="newsletter">
   <div class="newsletter__ramka">
-    <p class="etykieta"><span class="rozdzial">Rozdział XI · </span>Newsletter</p>
+    <p class="etykieta"><span class="rozdzial">Rozdział XII · </span>Newsletter</p>
     <h2>Listy <em>z gabinetu</em></h2>
     <p class="sekcja__lead">Raz w miesiącu: jedno ćwiczenie automasażu, wolne terminy i&nbsp;terminy warsztatów. Zero spamu — wypisujesz się jednym kliknięciem.</p>
     <form class="zapis-form zapis-form--poziomo" data-typ="newsletter" novalidate>
@@ -518,7 +580,7 @@
 <!-- ============ KONTAKT ============ -->
 <section class="sekcja sekcja--pas kontakt" id="kontakt">
   <div class="sekcja__srodek">
-    <p class="etykieta"><span class="rozdzial">Rozdział XII · </span>Kontakt</p>
+    <p class="etykieta"><span class="rozdzial">Rozdział XIII · </span>Kontakt</p>
     <h2>Kontakt</h2>
     <div class="kontakt__siatka">
       <div>
@@ -534,6 +596,24 @@
         <p>Pon–Pt 10:00–19:00<br>Sobota 9:00–14:00<br>Niedziela nieczynne</p>
       </div>
     </div>
+    <div class="dojazd" id="dojazd">
+      <div class="mapa" data-mapa="ul. Przykładowa 12, Gdańsk Wrzeszcz">
+        <button class="mapa__wlacz" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span>Pokaż mapę</span>
+          <small>Mapa Google załaduje się dopiero po kliknięciu.</small>
+        </button>
+      </div>
+      <div class="dojazd__opis">
+        <h3>Jak dojechać <span class="przyklad">do uzupełnienia</span></h3>
+        <ul>
+          <li><strong>SKM</strong> przystanek Gdańsk Wrzeszcz, ok. 5 min pieszo.</li>
+          <li><strong>Tramwaj</strong> przystanek „Wrzeszcz PKP”, linie 2, 5, 6, 8, 11, 12.</li>
+          <li><strong>Samochód</strong> strefa płatnego parkowania; najbliższy parking przy ul. …</li>
+          <li><strong>Wejście</strong> klatka od podwórza, domofon „Kothe”, 1. piętro (bez windy).</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -541,7 +621,7 @@
 
 <footer class="stopka">
   <svg class="stopka__znak" viewBox="0 0 64 64" aria-hidden="true"><use href="#znak"/></svg>
-  <p class="stopka__marka">KOTHE<span class="kropka">.</span></p>
+  <p class="stopka__marka"><span class="sr">Kothe</span><span aria-hidden="true"><svg class="litera-k" viewBox="0 0 80 100"><use class="litera-k__szeryf" href="#litera-k"/><use class="litera-k__lekka" href="#litera-k-lekka"/></svg>OTHE</span><span class="kropka">.</span></p>
   <p class="stopka__haslo">twarzogniotki</p>
   <p class="stopka__male">© 2026 Kothe. · gabinet masażu twarzy · dane kontaktowe przykładowe</p>
 </footer>
@@ -586,14 +666,21 @@
 <!-- przełącznik wersji – tylko na czas wyboru (wyłączany w js/config.js) -->
 <div class="przelacznik" role="group" aria-label="Wersja wyglądu" hidden>
   <span>Wersja</span>
-  <a href="?wersja=a" data-wersja-link="a">A</a>
-  <a href="?wersja=b" data-wersja-link="b">B</a>
+  <a href="?wersja=a" data-wersja-link="a" title="burgund, brzoskwinia, złoto">A</a>
+  <a href="?wersja=b" data-wersja-link="b" title="pastele: róż, szaroniebieski, taupe">B</a>
+  <a href="?wersja=c" data-wersja-link="c" title="matcha i ryż">C</a>
+  <a href="?wersja=d" data-wersja-link="d" title="glina i szałwia">D</a>
+  <a href="?wersja=e" data-wersja-link="e" title="lawenda i perła">E</a>
+  <a href="?wersja=f" data-wersja-link="f" title="noc i złoto (ciemna)">F</a>
   <a href="logo.html">logo</a>
 </div>
 
 <!-- ============ RYSUNKI (symbole SVG) ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <symbol id="litera-k" viewBox="0 0 80 100" overflow="visible"><g fill="currentColor"><path d="M7 100 C 9.5 76, 6.5 46, 10 6 Q 11 0 13 0 Q 15 0 16 6 C 18 46, 16.5 74, 19 100 Z"/><path d="M15 62 C 30 46, 47 26, 63 5 Q 66 1.5 68 4 C 52 28, 35 50, 17.5 68 Z"/><path d="M30.5 47 C 40 60, 50 78, 61 93 C 64.5 97.5, 70 99.5, 76 98 C 71 102, 61 102, 56 96 C 45 81, 34 65, 25.5 53 Z"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 24 Q 6 19 3 11"/><path d="M46 28 Q 54 26 59 19"/><path d="M47 75 Q 55 73 59 67"/></g><g class="litera-k__lisc"><path d="M3 11 C 0 6, 1.5 1, 5.5 -1 C 7 4, 6 8.5, 3 11 Z"/><path d="M59 19 C 61.5 13, 67 10.5, 72 11.5 C 69.5 17, 64.5 20, 59 19 Z"/><path d="M66.5 3 C 68.5 -2, 73.5 -4, 78 -3 C 75.5 1.5, 71.5 4, 66.5 3 Z"/><path d="M59 67 C 60.5 61.5, 65 58.5, 70 58.5 C 68.5 64, 64.5 67.5, 59 67 Z"/></g></symbol>
+    <symbol id="litera-k-lekka" viewBox="0 0 80 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 99 C 13.5 72, 10.5 40, 12.5 2" stroke-width="5.4"/><path d="M14 63 C 30 46, 46 26, 63 3" stroke-width="5.4"/><path d="M28 48 C 39 62, 50 80, 60 93 C 63 97, 68 98.5, 73 97" stroke-width="5.4"/><path d="M11.8 24 Q 7 19 4 11" stroke-width="2.4"/><path d="M47 25 Q 54 23 58 17" stroke-width="2.4"/><path d="M47 75 Q 54 73 58 67" stroke-width="2.4"/></g><g class="litera-k__lisc"><path d="M4 11 C 1 6, 2.5 1, 6.5 -1 C 8 4, 7 8.5, 4 11 Z"/><path d="M58 17 C 60.5 11, 66 8.5, 71 9.5 C 68.5 15, 63.5 18, 58 17 Z"/><path d="M63 3 C 65 -2, 70 -4, 74.5 -3 C 72 1.5, 68 4, 63 3 Z"/><path d="M58 67 C 59.5 61.5, 64 58.5, 69 58.5 C 67.5 64, 63.5 67.5, 58 67 Z"/></g></symbol>
+    <symbol id="litera-k-paczki" viewBox="0 0 80 100" overflow="visible"><g fill="currentColor"><path d="M7 100 C 9.5 76, 6.5 46, 10 6 Q 11 0 13 0 Q 15 0 16 6 C 18 46, 16.5 74, 19 100 Z"/><path d="M15 62 C 30 46, 47 26, 63 5 Q 66 1.5 68 4 C 52 28, 35 50, 17.5 68 Z"/><path d="M30.5 47 C 40 60, 50 78, 61 93 C 64.5 97.5, 70 99.5, 76 98 C 71 102, 61 102, 56 96 C 45 81, 34 65, 25.5 53 Z"/><circle cx="4" cy="17" r="2"/><circle cx="7" cy="15.5" r="1.6"/><circle cx="56.5" cy="26" r="1.8"/><circle cx="66.6" cy="3" r="2.6"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 26 L 4 17"/><path d="M7.5 21.5 L 7 16"/><path d="M47 28 L 56 26"/><path d="M15.5 84 L 21 80" stroke-width="1.6"/></g></symbol>
     <symbol id="znak" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M25 63 C 23 52, 20 42, 21 30" stroke-width="1.43"/><circle cx="21" cy="29" r="1.8" fill="currentColor" stroke="none"/><path d="M21 29 L22.8 18.7"/><circle cx="22.8" cy="18.7" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L20.1 20.0"/><circle cx="20.1" cy="20.0" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L17.1 19.3"/><circle cx="17.1" cy="19.3" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L15.5 21.9"/><circle cx="15.5" cy="21.9" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L12.5 22.8"/><circle cx="12.5" cy="22.8" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L12.5 25.9"/><circle cx="12.5" cy="25.9" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L10.5 28.3"/><circle cx="10.5" cy="28.3" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L12.2 30.9"/><circle cx="12.2" cy="30.9" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L11.7 33.9"/><circle cx="11.7" cy="33.9" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L14.5 35.3"/><circle cx="14.5" cy="35.3" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L15.7 38.1"/><circle cx="15.7" cy="38.1" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L18.8 37.7"/><circle cx="18.8" cy="37.7" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L21.4 39.5"/><circle cx="21.4" cy="39.5" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L23.8 37.6"/><circle cx="23.8" cy="37.6" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L25.6 25.1" opacity=".6"/><path d="M21 29 L25.9 29.9" opacity=".6"/><g transform="translate(37 22) rotate(58) scale(1)"><path d="M0 0 V-7 M0 -7 L-3.2 -10.5 M0 -7 L-1.3 -11.6 M0 -7 L1.3 -11.6 M0 -7 L3.2 -10.5"/><ellipse cx="0" cy=".8" rx=".8" ry="1.4" fill="currentColor" stroke="none"/></g><g transform="translate(46 13) rotate(72) scale(0.9)"><path d="M0 0 V-7 M0 -7 L-3.2 -10.5 M0 -7 L-1.3 -11.6 M0 -7 L1.3 -11.6 M0 -7 L3.2 -10.5"/><ellipse cx="0" cy=".8" rx=".8" ry="1.4" fill="currentColor" stroke="none"/></g><g transform="translate(55 19) rotate(84) scale(0.8)"><path d="M0 0 V-7 M0 -7 L-3.2 -10.5 M0 -7 L-1.3 -11.6 M0 -7 L1.3 -11.6 M0 -7 L3.2 -10.5"/><ellipse cx="0" cy=".8" rx=".8" ry="1.4" fill="currentColor" stroke="none"/></g><g transform="translate(60 7) rotate(95) scale(0.65)"><path d="M0 0 V-7 M0 -7 L-3.2 -10.5 M0 -7 L-1.3 -11.6 M0 -7 L1.3 -11.6 M0 -7 L3.2 -10.5"/><ellipse cx="0" cy=".8" rx=".8" ry="1.4" fill="currentColor" stroke="none"/></g><path d="M30 40 C 38 37, 46 37, 54 33" stroke-width=".8" stroke-dasharray="1 3" opacity=".5"/></g></symbol>
     <g id="krwinka">
       <ellipse rx="22" ry="17" fill="#b5654a" stroke="#4a2a20" stroke-width="2"/>

@@ -149,3 +149,21 @@
     if (svg) svg.style.transform = '';
   });
 })();
+
+// ---------- efekty: suwak przed/po ----------
+document.querySelectorAll('.porownanie__suwak').forEach(s => {
+  const okno = s.closest('.porownanie__okno');
+  s.addEventListener('input', () => okno.style.setProperty('--poz', s.value + '%'));
+});
+
+// ---------- mapa: ładowana dopiero po kliknięciu (bez ciasteczek Google wcześniej) ----------
+document.querySelectorAll('.mapa').forEach(m => {
+  m.querySelector('.mapa__wlacz').addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(m.dataset.mapa) + '&z=16&output=embed';
+    f.title = 'Mapa dojazdu do gabinetu';
+    f.loading = 'lazy';
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    m.replaceChildren(f);
+  });
+});

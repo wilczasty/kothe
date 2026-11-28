@@ -678,3 +678,171 @@ body.lupa-otwarta .przelacznik { display: none; }
 [data-wersja="b"] .przyklad { background: var(--szary); }
 [data-wersja="b"] .cennik h3, [data-wersja="b"] .kontakt__siatka h3 { font-style: normal; font-weight: 400; text-transform: uppercase; letter-spacing: .14em; font-size: 1.05rem; color: var(--drugi); }
 .pola--2 label { justify-content: flex-end; }
+
+/* =====================================================================
+   v4: litera K jako gałązka, palety C–F, pielęgnacja, efekty, mapa
+   ===================================================================== */
+/* ---------- K-gałązka w napisie KOTHE. (symbol #litera-k w index.html; wariant z pączkami: #litera-k-paczki) ---------- */
+.litera-k {
+  display: inline-block; height: .66em; width: .53em; overflow: visible;
+  vertical-align: baseline; margin-right: .3em; fill: currentColor;
+}
+.hero__tytul .litera-k { margin-right: .28em; }
+.litera-k__lisc { fill: var(--lisc, var(--ton)); }
+.stopka .litera-k__lisc { fill: var(--stopka-kropka); }
+.bon .litera-k__lisc { fill: var(--bon-kropka); }
+[data-wersja="b"] { --lisc: var(--roz); }   /* w wersji B listki jak płatki wiśni */
+/* B ma cienki, jednoliniowy krój (Josefin 300) – tam lżejsza gałązka bez kontrastu grubości */
+.litera-k__lekka { display: none; }
+[data-wersja="b"] .litera-k__szeryf { display: none; }
+[data-wersja="b"] .litera-k__lekka { display: inline; }
+[data-wersja="b"] .litera-k { height: .7em; width: .56em; margin-right: .28em; }
+
+/* ---------- palety C–F (układ jak w wersji A, inne kolory) ---------- */
+/* C – matcha i ryż (japoński rodowód Kobido) */
+[data-wersja="c"] {
+  --tlo: #f5f1e8; --papier: #fbf8f1; --ton: #8a9a6b; --ton-jasny: #e6e8d6;
+  --akcent: #3f4a32; --akcent-ciemny: #2c3523; --drugi: #6b7a4c; --tekst: #2f3326; --tekst-2: #5d6150;
+  --wyroznienie: #b5653f; --linia: color-mix(in srgb, #8a9a6b 50%, transparent); --zaznaczone: #ecebdc;
+  --stopka: #3f4a32; --stopka-tekst: #ecebdc; --stopka-kropka: #d39a75;
+  --bon-tlo: #3f4a32; --bon-tekst: #f5f1e8; --bon-kropka: #d39a75; --bon-linie: #8a9a6b;
+  --raczka-1: #c99a74; --raczka-2: #8f5d3b; --tusz: #2f3326; --lisc: #8a9a6b;
+  --krwinka-1: #c9d1ae; --krwinka-2: #8a9a6b;
+}
+[data-wersja="c"] .okaz[data-zabieg="kobido"] { --kolor: #b5653f; --jasny: #f3e2d6; }
+[data-wersja="c"] .okaz[data-zabieg="zoga"]   { --kolor: #5b6b3a; --jasny: #e6e8d6; }
+[data-wersja="c"] .okaz[data-zabieg="seikao"] { --kolor: #7d6a4a; --jasny: #efe8d8; }
+[data-wersja="c"] .okaz[data-zabieg="taping"] { --kolor: #3f4a32; --jasny: #e3e6dc; }
+
+/* D – glina i szałwia (ciepło, slow beauty) */
+[data-wersja="d"] {
+  --tlo: #f3e8db; --papier: #faf4ec; --ton: #a3b09a; --ton-jasny: #e9d8c4;
+  --akcent: #b4694a; --akcent-ciemny: #8f4f35; --drugi: #6f7d66; --tekst: #3b2a24; --tekst-2: #6b564c;
+  --wyroznienie: #b4694a; --linia: color-mix(in srgb, #a3b09a 60%, transparent); --zaznaczone: #f1e0d2;
+  --stopka: #3b2a24; --stopka-tekst: #e9d8c4; --stopka-kropka: #d99a7b;
+  --bon-tlo: #b4694a; --bon-tekst: #faf4ec; --bon-kropka: #3b2a24; --bon-linie: #e9d8c4;
+  --raczka-1: #d6a383; --raczka-2: #9a6248; --tusz: #3b2a24; --lisc: #8e9c84;
+  --krwinka-1: #e2a98f; --krwinka-2: #b4694a;
+}
+[data-wersja="d"] .okaz[data-zabieg="kobido"] { --kolor: #b4694a; --jasny: #f1dccd; }
+[data-wersja="d"] .okaz[data-zabieg="zoga"]   { --kolor: #6f7d66; --jasny: #e2e7dc; }
+[data-wersja="d"] .okaz[data-zabieg="seikao"] { --kolor: #9a7a52; --jasny: #f0e4d1; }
+[data-wersja="d"] .okaz[data-zabieg="taping"] { --kolor: #3b2a24; --jasny: #eadbd0; }
+
+/* E – lawenda i perła */
+[data-wersja="e"] {
+  --tlo: #faf8fb; --papier: #ffffff; --ton: #b9a7c9; --ton-jasny: #eee7f3;
+  --akcent: #5e3a5c; --akcent-ciemny: #472a45; --drugi: #7d6b8c; --tekst: #3a2a3a; --tekst-2: #6d5f6e;
+  --wyroznienie: #8a5a87; --linia: #e4dcea; --zaznaczone: #f2ecf6;
+  --stopka: #5e3a5c; --stopka-tekst: #eee7f3; --stopka-kropka: #c9b8d6;
+  --bon-tlo: #b9a7c9; --bon-tekst: #3a2a3a; --bon-kropka: #5e3a5c; --bon-linie: #faf8fb;
+  --raczka-1: #c8c3cc; --raczka-2: #8f8996; --tusz: #3a2a3a; --lisc: #a9a4ad;
+  --krwinka-1: #d9c9e4; --krwinka-2: #a98fbd;
+}
+[data-wersja="e"] .okaz[data-zabieg="kobido"] { --kolor: #5e3a5c; --jasny: #efe4ef; }
+[data-wersja="e"] .okaz[data-zabieg="zoga"]   { --kolor: #6e7c95; --jasny: #e6eaf2; }
+[data-wersja="e"] .okaz[data-zabieg="seikao"] { --kolor: #8a5a87; --jasny: #f3e6f1; }
+[data-wersja="e"] .okaz[data-zabieg="taping"] { --kolor: #7a7480; --jasny: #ecebee; }
+
+/* F – noc i złoto (ciemny motyw) */
+[data-wersja="f"] {
+  color-scheme: dark;
+  --tlo: #1f1b1d; --papier: #2a2427; --ton: #c9a45c; --ton-jasny: #3a3033;
+  --akcent: #e7b7b0; --akcent-ciemny: #f2cdc7; --drugi: #d8c3a5; --tekst: #efe4d6; --tekst-2: #c4b4a4;
+  --wyroznienie: #e7b7b0; --linia: color-mix(in srgb, #c9a45c 35%, transparent); --zaznaczone: #3a2e30;
+  --stopka: #141113; --stopka-tekst: #d8c3a5; --stopka-kropka: #c9a45c;
+  --bon-tlo: #2a2427; --bon-tekst: #efe4d6; --bon-kropka: #c9a45c; --bon-linie: #c9a45c;
+  --raczka-1: #d9b66c; --raczka-2: #9c7a35; --tusz: #efe4d6; --lisc: #c9a45c;
+  --krwinka-1: #e7b7b0; --krwinka-2: #b97f78;
+}
+[data-wersja="f"] .okaz[data-zabieg="kobido"] { --kolor: #e7b7b0; --jasny: #3a2e30; }
+[data-wersja="f"] .okaz[data-zabieg="zoga"]   { --kolor: #c9a45c; --jasny: #352f26; }
+[data-wersja="f"] .okaz[data-zabieg="seikao"] { --kolor: #d8c3a5; --jasny: #342e2a; }
+[data-wersja="f"] .okaz[data-zabieg="taping"] { --kolor: #b9a0c4; --jasny: #322b35; }
+/* ilustracje na jasnym „passe-partout” – rysunki z kolorową skórą źle wyglądają na grafitowym tle */
+[data-wersja="f"] .luk, [data-wersja="f"] .okaz__winieta, [data-wersja="f"] .lupa__szklo {
+  --tusz: #3a2a2c; --papier: #f3e9dc; --jasny: #ead7c7; --tlo: #f3e9dc;
+}
+[data-wersja="f"] .lupa__szklo { border-color: #0f0d0e; }
+[data-wersja="f"] .btn--glowny { color: #1f1b1d; }
+[data-wersja="f"] .bon { box-shadow: inset 0 0 0 1px var(--ton); }
+
+/* złote akcenty wersji A obowiązują też w paletach C–F */
+[data-wersja="c"] .etykieta::before, [data-wersja="d"] .etykieta::before,
+[data-wersja="e"] .etykieta::before, [data-wersja="f"] .etykieta::before { background: var(--ton); }
+[data-wersja="c"] .okaz__winieta, [data-wersja="d"] .okaz__winieta,
+[data-wersja="e"] .okaz__winieta, [data-wersja="f"] .okaz__winieta { border-color: var(--ton); }
+[data-wersja="c"] .hero__tytul .kropka, [data-wersja="d"] .hero__tytul .kropka,
+[data-wersja="e"] .hero__tytul .kropka, [data-wersja="f"] .hero__tytul .kropka { color: var(--ton); }
+
+@media (max-width: 480px) { .przelacznik span { display: none; } .przelacznik a { min-width: 28px; padding: 6px 7px; } }
+
+/* ---------- przed wizytą / po zabiegu ---------- */
+.pielegnacja { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 48px; }
+.pielegnacja__karta { background: var(--papier); border: 1px solid var(--linia); border-radius: var(--promien); padding: 26px 28px 18px; }
+.pielegnacja__karta h3 { margin-top: 0; }
+.pielegnacja__karta ul { margin: 0; padding: 0; list-style: none; }
+.pielegnacja__karta li { position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--tekst-2); }
+.pielegnacja__karta li::before { content: ""; position: absolute; left: 2px; top: .75em; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--ton); }
+@media (max-width: 760px) { .pielegnacja { grid-template-columns: 1fr; gap: 18px; } .pielegnacja__karta { padding: 22px 20px 12px; } }
+[data-wersja="b"] .pielegnacja__karta { border: 0; background: var(--ton-jasny); }
+[data-wersja="b"] .pielegnacja__karta li::before { border: 0; background: var(--roz); }
+
+/* ---------- efekty przed i po (suwak porównania) ---------- */
+.efekty { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 32px; }
+.porownanie { margin: 0; }
+.porownanie figcaption { margin-top: 12px; font-size: .92rem; color: var(--tekst-2); }
+.porownanie figcaption strong { color: var(--tekst); font-weight: 500; }
+.porownanie__okno { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--promien); border: 1px solid var(--linia); background: var(--ton-jasny); }
+.porownanie__foto { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.porownanie__foto span {
+  position: absolute; top: 12px; padding: 3px 10px; border-radius: 999px;
+  font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--tekst); background: color-mix(in srgb, var(--papier) 85%, transparent);
+}
+/* placeholdery: „przed” chłodniej, „po” cieplej; po dodaniu zdjęć: style="background-image:url(media/…)" i usunąć <span> */
+.porownanie__foto--przed { background-color: color-mix(in srgb, var(--ton) 30%, var(--papier)); }
+.porownanie__foto--przed span { left: 12px; }
+.porownanie__foto--po { background-color: color-mix(in srgb, var(--akcent) 16%, var(--papier)); clip-path: inset(0 0 0 var(--poz)); }
+.porownanie__foto--po span { right: 12px; }
+/* dopóki nie ma zdjęć: delikatny zarys twarzy w tle, żeby było widać, że to miejsce na portret */
+.porownanie__foto:not([style*="background-image"])::before {
+  content: ""; position: absolute; left: 50%; top: 22%; width: 46%; aspect-ratio: 3 / 4; translate: -50% 0;
+  border: 1.5px solid color-mix(in srgb, var(--tekst) 18%, transparent); border-radius: 50% 50% 46% 46% / 42% 42% 58% 58%;
+}
+.porownanie__linia { position: absolute; top: 0; bottom: 0; left: var(--poz); width: 2px; translate: -1px 0; background: var(--papier); box-shadow: 0 0 0 1px color-mix(in srgb, var(--tekst) 20%, transparent); pointer-events: none; }
+.porownanie__linia::after {
+  content: "‹ ›"; position: absolute; top: 50%; left: 50%; translate: -50% -50%;
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--papier); color: var(--tekst); font-size: 1.1rem; letter-spacing: .1em;
+  box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--tekst) 50%, transparent);
+}
+.porownanie__suwak { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.porownanie__okno:has(.porownanie__suwak:focus-visible) { outline: 2px solid var(--akcent); outline-offset: 3px; }
+.efekty__uwaga { margin: 20px 0 0; font-size: .85rem; color: var(--tekst-2); }
+@media (max-width: 860px) { .efekty { grid-template-columns: 1fr; max-width: 380px; margin-inline: auto; } }
+
+/* ---------- mapa i dojazd ---------- */
+.dojazd { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; margin-top: 44px; align-items: start; }
+.mapa { aspect-ratio: 4 / 3; border-radius: var(--promien); overflow: hidden; border: 1px solid var(--linia); background: var(--tlo); }
+.mapa iframe { width: 100%; height: 100%; border: 0; display: block; }
+.mapa__wlacz {
+  width: 100%; height: 100%; display: grid; place-content: center; justify-items: center; gap: 8px;
+  border: 0; cursor: pointer; color: var(--tekst); font: 500 .85rem var(--font-tekst); letter-spacing: .16em; text-transform: uppercase;
+  background:
+    repeating-linear-gradient(35deg, transparent 0 38px, color-mix(in srgb, var(--ton) 25%, transparent) 38px 40px),
+    repeating-linear-gradient(-55deg, transparent 0 62px, color-mix(in srgb, var(--ton) 20%, transparent) 62px 65px),
+    var(--ton-jasny);
+}
+.mapa__wlacz svg { width: 44px; height: 44px; color: var(--akcent); }
+.mapa__wlacz small { font-size: .75rem; letter-spacing: .04em; text-transform: none; color: var(--tekst-2); font-weight: 400; }
+.mapa__wlacz:hover span { text-decoration: underline; }
+.dojazd__opis h3 { margin-top: 0; }
+.dojazd__opis ul { margin: 0; padding: 0; list-style: none; }
+.dojazd__opis li { padding: 10px 0; border-bottom: 1px solid var(--linia); }
+.dojazd__opis li strong { display: block; font-weight: 500; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--drugi); }
+@media (max-width: 760px) { .dojazd { grid-template-columns: 1fr; gap: 24px; } }
+/* rysunek jedną linią w hero – kolory wpisane w SVG, tu podmieniane na kolory wersji */
+.hero-rys--linia [stroke="#7a1f35"] { stroke: var(--akcent); }
+.hero-rys--linia [fill="#c4a05a"] { fill: var(--ton); }
+.hero-rys--linia [fill="#fdf8f3"] { fill: var(--papier); }
+[data-wersja="f"] .hero-rys--linia [stroke="#7a1f35"] { stroke: #7a2f3c; }
