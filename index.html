@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl" data-wersja="a">
+<html lang="pl" data-wersja="a" data-obraz="kamelia">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +12,8 @@
   (function () {
     var w = new URLSearchParams(location.search).get('wersja');
     if (/^[a-f]$/.test(w || '')) document.documentElement.dataset.wersja = w;
+    var o = new URLSearchParams(location.search).get('obraz');
+    if (/^(kamelia|bonsai|misa)$/.test(o || '')) document.documentElement.dataset.obraz = o;
   })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +28,7 @@
 <header class="naglowek">
   <a class="logo" href="#" aria-label="Kothe. — strona główna">
     <svg class="logo__znak" viewBox="0 0 64 64" aria-hidden="true"><use href="#znak"/></svg>
-    <span class="logo__napis"><span class="sr">Kothe</span><span aria-hidden="true"><svg class="litera-k" viewBox="0 0 80 100"><use class="litera-k__szeryf" href="#litera-k"/><use class="litera-k__lekka" href="#litera-k-lekka"/></svg>OTHE</span><span class="kropka">.</span></span>
+    <span class="logo__napis"><span class="sr">Kothe</span><span aria-hidden="true"><svg class="inicjal-k" viewBox="0 0 100 140"><use href="#inicjal-k"/></svg>OTHE</span><span class="kropka">.</span></span>
   </a>
   <button class="menu__przycisk" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav class="menu" id="menu" aria-label="Menu">
@@ -51,7 +53,7 @@
   </div>
   <div class="hero__tekst">
     <svg class="hero__znak" viewBox="0 0 64 64" aria-hidden="true"><use href="#znak"/></svg>
-    <h1 class="hero__tytul"><span class="sr">Kothe</span><span aria-hidden="true"><svg class="litera-k" viewBox="0 0 80 100"><use class="litera-k__szeryf" href="#litera-k"/><use class="litera-k__lekka" href="#litera-k-lekka"/></svg>OTHE</span><span class="kropka">.</span></h1>
+    <h1 class="hero__tytul"><span class="sr">Kothe</span><span aria-hidden="true"><svg class="inicjal-k" viewBox="0 0 100 140"><use href="#inicjal-k"/></svg>OTHE</span><span class="kropka">.</span></h1>
     <p class="hero__haslo">twarzogniotki</p>
     <p class="hero__lead"><em>Sztuka troski o Twoją twarz.</em> Japońskie i&nbsp;manualne masaże twarzy, które działają od środka — na krążenie, limfę, powięź i&nbsp;mięśnie.</p>
     <div class="hero__przyciski">
@@ -61,26 +63,48 @@
   </div>
   <figure class="hero__ryc">
     <div class="luk">
-      <svg class="hero-rys hero-rys--linia" viewBox="0 0 300 375" role="img" aria-label="Rysunek jedną linią: kobieta z zamkniętymi oczami, dłoń masażystki dotyka jej policzka.">
-        <circle cx="176" cy="176" r="96" fill="#fdf8f3" opacity=".7"/>
-        <circle cx="232" cy="104" r="5" fill="#c4a05a"/>
-        <circle cx="246" cy="128" r="2.5" fill="#c4a05a"/>
-        <g fill="none" stroke="#7a1f35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-          <!-- profil: kark, głowa z kokiem, czoło, nos, usta, broda, szyja, obojczyk -->
-          <path class="linia" pathLength="1" d="M40 372 C 70 352, 100 340, 112 312 C 120 290, 118 262, 108 240 C 92 206, 88 168, 98 136 C 104 116, 112 104, 120 96 C 108 92, 98 80, 104 66 C 112 50, 136 50, 140 66 C 142 76, 136 86, 126 90 C 146 78, 172 80, 188 96 C 200 108, 204 124, 202 140 C 201 150, 204 156, 206 162 C 210 172, 214 182, 222 194 C 225 199, 220 202, 212 203 C 210 207, 212 210, 214 214 C 212 218, 208 219, 206 221 C 210 225, 210 230, 204 233 C 202 240, 206 248, 204 254 C 200 262, 188 266, 176 266 C 172 282, 172 300, 176 318 C 182 340, 214 352, 262 360"/>
-          <!-- zamknięte oko -->
-          <path class="linia linia--2" pathLength="1" d="M178 168 C 184 174, 192 174, 197 168 M182 173 l-3 5 M188 175 v5 M194 173 l2 5"/>
-          <!-- ucho -->
-          <path class="linia linia--2" pathLength="1" d="M134 178 C 128 170, 118 176, 122 190 C 124 200, 134 206, 140 202"/>
-          <!-- dłoń masażystki: palce na policzku, ruch ku górze -->
-          <path class="linia linia--3" pathLength="1" d="M246 375 C 240 334, 228 302, 212 282 C 204 272, 198 262, 194 252 L 195.7 232.9 L 176.8 198.6 Q 174.2 193.8 166.7 193.7 Q 162.8 200.0 165.4 204.8 L 184.3 239.1 M 185.5 244.6 L 162.9 208.1 Q 159.8 203.1 152.6 203.8 Q 148.8 209.9 151.9 214.9 L 174.5 251.4 M 175.1 256.8 L 154.3 223.9 Q 151.4 219.3 144.7 220.0 Q 141.3 225.7 144.1 230.3 L 164.9 263.2 M 162 266 C 160 300, 168 340, 176 375"/>
-        </g>
-        <!-- ruch dłoni -->
-        <g class="linia-ruch" fill="none" stroke="#c4a05a" stroke-width="2" stroke-linecap="round">
-          <path d="M150 192 C 148 170, 154 150, 168 136" stroke-dasharray="2 6"/>
-          <path d="M159 136 l10 -1 l-1 10"/>
-        </g>
-      </svg>
+      <svg class="hero-rys hero-rys--obraz hero-rys--kamelia" viewBox="0 0 300 375" role="img" aria-label="Gałązka kamelii japońskiej z kwiatem i pąkiem – z kamelii tłoczy się olej używany w masażu Kobido.">
+  <circle class="ob-ksiezyc" cx="168" cy="170" r="104"/>
+  <path class="ob-galaz" style="stroke-width:7px" d="M44 356 C 66 318, 96 278, 136 236"/>
+  <path class="ob-galaz" style="stroke-width:5px" d="M134 238 C 166 204, 196 158, 226 110"/>
+  <path class="ob-galaz" style="stroke-width:3px" d="M225 112 C 230 102, 236 94, 242 86"/>
+  <path class="ob-galaz" style="stroke-width:3px" d="M150 222 C 178 222, 206 232, 232 250"/>
+  <path class="ob-galaz" style="stroke-width:2.5px" d="M106 268 C 96 248, 94 230, 98 212"/>
+  <g transform="translate(106 268) rotate(-150) scale(1.05)"><path class="ob-lisc" d="M0 0 C 10 -13, 36 -16, 56 0 C 36 13, 10 13, 0 0 Z"/><path class="ob-zylka" d="M3 0 C 20 -1.5, 38 -1.5, 52 0 M16 -1 L24 -7 M28 -1 L36 -7 M16 1 L24 6 M28 1 L36 6"/></g><g transform="translate(118 256) rotate(20) scale(1.1)"><path class="ob-lisc" d="M0 0 C 10 -13, 36 -16, 56 0 C 36 13, 10 13, 0 0 Z"/><path class="ob-zylka" d="M3 0 C 20 -1.5, 38 -1.5, 52 0 M16 -1 L24 -7 M28 -1 L36 -7 M16 1 L24 6 M28 1 L36 6"/></g><g transform="translate(98 214) rotate(-100) scale(0.85)"><path class="ob-lisc" d="M0 0 C 10 -13, 36 -16, 56 0 C 36 13, 10 13, 0 0 Z"/><path class="ob-zylka" d="M3 0 C 20 -1.5, 38 -1.5, 52 0 M16 -1 L24 -7 M28 -1 L36 -7 M16 1 L24 6 M28 1 L36 6"/></g>
+  <g transform="translate(196 152) rotate(-160) scale(1.0)"><path class="ob-lisc" d="M0 0 C 10 -13, 36 -16, 56 0 C 36 13, 10 13, 0 0 Z"/><path class="ob-zylka" d="M3 0 C 20 -1.5, 38 -1.5, 52 0 M16 -1 L24 -7 M28 -1 L36 -7 M16 1 L24 6 M28 1 L36 6"/></g><g transform="translate(212 128) rotate(-20) scale(0.95)"><path class="ob-lisc" d="M0 0 C 10 -13, 36 -16, 56 0 C 36 13, 10 13, 0 0 Z"/><path class="ob-zylka" d="M3 0 C 20 -1.5, 38 -1.5, 52 0 M16 -1 L24 -7 M28 -1 L36 -7 M16 1 L24 6 M28 1 L36 6"/></g><g transform="translate(232 100) rotate(-125) scale(0.7)"><path class="ob-lisc" d="M0 0 C 10 -13, 36 -16, 56 0 C 36 13, 10 13, 0 0 Z"/><path class="ob-zylka" d="M3 0 C 20 -1.5, 38 -1.5, 52 0 M16 -1 L24 -7 M28 -1 L36 -7 M16 1 L24 6 M28 1 L36 6"/></g>
+  <g transform="translate(232 250) rotate(25) scale(0.95)"><path class="ob-lisc" d="M0 0 C 10 -13, 36 -16, 56 0 C 36 13, 10 13, 0 0 Z"/><path class="ob-zylka" d="M3 0 C 20 -1.5, 38 -1.5, 52 0 M16 -1 L24 -7 M28 -1 L36 -7 M16 1 L24 6 M28 1 L36 6"/></g><g transform="translate(214 240) rotate(95) scale(0.8)"><path class="ob-lisc" d="M0 0 C 10 -13, 36 -16, 56 0 C 36 13, 10 13, 0 0 Z"/><path class="ob-zylka" d="M3 0 C 20 -1.5, 38 -1.5, 52 0 M16 -1 L24 -7 M28 -1 L36 -7 M16 1 L24 6 M28 1 L36 6"/></g><g transform="translate(70 318) rotate(-160) scale(0.9)"><path class="ob-lisc" d="M0 0 C 10 -13, 36 -16, 56 0 C 36 13, 10 13, 0 0 Z"/><path class="ob-zylka" d="M3 0 C 20 -1.5, 38 -1.5, 52 0 M16 -1 L24 -7 M28 -1 L36 -7 M16 1 L24 6 M28 1 L36 6"/></g>
+  <g transform="translate(242 88) rotate(35)"><path class="ob-pak" d="M0 0 C -10 -6, -10 -22, 0 -30 C 10 -22, 10 -6, 0 0 Z"/><path class="ob-lisc" d="M0 0 C -9 -2, -12 -10, -10 -16 C -4 -12, -1 -6, 0 0 Z M0 0 C 9 -2, 12 -10, 10 -16 C 4 -12, 1 -6, 0 0 Z"/></g>
+  <g transform="translate(160 186) scale(1.25 1.25) rotate(0)"><path class="ob-platek" transform="rotate(0)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><path class="ob-platek" transform="rotate(60)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><path class="ob-platek" transform="rotate(120)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><path class="ob-platek" transform="rotate(180)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><path class="ob-platek" transform="rotate(240)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><path class="ob-platek" transform="rotate(300)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><path class="ob-platek2" transform="rotate(30) scale(.62)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><path class="ob-platek2" transform="rotate(102) scale(.62)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><path class="ob-platek2" transform="rotate(174) scale(.62)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><path class="ob-platek2" transform="rotate(246) scale(.62)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><path class="ob-platek2" transform="rotate(318) scale(.62)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><circle class="ob-srodek" r="9"/><circle class="ob-precik" cx="13" cy="0" r="1.7"/><circle class="ob-precik" cx="10.5" cy="7.6" r="1.7"/><circle class="ob-precik" cx="4" cy="12.4" r="1.7"/><circle class="ob-precik" cx="-4" cy="12.4" r="1.7"/><circle class="ob-precik" cx="-10.5" cy="7.6" r="1.7"/><circle class="ob-precik" cx="-13" cy="0" r="1.7"/><circle class="ob-precik" cx="-10.5" cy="-7.6" r="1.7"/><circle class="ob-precik" cx="-4" cy="-12.4" r="1.7"/><circle class="ob-precik" cx="4" cy="-12.4" r="1.7"/><circle class="ob-precik" cx="10.5" cy="-7.6" r="1.7"/></g>
+  <g class="ob-iskry"><path d="M60 110 v10 M55 115 h10"/><path d="M262 300 v8 M258 304 h8"/></g></svg>
+      <svg class="hero-rys hero-rys--obraz hero-rys--bonsai" viewBox="0 0 300 375" role="img" aria-label="Drzewko bonsai w płaskiej czarce – cierpliwa, regularna pielęgnacja, jak przy masażu twarzy.">
+  <circle class="ob-ksiezyc" cx="150" cy="170" r="104"/>
+  <path class="ob-pien" d="M136 320 C 132 298, 112 286, 112 264 C 112 244, 136 236, 148 220 C 158 206, 156 192, 146 180 L 156 176 C 170 190, 172 210, 160 226 C 148 242, 128 250, 132 266 C 136 284, 160 298, 166 320 Z"/>
+  <path class="ob-kora" d="M130 306 C 126 292, 120 282, 120 268 M146 304 C 140 290, 128 282, 126 266 M138 240 C 146 232, 154 224, 156 212 M150 196 C 152 190, 152 184, 150 180"/>
+  <path class="ob-galaz" style="stroke-width:5px" d="M120 256 C 104 246, 92 238, 78 232"/>
+  <path class="ob-galaz" style="stroke-width:5px" d="M158 222 C 178 212, 196 204, 214 198"/>
+  <path class="ob-galaz" style="stroke-width:4px" d="M150 180 C 148 166, 150 152, 152 140"/>
+  <path class="ob-galaz" style="stroke-width:3px" d="M128 248 C 118 230, 112 212, 110 188"/>
+  <path class="ob-listowie" d="M35 226 A 10.2 9.7 0 0 1 51.4 226 A 10.2 9.7 0 0 1 67.8 220 A 10.2 9.7 0 0 1 84.2 226 A 10.2 9.7 0 0 1 100.6 220 A 10.2 9.7 0 0 1 117 226 C 108.8 248, 43.2 248, 35 226 Z"/><path class="ob-listowie" d="M173 190 A 11.2 10.6 0 0 1 191 190 A 11.2 10.6 0 0 1 209 184 A 11.2 10.6 0 0 1 227 190 A 11.2 10.6 0 0 1 245 184 A 11.2 10.6 0 0 1 263 190 C 254 212, 182 212, 173 190 Z"/><path class="ob-listowie" d="M90 136 A 12.4 11.8 0 0 1 110 136 A 12.4 11.8 0 0 1 130 128.2 A 12.4 11.8 0 0 1 150 136 A 12.4 11.8 0 0 1 170 128.2 A 12.4 11.8 0 0 1 190 136 A 12.4 11.8 0 0 1 210 128.2 C 198 164.6, 102 164.6, 90 136 Z"/><path class="ob-listowie" d="M79 184 A 12 11.4 0 0 1 98.3 184 A 12 11.4 0 0 1 117.7 179.5 A 12 11.4 0 0 1 137 184 C 131.2 200.5, 84.8 200.5, 79 184 Z"/>
+  <path class="ob-zylka" d="M48.5 234 q 5 -6 10 0"/><path class="ob-zylka" d="M63.5 234 q 5 -6 10 0"/><path class="ob-zylka" d="M78.5 234 q 5 -6 10 0"/><path class="ob-zylka" d="M93.5 234 q 5 -6 10 0"/><path class="ob-zylka" d="M188.2 198 q 5 -6 10 0"/><path class="ob-zylka" d="M204.8 198 q 5 -6 10 0"/><path class="ob-zylka" d="M221.2 198 q 5 -6 10 0"/><path class="ob-zylka" d="M237.8 198 q 5 -6 10 0"/><path class="ob-zylka" d="M108.2 144 q 5 -6 10 0"/><path class="ob-zylka" d="M126.6 144 q 5 -6 10 0"/><path class="ob-zylka" d="M145 144 q 5 -6 10 0"/><path class="ob-zylka" d="M163.4 144 q 5 -6 10 0"/><path class="ob-zylka" d="M181.8 144 q 5 -6 10 0"/>
+  <path class="ob-mech" d="M96 320 C 104 310, 118 312, 124 318 C 132 308, 150 308, 160 318 C 170 310, 190 310, 204 320 Z"/>
+  <path class="ob-czarka" d="M74 320 H226 L216 346 H84 Z"/>
+  <path class="ob-czarka-rant" d="M70 316 H230 V324 H70 Z"/>
+  <path class="ob-czarka" d="M94 346 h18 v8 h-18 Z M188 346 h18 v8 h-18 Z"/>
+  <path class="ob-zylka" d="M100 332 H200"/>
+  <g class="ob-iskry"><path d="M58 120 v10 M53 125 h10"/><path d="M250 270 v8 M246 274 h8"/></g></svg>
+      <svg class="hero-rys hero-rys--obraz hero-rys--misa" viewBox="0 0 300 375" role="img" aria-label="Rytuał: ceramiczna czarka z ciepłym olejem i kwiatem kamelii, ułożone kamienie i liście.">
+  <circle class="ob-ksiezyc" cx="150" cy="176" r="104"/>
+  <g class="ob-para"><path d="M128 206 C 118 190, 138 180, 128 164 C 120 150, 134 140, 130 128"/><path d="M152 200 C 144 184, 162 174, 152 156 C 146 144, 158 134, 154 118"/><path d="M176 206 C 168 190, 186 180, 176 164"/></g>
+  <path class="ob-czarka" d="M72 236 C 74 290, 110 316, 150 316 C 190 316, 226 290, 228 236 Z"/>
+  <path class="ob-szkliwo" d="M74 252 C 90 262, 104 250, 118 262 C 132 274, 146 256, 160 266 C 176 278, 190 258, 206 266 C 216 271, 222 262, 227 256 L 228 236 H 72 Z"/>
+  <path class="ob-czarka-rant" d="M128 316 h44 l-4 12 h-36 Z"/>
+  <ellipse class="ob-olej" cx="150" cy="236" rx="78" ry="16"/>
+  <ellipse class="ob-zylka" cx="150" cy="236" rx="78" ry="16"/>
+  <g transform="translate(150 232) scale(0.62 0.26039999999999996) rotate(0)"><path class="ob-platek" transform="rotate(0)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><path class="ob-platek" transform="rotate(60)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><path class="ob-platek" transform="rotate(120)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><path class="ob-platek" transform="rotate(180)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><path class="ob-platek" transform="rotate(240)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><path class="ob-platek" transform="rotate(300)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><path class="ob-platek2" transform="rotate(30) scale(.62)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><path class="ob-platek2" transform="rotate(102) scale(.62)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><path class="ob-platek2" transform="rotate(174) scale(.62)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><path class="ob-platek2" transform="rotate(246) scale(.62)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><path class="ob-platek2" transform="rotate(318) scale(.62)" d="M0 0 C -20 -8, -24 -40, -4 -47 C 2 -43, 6 -49, 10 -45 C 24 -36, 18 -8, 0 0 Z"/><circle class="ob-srodek" r="9"/><circle class="ob-precik" cx="13" cy="0" r="1.7"/><circle class="ob-precik" cx="10.5" cy="7.6" r="1.7"/><circle class="ob-precik" cx="4" cy="12.4" r="1.7"/><circle class="ob-precik" cx="-4" cy="12.4" r="1.7"/><circle class="ob-precik" cx="-10.5" cy="7.6" r="1.7"/><circle class="ob-precik" cx="-13" cy="0" r="1.7"/><circle class="ob-precik" cx="-10.5" cy="-7.6" r="1.7"/><circle class="ob-precik" cx="-4" cy="-12.4" r="1.7"/><circle class="ob-precik" cx="4" cy="-12.4" r="1.7"/><circle class="ob-precik" cx="10.5" cy="-7.6" r="1.7"/></g>
+  <ellipse class="ob-kamien" cx="70" cy="326" rx="30" ry="13"/><ellipse class="ob-kamien2" cx="74" cy="306" rx="22" ry="10"/><ellipse class="ob-kamien" cx="70" cy="290" rx="14" ry="7"/>
+  <g transform="translate(196 334) rotate(-12) scale(1.0)"><path class="ob-lisc" d="M0 0 C 10 -13, 36 -16, 56 0 C 36 13, 10 13, 0 0 Z"/><path class="ob-zylka" d="M3 0 C 20 -1.5, 38 -1.5, 52 0 M16 -1 L24 -7 M28 -1 L36 -7 M16 1 L24 6 M28 1 L36 6"/></g><g transform="translate(204 330) rotate(-48) scale(0.85)"><path class="ob-lisc" d="M0 0 C 10 -13, 36 -16, 56 0 C 36 13, 10 13, 0 0 Z"/><path class="ob-zylka" d="M3 0 C 20 -1.5, 38 -1.5, 52 0 M16 -1 L24 -7 M28 -1 L36 -7 M16 1 L24 6 M28 1 L36 6"/></g><g transform="translate(186 338) rotate(10) scale(0.7)"><path class="ob-lisc" d="M0 0 C 10 -13, 36 -16, 56 0 C 36 13, 10 13, 0 0 Z"/><path class="ob-zylka" d="M3 0 C 20 -1.5, 38 -1.5, 52 0 M16 -1 L24 -7 M28 -1 L36 -7 M16 1 L24 6 M28 1 L36 6"/></g>
+  <path class="ob-guasha" d="M214 300 C 224 284, 252 282, 262 296 C 268 306, 258 318, 244 316 C 236 314, 232 322, 222 320 C 210 318, 208 308, 214 300 Z"/>
+  <g class="ob-iskry"><path d="M60 120 v10 M55 125 h10"/><path d="M246 140 v8 M242 144 h8"/></g></svg>
       <svg class="hero-rys hero-rys--natura" viewBox="0 0 300 375" role="img" aria-label="Martwa natura: buteleczka olejku z pipetą, gałązka eukaliptusa, płytka gua sha i roller do masażu twarzy na złożonym ręczniku.">
         <ellipse cx="150" cy="190" rx="118" ry="128" fill="#fff" opacity=".6"/>
         <g transform="translate(15 -12) scale(.92)">
@@ -328,7 +352,7 @@
       <div class="bon" aria-hidden="true">
         <svg class="bon__liscie" viewBox="0 0 300 180" preserveAspectRatio="xMaxYMid slice"><g fill="none" stroke="var(--bon-linie)" stroke-width="1.2" opacity=".7"><path d="M300 10 C 240 40, 200 90, 190 180"/><path d="M300 50 C 250 70, 220 120, 220 180"/><path d="M300 90 C 270 110, 250 140, 250 180"/><path d="M250 30 C 230 50, 215 80, 205 110"/></g></svg>
         <svg class="bon__znak" viewBox="0 0 64 64"><use href="#znak"/></svg>
-        <span class="bon__marka"><span class="sr">Kothe</span><span aria-hidden="true"><svg class="litera-k" viewBox="0 0 80 100"><use class="litera-k__szeryf" href="#litera-k"/><use class="litera-k__lekka" href="#litera-k-lekka"/></svg>OTHE</span><span class="kropka">.</span></span>
+        <span class="bon__marka"><span class="sr">Kothe</span><span aria-hidden="true"><svg class="inicjal-k" viewBox="0 0 100 140"><use href="#inicjal-k"/></svg>OTHE</span><span class="kropka">.</span></span>
         <span class="bon__haslo">twarzogniotki</span>
         <span class="bon__tytul" data-bon-wartosc>Voucher · 250 zł</span>
         <span class="bon__dla" data-bon-dla>dla Ciebie</span>
@@ -621,7 +645,7 @@
 
 <footer class="stopka">
   <svg class="stopka__znak" viewBox="0 0 64 64" aria-hidden="true"><use href="#znak"/></svg>
-  <p class="stopka__marka"><span class="sr">Kothe</span><span aria-hidden="true"><svg class="litera-k" viewBox="0 0 80 100"><use class="litera-k__szeryf" href="#litera-k"/><use class="litera-k__lekka" href="#litera-k-lekka"/></svg>OTHE</span><span class="kropka">.</span></p>
+  <p class="stopka__marka"><span class="sr">Kothe</span><span aria-hidden="true"><svg class="inicjal-k" viewBox="0 0 100 140"><use href="#inicjal-k"/></svg>OTHE</span><span class="kropka">.</span></p>
   <p class="stopka__haslo">twarzogniotki</p>
   <p class="stopka__male">© 2026 Kothe. · gabinet masażu twarzy · dane kontaktowe przykładowe</p>
 </footer>
@@ -672,15 +696,65 @@
   <a href="?wersja=d" data-wersja-link="d" title="glina i szałwia">D</a>
   <a href="?wersja=e" data-wersja-link="e" title="lawenda i perła">E</a>
   <a href="?wersja=f" data-wersja-link="f" title="noc i złoto (ciemna)">F</a>
+  <span class="przelacznik__obraz"><span>Obraz</span>
+  <a href="?obraz=kamelia" data-obraz-link="kamelia" title="gałązka kamelii">1</a>
+  <a href="?obraz=bonsai" data-obraz-link="bonsai" title="bonsai">2</a>
+  <a href="?obraz=misa" data-obraz-link="misa" title="czarka z olejem">3</a></span>
   <a href="logo.html">logo</a>
 </div>
 
 <!-- ============ RYSUNKI (symbole SVG) ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="litera-k" viewBox="0 0 80 100" overflow="visible"><g fill="currentColor"><path d="M7 100 C 9.5 76, 6.5 46, 10 6 Q 11 0 13 0 Q 15 0 16 6 C 18 46, 16.5 74, 19 100 Z"/><path d="M15 62 C 30 46, 47 26, 63 5 Q 66 1.5 68 4 C 52 28, 35 50, 17.5 68 Z"/><path d="M30.5 47 C 40 60, 50 78, 61 93 C 64.5 97.5, 70 99.5, 76 98 C 71 102, 61 102, 56 96 C 45 81, 34 65, 25.5 53 Z"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 24 Q 6 19 3 11"/><path d="M46 28 Q 54 26 59 19"/><path d="M47 75 Q 55 73 59 67"/></g><g class="litera-k__lisc"><path d="M3 11 C 0 6, 1.5 1, 5.5 -1 C 7 4, 6 8.5, 3 11 Z"/><path d="M59 19 C 61.5 13, 67 10.5, 72 11.5 C 69.5 17, 64.5 20, 59 19 Z"/><path d="M66.5 3 C 68.5 -2, 73.5 -4, 78 -3 C 75.5 1.5, 71.5 4, 66.5 3 Z"/><path d="M59 67 C 60.5 61.5, 65 58.5, 70 58.5 C 68.5 64, 64.5 67.5, 59 67 Z"/></g></symbol>
-    <symbol id="litera-k-lekka" viewBox="0 0 80 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 99 C 13.5 72, 10.5 40, 12.5 2" stroke-width="5.4"/><path d="M14 63 C 30 46, 46 26, 63 3" stroke-width="5.4"/><path d="M28 48 C 39 62, 50 80, 60 93 C 63 97, 68 98.5, 73 97" stroke-width="5.4"/><path d="M11.8 24 Q 7 19 4 11" stroke-width="2.4"/><path d="M47 25 Q 54 23 58 17" stroke-width="2.4"/><path d="M47 75 Q 54 73 58 67" stroke-width="2.4"/></g><g class="litera-k__lisc"><path d="M4 11 C 1 6, 2.5 1, 6.5 -1 C 8 4, 7 8.5, 4 11 Z"/><path d="M58 17 C 60.5 11, 66 8.5, 71 9.5 C 68.5 15, 63.5 18, 58 17 Z"/><path d="M63 3 C 65 -2, 70 -4, 74.5 -3 C 72 1.5, 68 4, 63 3 Z"/><path d="M58 67 C 59.5 61.5, 64 58.5, 69 58.5 C 67.5 64, 63.5 67.5, 58 67 Z"/></g></symbol>
-    <symbol id="litera-k-paczki" viewBox="0 0 80 100" overflow="visible"><g fill="currentColor"><path d="M7 100 C 9.5 76, 6.5 46, 10 6 Q 11 0 13 0 Q 15 0 16 6 C 18 46, 16.5 74, 19 100 Z"/><path d="M15 62 C 30 46, 47 26, 63 5 Q 66 1.5 68 4 C 52 28, 35 50, 17.5 68 Z"/><path d="M30.5 47 C 40 60, 50 78, 61 93 C 64.5 97.5, 70 99.5, 76 98 C 71 102, 61 102, 56 96 C 45 81, 34 65, 25.5 53 Z"/><circle cx="4" cy="17" r="2"/><circle cx="7" cy="15.5" r="1.6"/><circle cx="56.5" cy="26" r="1.8"/><circle cx="66.6" cy="3" r="2.6"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 26 L 4 17"/><path d="M7.5 21.5 L 7 16"/><path d="M47 28 L 56 26"/><path d="M15.5 84 L 21 80" stroke-width="1.6"/></g></symbol>
+    <symbol id="inicjal-k" viewBox="0 0 100 140" overflow="visible">
+  <mask id="inicjal-k-kora" maskUnits="userSpaceOnUse" x="-10" y="-10" width="125" height="160">
+    <rect x="-10" y="-10" width="125" height="160" fill="#fff"/>
+    <g fill="none" stroke="#000" stroke-linecap="round" stroke-width="1.3">
+      <!-- słoje pnia -->
+      <path d="M16 124 C 18 112, 15 102, 17 92 C 19 84, 16 76, 18 70"/>
+      <path d="M22 120 C 21 110, 24 100, 22 90"/>
+      <path d="M26 126 C 25 118, 27 110, 25 104"/>
+      <path d="M17 62 C 15 54, 13 46, 15 38 C 16 32, 15 26, 17 18"/>
+      <path d="M22 56 C 21 48, 20 40, 21 32 C 22 26, 21 20, 22 14"/>
+      <path d="M19 80 l3 -3 M15 50 l3 -2 M23 40 l-3 -3"/>
+      <!-- słoje ramienia -->
+      <path d="M33 72 C 40 66, 44 60, 46 52"/>
+      <path d="M38 76 C 44 70, 49 62, 51 54"/>
+      <path d="M57 38 C 62 33, 68 29, 74 23 C 78 19, 81 14, 83 10"/>
+      <path d="M53 44 l4 -1"/>
+      <!-- słoje nogi -->
+      <path d="M48 74 C 53 80, 57 88, 59 96"/>
+      <path d="M53 72 C 58 80, 62 88, 63 94"/>
+      <path d="M62 106 C 66 113, 72 118, 80 122"/>
+      <path d="M66 104 C 70 110, 76 115, 84 118"/>
+    </g>
+    <!-- krótkie spękania kory -->
+    <g fill="none" stroke="#000" stroke-linecap="round" stroke-width="1">
+      <path d="M14 108 l2 -4 M24 84 l-2 -4 M13 70 l3 -3 M20 24 l-3 -3 M24 30 l-2 3 M42 62 l3 -2 M47 46 l3 1 M66 30 l3 -1 M56 90 l3 0 M71 116 l2 -2 M88 124 l-3 -1"/>
+    </g>
+    <!-- sęk -->
+    <ellipse cx="21" cy="98" rx="3" ry="5" fill="none" stroke="#000" stroke-width="1.2"/><ellipse cx="21" cy="98" rx="1.2" ry="2.4" fill="#000"/>
+  </mask>
+  <g fill="currentColor" mask="url(#inicjal-k-kora)">
+    <!-- pień z korzeniami i ułamanym wierzchołkiem -->
+    <path d="M4 134 C 9 131, 13 126, 13 116 C 13 102, 9 92, 13 80 C 16 70, 11 60, 10 48 C 9 36, 13 26, 12 14 L 11 6 L 15 9 L 18 2 L 21 8 L 25 4 L 26 12 C 26 24, 23 34, 25 46 C 27 58, 31 66, 29 78 C 27 90, 25 100, 28 112 C 30 122, 34 128, 42 133 C 34 133, 30 130, 27 128 C 25 132, 22 135, 18 136 C 16 132, 15 130, 13 130 C 11 133, 8 135, 4 134 Z"/>
+    <!-- ramię: powyginana gałąź w górę -->
+    <path d="M27 74 C 36 68, 42 60, 44 50 C 46 40, 54 36, 62 32 C 70 28, 76 20, 80 12 C 82 7, 85 3, 89 1 C 90 5, 88 9, 86 13 C 82 22, 76 30, 68 36 C 60 42, 56 46, 54 56 C 52 66, 42 76, 29 86 Z"/>
+    <!-- odrost z ramienia -->
+    <path d="M58 36 C 56 28, 56 22, 60 16 C 61 22, 62 28, 62 33 Z"/>
+    <!-- noga: gałąź w dół, zakończona zawinięciem -->
+    <path d="M42 66 C 50 72, 57 82, 60 94 C 62 104, 68 112, 78 118 C 86 122, 94 121, 97 114 C 101 122, 96 131, 84 131 C 72 131, 62 122, 56 110 C 52 100, 50 90, 40 80 Z"/>
+    <!-- drobne gałązki -->
+    <path d="M12 30 C 8 26, 4 22, 1 16 C 5 19, 9 22, 13 26 Z"/>
+    <path d="M60 98 C 66 96, 72 92, 76 86 C 74 93, 68 98, 61 102 Z"/>
+  </g>
+  <g class="inicjal-k__lisc">
+    <path d="M1 16 C -3 10, -1 3, 4 0 C 6 6, 5 12, 1 16 Z"/>
+    <path d="M60 16 C 60 9, 64 4, 70 2 C 70 8, 66 14, 60 16 Z"/>
+    <path d="M76 86 C 78 80, 84 77, 90 78 C 88 84, 82 87, 76 86 Z"/>
+    <path d="M89 1 C 93 -3, 98 -3, 102 -1 C 99 3, 94 5, 89 1 Z"/>
+  </g>
+</symbol>
     <symbol id="znak" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M25 63 C 23 52, 20 42, 21 30" stroke-width="1.43"/><circle cx="21" cy="29" r="1.8" fill="currentColor" stroke="none"/><path d="M21 29 L22.8 18.7"/><circle cx="22.8" cy="18.7" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L20.1 20.0"/><circle cx="20.1" cy="20.0" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L17.1 19.3"/><circle cx="17.1" cy="19.3" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L15.5 21.9"/><circle cx="15.5" cy="21.9" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L12.5 22.8"/><circle cx="12.5" cy="22.8" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L12.5 25.9"/><circle cx="12.5" cy="25.9" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L10.5 28.3"/><circle cx="10.5" cy="28.3" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L12.2 30.9"/><circle cx="12.2" cy="30.9" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L11.7 33.9"/><circle cx="11.7" cy="33.9" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L14.5 35.3"/><circle cx="14.5" cy="35.3" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L15.7 38.1"/><circle cx="15.7" cy="38.1" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L18.8 37.7"/><circle cx="18.8" cy="37.7" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L21.4 39.5"/><circle cx="21.4" cy="39.5" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L23.8 37.6"/><circle cx="23.8" cy="37.6" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L25.6 25.1" opacity=".6"/><path d="M21 29 L25.9 29.9" opacity=".6"/><g transform="translate(37 22) rotate(58) scale(1)"><path d="M0 0 V-7 M0 -7 L-3.2 -10.5 M0 -7 L-1.3 -11.6 M0 -7 L1.3 -11.6 M0 -7 L3.2 -10.5"/><ellipse cx="0" cy=".8" rx=".8" ry="1.4" fill="currentColor" stroke="none"/></g><g transform="translate(46 13) rotate(72) scale(0.9)"><path d="M0 0 V-7 M0 -7 L-3.2 -10.5 M0 -7 L-1.3 -11.6 M0 -7 L1.3 -11.6 M0 -7 L3.2 -10.5"/><ellipse cx="0" cy=".8" rx=".8" ry="1.4" fill="currentColor" stroke="none"/></g><g transform="translate(55 19) rotate(84) scale(0.8)"><path d="M0 0 V-7 M0 -7 L-3.2 -10.5 M0 -7 L-1.3 -11.6 M0 -7 L1.3 -11.6 M0 -7 L3.2 -10.5"/><ellipse cx="0" cy=".8" rx=".8" ry="1.4" fill="currentColor" stroke="none"/></g><g transform="translate(60 7) rotate(95) scale(0.65)"><path d="M0 0 V-7 M0 -7 L-3.2 -10.5 M0 -7 L-1.3 -11.6 M0 -7 L1.3 -11.6 M0 -7 L3.2 -10.5"/><ellipse cx="0" cy=".8" rx=".8" ry="1.4" fill="currentColor" stroke="none"/></g><path d="M30 40 C 38 37, 46 37, 54 33" stroke-width=".8" stroke-dasharray="1 3" opacity=".5"/></g></symbol>
     <g id="krwinka">
       <ellipse rx="22" ry="17" fill="#b5654a" stroke="#4a2a20" stroke-width="2"/>

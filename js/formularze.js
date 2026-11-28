@@ -139,5 +139,16 @@
         history.replaceState(null, '', u);
       });
     });
+    const o = document.documentElement.dataset.obraz;
+    przel.querySelectorAll('[data-obraz-link]').forEach(a => {
+      if (a.dataset.obrazLink === o) a.setAttribute('aria-current', 'true');
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.documentElement.dataset.obraz = a.dataset.obrazLink;
+        przel.querySelectorAll('[data-obraz-link]').forEach(x => x.toggleAttribute('aria-current', x === a));
+        const u = new URL(location.href); u.searchParams.set('obraz', a.dataset.obrazLink);
+        history.replaceState(null, '', u);
+      });
+    });
   }
 })();

@@ -137,9 +137,12 @@ a { color: inherit; text-underline-offset: 3px; }
 .hero__przyciski { display: flex; flex-wrap: wrap; gap: 14px; }
 .hero__ryc { margin: 0; }
 .hero__ryc .luk { aspect-ratio: 4 / 5; max-width: 440px; margin-left: auto; background: radial-gradient(circle at 50% 40%, var(--papier), var(--jasny) 70%); }
-/* hero: A = rysunek jedną linią (rysuje się sam), B = martwa natura */
-.hero-rys--natura, [data-wersja="b"] .hero-rys--linia { display: none; }
+/* hero: B = martwa natura; pozostałe wersje = statyczny obraz wybrany atrybutem <html data-obraz="kamelia|bonsai|misa"> */
+.luk .hero-rys--natura, .luk .hero-rys--obraz { display: none; }   /* .luk – mocniejsze niż „.luk svg { display: block }” */
 [data-wersja="b"] .hero-rys--natura { display: block; }
+:root:not([data-wersja="b"])[data-obraz="kamelia"] .hero-rys--kamelia,
+:root:not([data-wersja="b"])[data-obraz="bonsai"] .hero-rys--bonsai,
+:root:not([data-wersja="b"])[data-obraz="misa"] .hero-rys--misa { display: block; }
 .linia { stroke-dasharray: 1; stroke-dashoffset: 1; animation: linia-rysuj 3.2s ease-in-out .3s forwards; }
 .linia--3 { animation-delay: 1.6s; animation-duration: 2.4s; }
 .linia--2 { animation-delay: 2.8s; animation-duration: 1.2s; }
@@ -682,22 +685,6 @@ body.lupa-otwarta .przelacznik { display: none; }
 /* =====================================================================
    v4: litera K jako gałązka, palety C–F, pielęgnacja, efekty, mapa
    ===================================================================== */
-/* ---------- K-gałązka w napisie KOTHE. (symbol #litera-k w index.html; wariant z pączkami: #litera-k-paczki) ---------- */
-.litera-k {
-  display: inline-block; height: .66em; width: .53em; overflow: visible;
-  vertical-align: baseline; margin-right: .3em; fill: currentColor;
-}
-.hero__tytul .litera-k { margin-right: .28em; }
-.litera-k__lisc { fill: var(--lisc, var(--ton)); }
-.stopka .litera-k__lisc { fill: var(--stopka-kropka); }
-.bon .litera-k__lisc { fill: var(--bon-kropka); }
-[data-wersja="b"] { --lisc: var(--roz); }   /* w wersji B listki jak płatki wiśni */
-/* B ma cienki, jednoliniowy krój (Josefin 300) – tam lżejsza gałązka bez kontrastu grubości */
-.litera-k__lekka { display: none; }
-[data-wersja="b"] .litera-k__szeryf { display: none; }
-[data-wersja="b"] .litera-k__lekka { display: inline; }
-[data-wersja="b"] .litera-k { height: .7em; width: .56em; margin-right: .28em; }
-
 /* ---------- palety C–F (układ jak w wersji A, inne kolory) ---------- */
 /* C – matcha i ryż (japoński rodowód Kobido) */
 [data-wersja="c"] {
@@ -775,7 +762,7 @@ body.lupa-otwarta .przelacznik { display: none; }
 [data-wersja="c"] .hero__tytul .kropka, [data-wersja="d"] .hero__tytul .kropka,
 [data-wersja="e"] .hero__tytul .kropka, [data-wersja="f"] .hero__tytul .kropka { color: var(--ton); }
 
-@media (max-width: 480px) { .przelacznik span { display: none; } .przelacznik a { min-width: 28px; padding: 6px 7px; } }
+@media (max-width: 480px) { .przelacznik > span:first-child { display: none; } .przelacznik a { min-width: 28px; padding: 6px 7px; } }
 
 /* ---------- przed wizytą / po zabiegu ---------- */
 .pielegnacja { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 48px; }
@@ -841,8 +828,50 @@ body.lupa-otwarta .przelacznik { display: none; }
 .dojazd__opis li { padding: 10px 0; border-bottom: 1px solid var(--linia); }
 .dojazd__opis li strong { display: block; font-weight: 500; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--drugi); }
 @media (max-width: 760px) { .dojazd { grid-template-columns: 1fr; gap: 24px; } }
-/* rysunek jedną linią w hero – kolory wpisane w SVG, tu podmieniane na kolory wersji */
-.hero-rys--linia [stroke="#7a1f35"] { stroke: var(--akcent); }
-.hero-rys--linia [fill="#c4a05a"] { fill: var(--ton); }
-.hero-rys--linia [fill="#fdf8f3"] { fill: var(--papier); }
-[data-wersja="f"] .hero-rys--linia [stroke="#7a1f35"] { stroke: #7a2f3c; }
+
+/* ---------- K jako inicjał z bajki: większa, powyginana gałąź z korą (symbol #inicjal-k) ----------
+   viewBox 0 0 100 140, linia pisma na y=128 → wierzchołek ~1em nad linią, korzenie lekko pod nią */
+.inicjal-k {
+  display: inline-block; height: 1.11em; width: .79em; overflow: visible;
+  vertical-align: -.095em; margin-right: .12em; color: var(--inicjal, var(--akcent));
+}
+.inicjal-k__lisc { fill: var(--lisc, var(--ton)); }
+.stopka .inicjal-k { color: var(--stopka-kropka); }
+.stopka .inicjal-k__lisc { fill: var(--stopka-tekst); }
+.bon .inicjal-k { color: var(--bon-kropka); }
+.bon .inicjal-k__lisc { fill: var(--bon-linie); }
+[data-wersja="b"] { --lisc: var(--roz); }
+[data-wersja="f"] { --inicjal: var(--ton); --lisc: var(--akcent); }
+.logo__napis, .stopka__marka, .bon__marka { white-space: nowrap; }
+
+/* ---------- statyczne obrazy w hero (kamelia / bonsai / czarka) ---------- */
+.hero-rys--obraz * { stroke: var(--tusz); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hero-rys--obraz .ob-ksiezyc { fill: var(--papier); opacity: .75; stroke: none; }
+.hero-rys--obraz .ob-galaz { fill: none; stroke: var(--kora-kolor, #6b4a3a); }
+.hero-rys--obraz .ob-pien { fill: var(--kora-kolor, #6b4a3a); }
+.hero-rys--obraz .ob-kora { fill: none; stroke: color-mix(in srgb, var(--papier) 55%, transparent); stroke-width: 1.2; }
+.hero-rys--obraz .ob-lisc { fill: var(--zielen, #6f7d55); }
+.hero-rys--obraz .ob-listowie { fill: var(--zielen, #6f7d55); }
+.hero-rys--obraz .ob-mech { fill: color-mix(in srgb, var(--zielen, #6f7d55) 70%, var(--papier)); }
+.hero-rys--obraz .ob-zylka { fill: none; stroke: color-mix(in srgb, var(--tusz) 55%, transparent); stroke-width: 1; }
+.hero-rys--obraz .ob-platek { fill: var(--akcent); }
+.hero-rys--obraz .ob-platek2 { fill: color-mix(in srgb, var(--akcent) 70%, var(--papier)); }
+.hero-rys--obraz .ob-pak { fill: var(--akcent); }
+.hero-rys--obraz .ob-srodek { fill: var(--ton); }
+.hero-rys--obraz .ob-precik { fill: var(--ton); stroke-width: 1; }
+.hero-rys--obraz .ob-czarka { fill: var(--akcent); }
+.hero-rys--obraz .ob-czarka-rant { fill: var(--akcent-ciemny); }
+.hero-rys--obraz .ob-szkliwo { fill: color-mix(in srgb, var(--ton-jasny) 85%, var(--papier)); }
+.hero-rys--obraz .ob-olej { fill: var(--ton); stroke: none; }
+.hero-rys--obraz .ob-kamien { fill: color-mix(in srgb, var(--tusz) 70%, var(--papier)); }
+.hero-rys--obraz .ob-kamien2 { fill: color-mix(in srgb, var(--tusz) 45%, var(--papier)); }
+.hero-rys--obraz .ob-guasha { fill: color-mix(in srgb, var(--ton-jasny) 60%, var(--akcent) 25%); }
+.hero-rys--obraz .ob-para { fill: none; stroke: color-mix(in srgb, var(--tusz) 35%, transparent); stroke-width: 1.4; }
+.hero-rys--obraz .ob-iskry { fill: none; stroke: var(--ton); stroke-width: 1.6; }
+[data-wersja="c"] { --zielen: #6b7a4c; }
+[data-wersja="d"] { --zielen: #7d8b70; --kora-kolor: #5a3e30; }
+[data-wersja="e"] { --zielen: #7c8a78; }
+.przelacznik__obraz { display: contents; }
+.przelacznik__obraz > span { margin: 0 6px 0 10px; opacity: .75; }
+[data-wersja="b"] .przelacznik__obraz { display: none; }
+@media (max-width: 480px) { .przelacznik__obraz > span { display: none; } .przelacznik { flex-wrap: wrap; max-width: calc(100vw - 24px); } }
