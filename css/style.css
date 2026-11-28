@@ -137,6 +137,24 @@ a { color: inherit; text-underline-offset: 3px; }
 .hero__przyciski { display: flex; flex-wrap: wrap; gap: 14px; }
 .hero__ryc { margin: 0; }
 .hero__ryc .luk { aspect-ratio: 4 / 5; max-width: 440px; margin-left: auto; background: radial-gradient(circle at 50% 40%, var(--papier), var(--jasny) 70%); }
+.masaz__rekaw { fill: var(--akcent); }
+.masaz__opaska { stroke: var(--ton); }
+.masaz__strzalki { stroke: var(--akcent); opacity: .55; }
+.masaz__tor { stroke-dasharray: 3 8; animation: masaz-tor 1.6s linear infinite; }
+.masaz__iskry { fill: var(--ton); }
+.masaz__iskry use { transform-box: fill-box; transform-origin: center; animation: masaz-iskra 4.8s ease-in-out infinite; }
+.masaz__iskry use:nth-child(2) { animation-delay: 1.6s; }
+.masaz__iskry use:nth-child(3) { animation-delay: 3.2s; }
+.masaz__dlon--l { animation: masaz-l 4.8s ease-in-out infinite; }
+.masaz__dlon--p { animation: masaz-p 4.8s ease-in-out infinite; }
+@keyframes masaz-l { 0%, 100% { translate: 6px 26px; } 50% { translate: -8px -16px; } }
+@keyframes masaz-p { 0%, 100% { translate: -6px 26px; } 50% { translate: 8px -16px; } }
+@keyframes masaz-tor { to { stroke-dashoffset: -22; } }
+@keyframes masaz-iskra { 0%, 60%, 100% { opacity: 0; scale: .4; } 75% { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .masaz__dlon, .masaz__tor, .masaz__iskry use { animation: none; }
+  .masaz__iskry use { opacity: .8; }
+}
 .hero__ryc figcaption { margin-top: 18px; text-align: right; font: italic 500 1rem var(--font-ozdobny); color: var(--tekst-2); }
 @media (max-width: 820px) {
   .hero__tytul { margin-right: -.28em; }

@@ -110,25 +110,6 @@
   // miniatury na tablicach atlasu (statyczne – ruch jest dopiero pod lupą)
   okazy.forEach(o => o.querySelector('.okaz__winieta').appendChild(ilustracja(o.dataset.zabieg)));
 
-  // rycina w hero: sama twarz + cień liści
-  const hero = document.getElementById('hero-ilustracja');
-  if (hero) {
-    const baza = document.getElementById('ilustracja-baza').content.cloneNode(true);
-    const svg = baza.querySelector('svg');
-    svg.setAttribute('viewBox', '-5 -70 310 387');
-    svg.setAttribute('preserveAspectRatio', 'xMidYMax slice');
-    svg.querySelector('.ilustracja__tlo').remove();
-    svg.querySelectorAll(':scope > rect').forEach(r => r.remove());   // tło daje rama .luk
-    svg.insertAdjacentHTML('beforeend', `
-      <g class="cien-lisci" fill="#4a2a20" opacity=".07">
-        <path d="M270 10 C 220 40, 200 90, 230 150 C 250 110, 262 70, 270 10 Z"/>
-        <path d="M270 80 C 230 110, 220 150, 250 200 C 262 170, 270 130, 270 80 Z"/>
-        <path d="M30 230 C 70 210, 100 230, 110 310 H 30 Z"/>
-      </g>
-      <use href="#znak" x="196" y="196" width="104" height="104" class="hero__dmuchawiec"/>`);
-    hero.appendChild(baza);
-  }
-
   okazy.forEach(o => o.addEventListener('click', () => otworz(o)));
   opis.querySelector('.opis__zamknij').addEventListener('click', zamknij);
   opis.querySelectorAll('[data-krok]').forEach(b => b.addEventListener('click', () => przelacz(+b.dataset.krok)));
