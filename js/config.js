@@ -35,6 +35,15 @@ window.KOTHE = {
   // Podgląd przy wyłączonym: dopisz do adresu ?popup=1
   popup: { wlaczony: false, rabat: '−15%', kod: 'PIERWSZY15', poSekundach: 12 },
 
+  // voucher „w bibule”: karta w sekcji Vouchery najpierw zawinięta w bibułę ze sznurkiem i dmuchawcem,
+  // klik rozwiązuje kokardę i rozkłada bibułę. Podgląd przy wyłączonym: dopisz do adresu ?koperta=1
+  kopertaVouchera: false,
+
   // przełącznik wersji A/B w rogu – tylko na czas wybierania wyglądu
   przelacznikWersji: true,
+
+  // dodatki (js/dodatki.js) – lista włączonych, np. ['quiz', 'mapa']. Do wyboru: 'quiz' (dobierz zabieg), 'mapa' (mapa twarzy),
+  // 'automasaz' (3 minuty automasażu), 'czymoge' (czy mogę przyjść?), 'seria' (co daje seria), 'polecenie' (poleć przyjaciółce).
+  // Podgląd bez zmiany: dopisz do adresu ?dodatki=quiz,mapa  albo  ?dodatki=wszystkie
+  dodatki: [],
 };
