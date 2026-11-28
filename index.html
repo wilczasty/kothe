@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kothe. — masaż twarzy · the art of care</title>
+<title>Kothe. — masaż twarzy · twarzogniotki</title>
 <meta name="description" content="Kothe. — gabinet masażu twarzy w Gdańsku: Kobido, Zoga Face Integration, Sei Kao i taping estetyczny twarzy. Rezerwacja online, vouchery, warsztaty automasażu.">
 <meta name="theme-color" content="#f9efe7">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -52,7 +52,7 @@
   <div class="hero__tekst">
     <svg class="hero__znak" viewBox="0 0 64 64" aria-hidden="true"><use href="#znak"/></svg>
     <h1 class="hero__tytul">KOTHE<span class="kropka">.</span></h1>
-    <p class="hero__haslo">the art of care</p>
+    <p class="hero__haslo">twarzogniotki</p>
     <p class="hero__lead"><em>Sztuka troski o Twoją twarz.</em> Japońskie i&nbsp;manualne masaże twarzy, które działają od środka — na krążenie, limfę, powięź i&nbsp;mięśnie.</p>
     <div class="hero__przyciski">
       <a class="btn btn--glowny" href="#rezerwacja">Zarezerwuj wizytę</a>
@@ -61,50 +61,75 @@
   </div>
   <figure class="hero__ryc">
     <div class="luk">
-      <svg class="masaz" viewBox="0 0 300 375" role="img" aria-label="Ilustracja: klientka leży z zamkniętymi oczami, a dłonie masażystki przesuwają się po jej policzkach od żuchwy ku skroniom.">
-        <defs>
-          <g id="dlon">
-            <path d="M-23 -240 H23 V-8 H-23 Z" class="masaz__rekaw" stroke="#4a2a20" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M-24 -16 H24 V2 H-24 Z" fill="#f6efe4" stroke="#4a2a20" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M-18 10 Q-33 22 -32 46 Q-30 56 -21 50" fill="#e6b896" stroke="#4a2a20" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M-19 2 C-21 30 -21 58 -17 80 Q-13 99 0 99 Q14 99 17 82 C20 60 20 30 19 2 Z" fill="#e6b896" stroke="#4a2a20" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M-8 60 V92 M2 62 V96 M11 60 V90" stroke="#4a2a20" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+      <svg class="hero-rys hero-rys--linia" viewBox="0 0 300 375" role="img" aria-label="Rysunek jedną linią: kobieta z zamkniętymi oczami, dłoń masażystki dotyka jej policzka.">
+        <circle cx="176" cy="176" r="96" fill="#fdf8f3" opacity=".7"/>
+        <circle cx="232" cy="104" r="5" fill="#c4a05a"/>
+        <circle cx="246" cy="128" r="2.5" fill="#c4a05a"/>
+        <g fill="none" stroke="#7a1f35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <!-- profil: kark, głowa z kokiem, czoło, nos, usta, broda, szyja, obojczyk -->
+          <path class="linia" pathLength="1" d="M40 372 C 70 352, 100 340, 112 312 C 120 290, 118 262, 108 240 C 92 206, 88 168, 98 136 C 104 116, 112 104, 120 96 C 108 92, 98 80, 104 66 C 112 50, 136 50, 140 66 C 142 76, 136 86, 126 90 C 146 78, 172 80, 188 96 C 200 108, 204 124, 202 140 C 201 150, 204 156, 206 162 C 210 172, 214 182, 222 194 C 225 199, 220 202, 212 203 C 210 207, 212 210, 214 214 C 212 218, 208 219, 206 221 C 210 225, 210 230, 204 233 C 202 240, 206 248, 204 254 C 200 262, 188 266, 176 266 C 172 282, 172 300, 176 318 C 182 340, 214 352, 262 360"/>
+          <!-- zamknięte oko -->
+          <path class="linia linia--2" pathLength="1" d="M178 168 C 184 174, 192 174, 197 168 M182 173 l-3 5 M188 175 v5 M194 173 l2 5"/>
+          <!-- ucho -->
+          <path class="linia linia--2" pathLength="1" d="M134 178 C 128 170, 118 176, 122 190 C 124 200, 134 206, 140 202"/>
+          <!-- dłoń masażystki: palce na policzku, ruch ku górze -->
+          <path class="linia linia--3" pathLength="1" d="M246 375 C 240 334, 228 302, 212 282 C 204 272, 198 262, 194 252 L 195.7 232.9 L 176.8 198.6 Q 174.2 193.8 166.7 193.7 Q 162.8 200.0 165.4 204.8 L 184.3 239.1 M 185.5 244.6 L 162.9 208.1 Q 159.8 203.1 152.6 203.8 Q 148.8 209.9 151.9 214.9 L 174.5 251.4 M 175.1 256.8 L 154.3 223.9 Q 151.4 219.3 144.7 220.0 Q 141.3 225.7 144.1 230.3 L 164.9 263.2 M 162 266 C 160 300, 168 340, 176 375"/>
+        </g>
+        <!-- ruch dłoni -->
+        <g class="linia-ruch" fill="none" stroke="#c4a05a" stroke-width="2" stroke-linecap="round">
+          <path d="M150 192 C 148 170, 154 150, 168 136" stroke-dasharray="2 6"/>
+          <path d="M159 136 l10 -1 l-1 10"/>
+        </g>
+      </svg>
+      <svg class="hero-rys hero-rys--natura" viewBox="0 0 300 375" role="img" aria-label="Martwa natura: buteleczka olejku z pipetą, gałązka eukaliptusa, płytka gua sha i roller do masażu twarzy na złożonym ręczniku.">
+        <ellipse cx="150" cy="190" rx="118" ry="128" fill="#fff" opacity=".6"/>
+        <g transform="translate(15 -12) scale(.92)">
+  <g stroke="#4d3f38" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+          <!-- eukaliptus -->
+          <g class="natura__galazka">
+            <path d="M108 300 C 104 240, 112 170, 150 96" fill="none"/>
+            <g fill="#8fa3b5">
+              <ellipse cx="146" cy="104" rx="11" ry="8" transform="rotate(-30 146 104)"/>
+              <ellipse cx="160" cy="118" rx="12" ry="9" transform="rotate(10 160 118)"/>
+              <ellipse cx="126" cy="132" rx="12" ry="9" transform="rotate(-20 126 132)"/>
+              <ellipse cx="144" cy="150" rx="13" ry="9" transform="rotate(15 144 150)"/>
+              <ellipse cx="108" cy="170" rx="13" ry="9" transform="rotate(-15 108 170)"/>
+              <ellipse cx="130" cy="188" rx="13" ry="10" transform="rotate(20 130 188)"/>
+              <ellipse cx="96" cy="212" rx="12" ry="9" transform="rotate(-10 96 212)"/>
+            </g>
           </g>
-          <path id="iskra" d="M0 -7 Q1 -1 7 0 Q1 1 0 7 Q-1 1 -7 0 Q-1 -1 0 -7 Z"/>
-        </defs>
-        <!-- poduszka / ręcznik pod głową -->
-        <ellipse cx="150" cy="190" rx="128" ry="112" fill="#fff" opacity=".55"/>
-        <path d="M34 375 q14 -74 116 -78 q102 4 116 78 Z" fill="#f6efe4" stroke="#4a2a20" stroke-width="3"/>
-        <path d="M70 360 q30 -40 80 -44 M230 360 q-30 -40 -80 -44" fill="none" stroke="#4a2a20" stroke-width="2" opacity=".35"/>
-        <g transform="translate(0 60)">
-          <path d="M128 212 v40 q22 14 44 0 v-40" fill="#ecc8aa" stroke="#4a2a20" stroke-width="3"/>
-          <ellipse cx="150" cy="140" rx="74" ry="90" fill="#ecc8aa" stroke="#4a2a20" stroke-width="3"/>
-          <path d="M76 140 C 70 70, 116 50, 150 50 C 186 50, 232 70, 224 140 C 214 104, 196 86, 160 84 C 150 100, 120 108, 92 106 C 84 116, 80 126, 76 140 Z" fill="#5c3527" stroke="#4a2a20" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M84 104 C 92 50, 208 50, 216 104" fill="none" class="masaz__opaska" stroke-width="13" stroke-linecap="round"/>
-          <path d="M108 142 q14 10 28 0 M164 142 q14 10 28 0" fill="none" stroke="#4a2a20" stroke-width="3" stroke-linecap="round"/>
-          <path d="M112 147 l-4 5 M122 150 v6 M132 147 l4 5 M168 147 l-4 5 M178 150 v6 M188 147 l4 5" stroke="#4a2a20" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M150 150 q-7 18 4 22" fill="none" stroke="#4a2a20" stroke-width="3.5" stroke-linecap="round"/>
-          <ellipse cx="116" cy="178" rx="13" ry="8" fill="#d98b6f" opacity=".6"/><ellipse cx="184" cy="178" rx="13" ry="8" fill="#d98b6f" opacity=".6"/>
-          <path d="M136 198 q14 9 28 0" fill="none" stroke="#4a2a20" stroke-width="3" stroke-linecap="round"/>
+          <!-- buteleczka z pipetą -->
+          <path d="M64 112 C 64 98, 86 98, 86 112 L 86 140 L 64 140 Z" fill="#7a6456"/>
+          <rect x="60" y="138" width="30" height="16" rx="3" fill="#4d3f38"/>
+          <path d="M62 154 H88 V170 C 104 174, 110 184, 110 198 V306 C 110 314, 104 318, 96 318 H54 C 46 318, 40 314, 40 306 V198 C 40 184, 46 174, 62 170 Z" fill="#c7d3de" fill-opacity=".85"/>
+          <path d="M44 236 H106 V306 C 106 312, 102 314, 96 314 H54 C 48 314, 44 312, 44 306 Z" fill="#e8b56f" fill-opacity=".55" stroke="none"/>
+          <rect x="50" y="214" width="50" height="46" rx="3" fill="#fbf7f6"/>
+          <path d="M58 228 H92 M62 238 H88 M66 248 H84" stroke-width="1.6" opacity=".5"/>
+          <path d="M52 186 C 50 200, 50 220, 52 230" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+          <!-- ręcznik -->
+          <path d="M118 290 H274 C 282 290, 284 300, 276 304 H118 Z" fill="#fff"/>
+          <path d="M118 304 H276 C 284 308, 284 318, 276 320 H118 Z" fill="#fff"/>
+          <path d="M118 296 H270 M118 312 H270" stroke="#f4b4b6" stroke-width="3"/>
+          <!-- gua sha -->
+          <path d="M150 284 C 136 272, 146 246, 170 250 C 182 252, 186 262, 196 262 C 208 262, 214 248, 232 246 C 256 244, 266 270, 250 284 Z" fill="#f4b4b6"/>
+          <path d="M156 276 C 152 268, 160 260, 170 262" fill="none" stroke="#fff" stroke-width="2.5" opacity=".9"/>
         </g>
-        <!-- kierunek ruchu: od żuchwy ku skroniom -->
-        <g class="masaz__strzalki" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path class="masaz__tor" d="M122 312 C 80 306, 42 270, 36 214"/>
-          <path d="M29 223 L36 212 L43 223"/>
-          <path class="masaz__tor" d="M178 312 C 220 306, 258 270, 264 214"/>
-          <path d="M257 223 L264 212 L271 223"/>
+        <!-- roller -->
+        <g class="natura__roller" stroke="#4d3f38" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M132 362 L 210 336" fill="none" stroke-width="11"/>
+          <path d="M132 362 L 210 336" fill="none" stroke="#c9b8ad" stroke-width="6"/>
+          <path d="M210 336 L 216 312 L 226 309 M210 336 L 226 348 L 238 347" fill="none"/>
+          <rect class="natura__walek" x="222" y="306" width="22" height="44" rx="10" transform="rotate(-18 233 328)" fill="#f4b4b6"/>
+          <path d="M228 314 l4 12" stroke="#fff" stroke-width="2.5" opacity=".9" transform="rotate(-18 233 328)"/>
         </g>
-        <g class="masaz__dlon masaz__dlon--l"><use href="#dlon" transform="translate(70 214) rotate(-24) scale(.72)"/></g>
-        <g class="masaz__dlon masaz__dlon--p"><use href="#dlon" transform="translate(230 214) scale(-1 1) rotate(-24) scale(.72)"/></g>
-        <g class="masaz__iskry">
-          <use href="#iskra" x="150" y="40"/>
-          <use href="#iskra" x="104" y="250"/>
-          <use href="#iskra" x="196" y="250"/>
+        <g fill="#8fa3b5" class="natura__iskry">
+          <path d="M232 112 Q233 118 239 119 Q233 120 232 126 Q231 120 225 119 Q231 118 232 112 Z"/>
+          <path d="M258 150 Q259 154 263 155 Q259 156 258 160 Q257 156 253 155 Q257 154 258 150 Z"/>
         </g>
-        <use href="#znak" x="226" y="300" width="72" height="72" class="hero__dmuchawiec"/>
+        <use href="#znak" x="226" y="196" width="60" height="60" style="color:#7a6456"/>
+      </g>
       </svg>
     </div>
-    <figcaption>Ryc. 1. Masaż twarzy — dłonie prowadzą ruch od żuchwy ku skroniom</figcaption>
   </figure>
 </section>
 
@@ -116,28 +141,24 @@
 
   <div class="atlas">
     <button class="okaz" type="button" data-zabieg="kobido">
-      <span class="okaz__tablica">Tabl. I</span>
       <span class="okaz__winieta"></span>
       <span class="okaz__nazwa">Kobido</span>
       <span class="okaz__krotko">japoński lifting bez skalpela</span>
       <span class="okaz__lupa" aria-hidden="true">przyjrzyj się</span>
     </button>
     <button class="okaz" type="button" data-zabieg="zoga">
-      <span class="okaz__tablica">Tabl. II</span>
       <span class="okaz__winieta"></span>
       <span class="okaz__nazwa">Zoga Face Integration</span>
       <span class="okaz__krotko">twarz, szyja i powięź jako całość</span>
       <span class="okaz__lupa" aria-hidden="true">przyjrzyj się</span>
     </button>
     <button class="okaz" type="button" data-zabieg="seikao">
-      <span class="okaz__tablica">Tabl. III</span>
       <span class="okaz__winieta"></span>
       <span class="okaz__nazwa">Sei Kao</span>
       <span class="okaz__krotko">modelowanie mięśni i punktów</span>
       <span class="okaz__lupa" aria-hidden="true">przyjrzyj się</span>
     </button>
     <button class="okaz" type="button" data-zabieg="taping">
-      <span class="okaz__tablica">Tabl. IV</span>
       <span class="okaz__winieta"></span>
       <span class="okaz__nazwa">Taping estetyczny</span>
       <span class="okaz__krotko">plastry, które pracują po wizycie</span>
@@ -148,7 +169,7 @@
   <!-- Treść zabiegów (dla wyszukiwarek; lupa kopiuje ją do okienka) -->
   <div class="zabiegi-tresc">
     <article data-zabieg-tresc="kobido">
-      <p class="opis__pochodzenie">Tabl. I · Japonia · 60 lub 75 min</p>
+      <p class="opis__pochodzenie">Japonia · 60 lub 75 min</p>
       <h3>Kobido</h3>
       <p>Tradycyjny japoński masaż twarzy, nazywany „liftingiem bez skalpela”. Szybkie, rytmiczne ruchy, ugniatanie i&nbsp;oklepywanie pobudzają krążenie i&nbsp;odpływ limfy, a&nbsp;mięśnie mimiczne — napięte od codziennych min — wreszcie odpuszczają.</p>
       <ul>
@@ -160,7 +181,7 @@
       <p class="opis__cena">od 220 zł</p>
     </article>
     <article data-zabieg-tresc="zoga">
-      <p class="opis__pochodzenie">Tabl. II · Powięź · 60 min</p>
+      <p class="opis__pochodzenie">Powięź · 60 min</p>
       <h3>Zoga Face Integration</h3>
       <p>Twarz nie kończy się na brodzie. Ta technika łączy pracę na twarzy, szyi, karku i&nbsp;dekolcie: powolne, głębokie ruchy uwalniają napięcia powięzi, które ściągają rysy w&nbsp;dół — zaciśniętą żuchwę, zmarszczone czoło, spięte skronie.</p>
       <ul>
@@ -172,7 +193,7 @@
       <p class="opis__cena">230 zł</p>
     </article>
     <article data-zabieg-tresc="seikao">
-      <p class="opis__pochodzenie">Tabl. III · Japonia · 60 min</p>
+      <p class="opis__pochodzenie">Japonia · 60 min</p>
       <h3>Sei Kao</h3>
       <p>Japońska technika liftingująca: precyzyjna praca na mięśniach twarzy połączona z&nbsp;uciskiem wybranych punktów. Mięśnie są wzmacniane i&nbsp;„podnoszone” we właściwym kierunku, dzięki czemu twarz odzyskuje wyraźniejszy kontur.</p>
       <ul>
@@ -184,7 +205,7 @@
       <p class="opis__cena">230 zł</p>
     </article>
     <article data-zabieg-tresc="taping">
-      <p class="opis__pochodzenie">Tabl. IV · Kinesiotaping · 30 min</p>
+      <p class="opis__pochodzenie">Kinesiotaping · 30 min</p>
       <h3>Taping estetyczny twarzy</h3>
       <p>Cienkie, elastyczne plastry naklejane wzdłuż dróg odpływu limfy. Delikatnie unoszą skórę, robiąc miejsce dla płynów pod spodem. Świetnie przedłuża efekt masażu — plastry pracują jeszcze kilka godzin po wyjściu z&nbsp;gabinetu.</p>
       <ul>
@@ -285,7 +306,7 @@
         <svg class="bon__liscie" viewBox="0 0 300 180" preserveAspectRatio="xMaxYMid slice"><g fill="none" stroke="var(--bon-linie)" stroke-width="1.2" opacity=".7"><path d="M300 10 C 240 40, 200 90, 190 180"/><path d="M300 50 C 250 70, 220 120, 220 180"/><path d="M300 90 C 270 110, 250 140, 250 180"/><path d="M250 30 C 230 50, 215 80, 205 110"/></g></svg>
         <svg class="bon__znak" viewBox="0 0 64 64"><use href="#znak"/></svg>
         <span class="bon__marka">KOTHE<span class="kropka">.</span></span>
-        <span class="bon__haslo">the art of care</span>
+        <span class="bon__haslo">twarzogniotki</span>
         <span class="bon__tytul" data-bon-wartosc>Voucher · 250 zł</span>
         <span class="bon__dla" data-bon-dla>dla Ciebie</span>
       </div>
@@ -521,7 +542,7 @@
 <footer class="stopka">
   <svg class="stopka__znak" viewBox="0 0 64 64" aria-hidden="true"><use href="#znak"/></svg>
   <p class="stopka__marka">KOTHE<span class="kropka">.</span></p>
-  <p class="stopka__haslo">the art of care</p>
+  <p class="stopka__haslo">twarzogniotki</p>
   <p class="stopka__male">© 2026 Kothe. · gabinet masażu twarzy · dane kontaktowe przykładowe</p>
 </footer>
 
