@@ -137,12 +137,9 @@ a { color: inherit; text-underline-offset: 3px; }
 .hero__przyciski { display: flex; flex-wrap: wrap; gap: 14px; }
 .hero__ryc { margin: 0; }
 .hero__ryc .luk { aspect-ratio: 4 / 5; max-width: 440px; margin-left: auto; background: radial-gradient(circle at 50% 40%, var(--papier), var(--jasny) 70%); }
-/* hero: B = martwa natura; pozostałe wersje = statyczny obraz wybrany atrybutem <html data-obraz="kamelia|bonsai|misa"> */
-.luk .hero-rys--natura, .luk .hero-rys--obraz { display: none; }   /* .luk – mocniejsze niż „.luk svg { display: block }” */
-[data-wersja="b"] .hero-rys--natura { display: block; }
-:root:not([data-wersja="b"])[data-obraz="kamelia"] .hero-rys--kamelia,
-:root:not([data-wersja="b"])[data-obraz="bonsai"] .hero-rys--bonsai,
-:root:not([data-wersja="b"])[data-obraz="misa"] .hero-rys--misa { display: block; }
+/* hero: animowana martwa natura we wszystkich wersjach; <html data-obraz="natura|natura2"> wybiera kompozycję */
+.luk .hero-rys--natura, .luk .hero-rys--natura2 { display: none; }   /* .luk – mocniejsze niż „.luk svg { display: block }” */
+[data-obraz="natura"] .luk .hero-rys--natura, [data-obraz="natura2"] .luk .hero-rys--natura2 { display: block; }
 .linia { stroke-dasharray: 1; stroke-dashoffset: 1; animation: linia-rysuj 3.2s ease-in-out .3s forwards; }
 .linia--3 { animation-delay: 1.6s; animation-duration: 2.4s; }
 .linia--2 { animation-delay: 2.8s; animation-duration: 1.2s; }
@@ -844,34 +841,25 @@ body.lupa-otwarta .przelacznik { display: none; }
 [data-wersja="f"] { --inicjal: var(--ton); --lisc: var(--akcent); }
 .logo__napis, .stopka__marka, .bon__marka { white-space: nowrap; }
 
-/* ---------- statyczne obrazy w hero (kamelia / bonsai / czarka) ---------- */
-.hero-rys--obraz * { stroke: var(--tusz); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.hero-rys--obraz .ob-ksiezyc { fill: var(--papier); opacity: .75; stroke: none; }
-.hero-rys--obraz .ob-galaz { fill: none; stroke: var(--kora-kolor, #6b4a3a); }
-.hero-rys--obraz .ob-pien { fill: var(--kora-kolor, #6b4a3a); }
-.hero-rys--obraz .ob-kora { fill: none; stroke: color-mix(in srgb, var(--papier) 55%, transparent); stroke-width: 1.2; }
-.hero-rys--obraz .ob-lisc { fill: var(--zielen, #6f7d55); }
-.hero-rys--obraz .ob-listowie { fill: var(--zielen, #6f7d55); }
-.hero-rys--obraz .ob-mech { fill: color-mix(in srgb, var(--zielen, #6f7d55) 70%, var(--papier)); }
-.hero-rys--obraz .ob-zylka { fill: none; stroke: color-mix(in srgb, var(--tusz) 55%, transparent); stroke-width: 1; }
-.hero-rys--obraz .ob-platek { fill: var(--akcent); }
-.hero-rys--obraz .ob-platek2 { fill: color-mix(in srgb, var(--akcent) 70%, var(--papier)); }
-.hero-rys--obraz .ob-pak { fill: var(--akcent); }
-.hero-rys--obraz .ob-srodek { fill: var(--ton); }
-.hero-rys--obraz .ob-precik { fill: var(--ton); stroke-width: 1; }
-.hero-rys--obraz .ob-czarka { fill: var(--akcent); }
-.hero-rys--obraz .ob-czarka-rant { fill: var(--akcent-ciemny); }
-.hero-rys--obraz .ob-szkliwo { fill: color-mix(in srgb, var(--ton-jasny) 85%, var(--papier)); }
-.hero-rys--obraz .ob-olej { fill: var(--ton); stroke: none; }
-.hero-rys--obraz .ob-kamien { fill: color-mix(in srgb, var(--tusz) 70%, var(--papier)); }
-.hero-rys--obraz .ob-kamien2 { fill: color-mix(in srgb, var(--tusz) 45%, var(--papier)); }
-.hero-rys--obraz .ob-guasha { fill: color-mix(in srgb, var(--ton-jasny) 60%, var(--akcent) 25%); }
-.hero-rys--obraz .ob-para { fill: none; stroke: color-mix(in srgb, var(--tusz) 35%, transparent); stroke-width: 1.4; }
-.hero-rys--obraz .ob-iskry { fill: none; stroke: var(--ton); stroke-width: 1.6; }
-[data-wersja="c"] { --zielen: #6b7a4c; }
-[data-wersja="d"] { --zielen: #7d8b70; --kora-kolor: #5a3e30; }
-[data-wersja="e"] { --zielen: #7c8a78; }
+/* ---------- martwa natura w paletach A, C–F (rysunek ma kolory wersji B wpisane w SVG – podmiana) ---------- */
+:root:not([data-wersja="b"]) .hero-rys :is([stroke="#4d3f38"]) { stroke: var(--tusz); }
+:root:not([data-wersja="b"]) .hero-rys :is([fill="#4d3f38"]) { fill: var(--tusz); }
+:root:not([data-wersja="b"]) .hero-rys [fill="#7a6456"], :root:not([data-wersja="b"]) .hero-rys use { fill: var(--akcent); color: var(--akcent) !important; }
+:root:not([data-wersja="b"]) .hero-rys [fill="#f4b4b6"] { fill: color-mix(in srgb, var(--akcent) 35%, var(--papier)); }
+:root:not([data-wersja="b"]) .hero-rys [stroke="#f4b4b6"] { stroke: color-mix(in srgb, var(--akcent) 35%, var(--papier)); }
+:root:not([data-wersja="b"]) .hero-rys [fill="#8fa3b5"] { fill: var(--ton); }
+:root:not([data-wersja="b"]) .hero-rys [fill="#c7d3de"] { fill: color-mix(in srgb, var(--ton) 25%, #eef2f4); }
+[data-wersja="c"] .hero-rys .natura__galazka [fill="#8fa3b5"], [data-wersja="d"] .hero-rys .natura__galazka [fill="#8fa3b5"] { fill: var(--zielen, #8a9a6b); }
+[data-wersja="c"] { --zielen: #8a9a6b; } [data-wersja="d"] { --zielen: #8e9c84; }
+
+/* ---------- natura 2: świeca, lawenda, krem, taśma ---------- */
+.natura2__lawenda { transform-box: fill-box; transform-origin: 50% 100%; animation: galazka 6s ease-in-out infinite; }
+.natura2__plomien { transform-box: fill-box; transform-origin: 50% 100%; animation: plomien 1.6s ease-in-out infinite alternate; }
+.natura2__poswiata { transform-box: fill-box; transform-origin: center; animation: poswiata 3.2s ease-in-out infinite alternate; }
+@keyframes plomien { 0% { transform: scale(1, 1) rotate(-2deg); } 35% { transform: scale(.94, 1.06) rotate(2deg); } 70% { transform: scale(1.03, .95) rotate(-1deg); } 100% { transform: scale(.97, 1.04) rotate(1.5deg); } }
+@keyframes poswiata { from { opacity: .14; transform: scale(.94); } to { opacity: .3; transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .natura2__lawenda, .natura2__plomien, .natura2__poswiata { animation: none; } }
+
 .przelacznik__obraz { display: contents; }
 .przelacznik__obraz > span { margin: 0 6px 0 10px; opacity: .75; }
-[data-wersja="b"] .przelacznik__obraz { display: none; }
 @media (max-width: 480px) { .przelacznik__obraz > span { display: none; } .przelacznik { flex-wrap: wrap; max-width: calc(100vw - 24px); } }
