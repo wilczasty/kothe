@@ -232,13 +232,16 @@ a { color: inherit; text-underline-offset: 3px; }
     radial-gradient(circle at 50% 50%, transparent 62%, color-mix(in srgb, var(--tekst) 18%, transparent) 100%);
 }
 .lupa__raczka {
-  position: absolute; width: 36%; height: 12%; right: -27%; bottom: 2%;
-  transform: rotate(45deg); transform-origin: left center;
+  /* zaczepiona w środku szkła i przesunięta wzdłuż osi 45° do zewnętrznej krawędzi obręczy (box-shadow 6px) –
+     dzięki temu oś rączki zawsze przechodzi przez środek koła, niezależnie od rozmiaru */
+  position: absolute; width: 36%; height: 12%; left: 50%; top: 44%;
+  transform-origin: 0 50%;
+  transform: rotate(45deg) translateX(calc(var(--rozmiar) / 2 + 4px));
   background: linear-gradient(var(--raczka-1), var(--raczka-2));
   border: 3px solid var(--tekst); border-radius: 0 999px 999px 0;
 }
 .lupa__raczka::before {
-  content: ""; position: absolute; left: -16%; top: -14%; width: 22%; height: 128%;
+  content: ""; position: absolute; left: -3px; top: -14%; width: 22%; height: 128%;
   background: var(--ton); border: 3px solid var(--tekst); border-radius: 5px;
 }
 .lupa__wnetrze { position: absolute; inset: 0; transform-origin: center; }
