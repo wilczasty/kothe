@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 160" fill="#8a4a2b">
+  <!-- trzon: smukły liść -->
+  <path d="M44 14 C 34 48, 33 104, 40 146 C 46 106, 50 52, 44 14 Z"/>
+  <!-- górne ramię: liść z nerwem -->
+  <path d="M44 88 C 56 56, 82 26, 118 12 C 104 40, 78 70, 44 88 Z"/>
+  <path d="M50 82 C 68 62, 90 38, 112 18" fill="none" stroke="#f3ebe0" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+  <!-- dolne ramię: ruch liftingu – linia żuchwy unosząca się ku górze -->
+  <path d="M44 90 C 62 96, 76 128, 104 134 C 116 136, 126 128, 132 114 C 128 134, 116 146, 100 144 C 70 140, 60 104, 44 90 Z"/>
+  <!-- punkt: akupresura / kropla olejku -->
+  <circle cx="120" cy="86" r="6.5" fill="#a0532f"/>
+</svg>

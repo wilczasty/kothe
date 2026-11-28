@@ -1,4 +1,4 @@
-// Kothe. – lupa nad okazami zabiegów
+// Kothe. – tablice zabiegów i lupa
 (() => {
   const warstwa = document.querySelector('.lupa-warstwa');
   const uklad = warstwa.querySelector('.lupa-uklad');
@@ -34,7 +34,7 @@
 
   // wektor od środka lupy (w miejscu docelowym) do środka okazu + skala
   function przesuniecie(okaz) {
-    const a = okaz.querySelector('svg').getBoundingClientRect();
+    const a = okaz.querySelector('.okaz__winieta').getBoundingClientRect();
     const b = lupa.getBoundingClientRect();
     return {
       dx: a.left + a.width / 2 - (b.left + b.width / 2),
@@ -107,13 +107,45 @@
     trwa = false;
   }
 
+  // miniatury na tablicach atlasu (statyczne – ruch jest dopiero pod lupą)
+  okazy.forEach(o => o.querySelector('.okaz__winieta').appendChild(ilustracja(o.dataset.zabieg)));
+
+  // rycina w hero: sama twarz + cień liści
+  const hero = document.getElementById('hero-ilustracja');
+  if (hero) {
+    const baza = document.getElementById('ilustracja-baza').content.cloneNode(true);
+    const svg = baza.querySelector('svg');
+    svg.setAttribute('viewBox', '-5 -70 310 387');
+    svg.setAttribute('preserveAspectRatio', 'xMidYMax slice');
+    svg.querySelector('.ilustracja__tlo').remove();
+    svg.querySelectorAll(':scope > rect').forEach(r => r.remove());   // tło daje rama .luk
+    svg.insertAdjacentHTML('beforeend', `
+      <g class="cien-lisci" fill="#4a2a20" opacity=".07">
+        <path d="M270 10 C 220 40, 200 90, 230 150 C 250 110, 262 70, 270 10 Z"/>
+        <path d="M270 80 C 230 110, 220 150, 250 200 C 262 170, 270 130, 270 80 Z"/>
+        <path d="M30 230 C 70 210, 100 230, 110 310 H 30 Z"/>
+      </g>
+      <g transform="translate(236 300) rotate(-18)">
+        <path d="M0 0 C 4 -40, 10 -80, 24 -120" fill="none" stroke="#4a2a20" stroke-width="1.6"/>
+        <g fill="#7c8a58" stroke="#4a2a20" stroke-width="1">
+          <ellipse cx="2" cy="-30" rx="5" ry="15" transform="rotate(38 2 -30)"/>
+          <ellipse cx="12" cy="-50" rx="5" ry="15" transform="rotate(-30 12 -50)"/>
+          <ellipse cx="14" cy="-78" rx="5" ry="15" transform="rotate(36 14 -78)"/>
+          <ellipse cx="24" cy="-100" rx="5" ry="15" transform="rotate(-28 24 -100)"/>
+        </g>
+      </g>`);
+    hero.appendChild(baza);
+  }
+
   okazy.forEach(o => o.addEventListener('click', () => otworz(o)));
   opis.querySelector('.opis__zamknij').addEventListener('click', zamknij);
   opis.querySelectorAll('[data-krok]').forEach(b => b.addEventListener('click', () => przelacz(+b.dataset.krok)));
-  opis.querySelector('[data-zamknij]').addEventListener('click', async e => {
+  opis.querySelector('[data-zarezerwuj]').addEventListener('click', async e => {
     e.preventDefault();
+    const zabieg = aktywny.dataset.zabieg;
     await zamknij();
-    document.getElementById('kontakt').scrollIntoView({ behavior: bezRuchu ? 'auto' : 'smooth' });
+    window.dispatchEvent(new CustomEvent('kothe:wybierz-zabieg', { detail: zabieg }));
+    document.getElementById('rezerwacja').scrollIntoView({ behavior: bezRuchu ? 'auto' : 'smooth' });
   });
   // klik obok lupy i opisu zamyka
   warstwa.addEventListener('click', e => { if (!e.target.closest('.lupa, .opis')) zamknij(); });

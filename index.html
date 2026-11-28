@@ -3,26 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kothe. — masaż twarzy</title>
-<meta name="description" content="Kothe. — gabinet masażu twarzy: Kobido, Zoga Face Integration, Sei Kao i taping estetyczny twarzy.">
-<meta name="theme-color" content="#fbf3e6">
+<title>Kothe. — masaż twarzy · the art of care</title>
+<meta name="description" content="Kothe. — gabinet masażu twarzy w Gdańsku: Kobido, Zoga Face Integration, Sei Kao i taping estetyczny twarzy. Rezerwacja online.">
+<meta name="theme-color" content="#efe6d8">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<a class="pomin" href="#preparat">Przejdź do zabiegów</a>
+<a class="pomin" href="#zabiegi">Przejdź do zabiegów</a>
 
 <header class="naglowek">
-  <a class="logo" href="#" aria-label="Kothe. — strona główna">Kothe<span class="logo__kropka">.</span></a>
+  <a class="logo" href="#" aria-label="Kothe. — strona główna">
+    <img class="logo__znak" src="media/znak-lisc.svg" alt="" width="28" height="32">
+    <span class="logo__napis">KOTHE<span class="kropka">.</span></span>
+  </a>
   <nav class="menu" aria-label="Menu">
-    <a href="#preparat">Zabiegi</a>
-    <a href="#pod-skora">Pod skórą</a>
+    <a href="#zabiegi">Zabiegi</a>
+    <a href="#cennik">Cennik</a>
     <a href="#o-mnie">O mnie</a>
-    <a class="menu__cta" href="#kontakt">Umów wizytę</a>
+    <a href="#pytania">Pytania</a>
+    <a class="menu__cta" href="#rezerwacja">Zarezerwuj</a>
   </nav>
 </header>
 
@@ -31,91 +35,62 @@
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="hero__tekst">
-    <p class="etykieta">Gabinet masażu twarzy</p>
-    <h1 class="hero__tytul">Kothe<span class="logo__kropka">.</span></h1>
-    <p class="hero__lead">Twoja twarz ma swoją historię.<br>Zaczyna się <em>pod skórą</em> — w krążeniu, limfie, powięzi i&nbsp;mięśniach.</p>
+    <img class="hero__znak" src="media/znak-lisc.svg" alt="" width="120" height="137">
+    <h1 class="hero__tytul">KOTHE<span class="kropka">.</span></h1>
+    <p class="hero__haslo">the art of care</p>
+    <p class="hero__lead"><em>Sztuka troski o Twoją twarz.</em> Japońskie i&nbsp;manualne masaże twarzy, które działają od środka — na krążenie, limfę, powięź i&nbsp;mięśnie.</p>
     <div class="hero__przyciski">
-      <a class="btn btn--glowny" href="#preparat">Zajrzyj pod lupę</a>
-      <a class="btn" href="#kontakt">Umów wizytę</a>
+      <a class="btn btn--glowny" href="#rezerwacja">Zarezerwuj wizytę</a>
+      <a class="btn" href="#zabiegi">Poznaj zabiegi</a>
     </div>
   </div>
-
-  <div class="okular" aria-hidden="true">
-    <svg viewBox="0 0 400 400" class="okular__svg">
-      <defs>
-        <clipPath id="okular-klip"><circle cx="200" cy="200" r="186"/></clipPath>
-        <radialGradient id="tkanka" cx="50%" cy="45%" r="60%">
-          <stop offset="0" stop-color="#ffe9df"/>
-          <stop offset="1" stop-color="#f7c9bf"/>
-        </radialGradient>
-      </defs>
-      <g clip-path="url(#okular-klip)">
-        <rect width="400" height="400" fill="url(#tkanka)"/>
-        <path d="M-20 260 C 80 200, 160 330, 260 250 S 400 230, 430 270 L 430 330 C 360 300, 300 330, 240 320 S 80 280, -20 330 Z" fill="#f4a6a0" opacity=".55"/>
-        <path d="M-20 120 C 60 80, 140 170, 230 120 S 380 90, 430 130" fill="none" stroke="#f4a6a0" stroke-width="40" stroke-linecap="round" opacity=".45"/>
-        <g class="plyn plyn--1"><use href="#krwinka" x="40" y="120"/><use href="#krwinka" x="150" y="105" transform="rotate(20 150 105)"/><use href="#krwinka" x="300" y="120"/></g>
-        <g class="plyn plyn--2"><use href="#krwinka" x="20" y="290"/><use href="#krwinka" x="130" y="300"/><use href="#krwinka" x="260" y="280" transform="rotate(-25 260 280)"/><use href="#krwinka" x="370" y="300"/></g>
-        <!-- przyjazna komórka -->
-        <g class="komorka-bohater">
-          <path d="M200 140 C 250 135, 280 175, 276 212 C 272 258, 238 280, 198 278 C 152 276, 122 246, 126 205 C 130 168, 160 143, 200 140 Z" fill="#fff9f0" stroke="#2d2340" stroke-width="4"/>
-          <circle cx="240" cy="252" r="12" fill="#b9a3d9" stroke="#2d2340" stroke-width="3"/>
-          <ellipse cx="180" cy="200" rx="9" ry="12" fill="#2d2340"/><ellipse cx="214" cy="200" rx="9" ry="12" fill="#2d2340"/>
-          <circle cx="183" cy="196" r="3" fill="#fff"/><circle cx="217" cy="196" r="3" fill="#fff"/>
-          <path d="M184 224 q14 12 28 0" fill="none" stroke="#2d2340" stroke-width="4" stroke-linecap="round"/>
-          <ellipse cx="166" cy="218" rx="8" ry="5" fill="#f4a6a0"/><ellipse cx="230" cy="218" rx="8" ry="5" fill="#f4a6a0"/>
-          <!-- rączka z lupką -->
-          <path d="M272 200 q22 -10 34 -34" fill="none" stroke="#2d2340" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="314" cy="152" r="18" fill="#dff3ef" fill-opacity=".7" stroke="#2d2340" stroke-width="4"/>
-          <path d="M306 146 a10 10 0 0 1 10 -6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-        </g>
-      </g>
-      <circle cx="200" cy="200" r="186" fill="none" stroke="#2d2340" stroke-width="6"/>
-      <circle cx="200" cy="200" r="196" fill="none" stroke="#2d2340" stroke-width="2" stroke-dasharray="2 10" opacity=".5"/>
-    </svg>
-    <p class="okular__podpis">pow. ×400 · policzek, warstwa skóry właściwej</p>
-  </div>
+  <figure class="hero__ryc">
+    <div class="luk" id="hero-ilustracja" style="--jasny:#ead8c4"></div>
+    <figcaption>Ryc. 1. Twarz w stanie głębokiego relaksu</figcaption>
+  </figure>
 </section>
 
-<!-- ============ PREPARAT / ZABIEGI ============ -->
-<section class="sekcja" id="preparat">
-  <p class="etykieta">Rozdział 1</p>
-  <h2>Zabiegi pod lupą</h2>
-  <p class="sekcja__lead">Na szkiełku żyją cztery okazy. Każdy to inna technika pracy z twarzą. <strong>Kliknij okaz</strong>, żeby przyjrzeć mu się z bliska.</p>
+<!-- ============ ZABIEGI (atlas) ============ -->
+<section class="sekcja" id="zabiegi">
+  <p class="etykieta">Rozdział I · Atlas zabiegów</p>
+  <h2>Zabiegi <em>pod lupą</em></h2>
+  <p class="sekcja__lead">Cztery techniki, cztery tablice. Kliknij ilustrację, a&nbsp;lupa pokaże, co dzieje się w&nbsp;trakcie zabiegu.</p>
 
-  <div class="szkielko">
-    <span class="szkielko__tabliczka">Preparat nr 1 · TWARZ</span>
-
-    <button class="okaz okaz--kobido" type="button" data-zabieg="kobido" style="--kolor:#e8574f;--jasny:#f9c5bd;--opoz:0s">
-      <svg viewBox="0 0 140 140" aria-hidden="true"><use href="#blob"/><use href="#ikona-kobido"/><use href="#oczka"/></svg>
+  <div class="atlas">
+    <button class="okaz" type="button" data-zabieg="kobido" style="--kolor:#a0532f;--jasny:#efd9c8">
+      <span class="okaz__tablica">Tabl. I</span>
+      <span class="okaz__winieta"></span>
       <span class="okaz__nazwa">Kobido</span>
+      <span class="okaz__krotko">japoński lifting bez skalpela</span>
+      <span class="okaz__lupa" aria-hidden="true">przyjrzyj się</span>
     </button>
-    <button class="okaz okaz--zoga" type="button" data-zabieg="zoga" style="--kolor:#3fa792;--jasny:#c3ebe2;--opoz:-1.5s">
-      <svg viewBox="0 0 140 140" aria-hidden="true"><use href="#blob"/><use href="#ikona-zoga"/><use href="#oczka"/></svg>
+    <button class="okaz" type="button" data-zabieg="zoga" style="--kolor:#5b6b3a;--jasny:#e0e2cc">
+      <span class="okaz__tablica">Tabl. II</span>
+      <span class="okaz__winieta"></span>
       <span class="okaz__nazwa">Zoga Face Integration</span>
+      <span class="okaz__krotko">twarz, szyja i powięź jako całość</span>
+      <span class="okaz__lupa" aria-hidden="true">przyjrzyj się</span>
     </button>
-    <button class="okaz okaz--seikao" type="button" data-zabieg="seikao" style="--kolor:#e39b1b;--jasny:#fbe2a8;--opoz:-3s">
-      <svg viewBox="0 0 140 140" aria-hidden="true"><use href="#blob"/><use href="#ikona-seikao"/><use href="#oczka"/></svg>
+    <button class="okaz" type="button" data-zabieg="seikao" style="--kolor:#9b7448;--jasny:#f1e4cf">
+      <span class="okaz__tablica">Tabl. III</span>
+      <span class="okaz__winieta"></span>
       <span class="okaz__nazwa">Sei Kao</span>
+      <span class="okaz__krotko">modelowanie mięśni i punktów</span>
+      <span class="okaz__lupa" aria-hidden="true">przyjrzyj się</span>
     </button>
-    <button class="okaz okaz--taping" type="button" data-zabieg="taping" style="--kolor:#7f68b8;--jasny:#ddd2f1;--opoz:-4.5s">
-      <svg viewBox="0 0 140 140" aria-hidden="true"><use href="#blob"/><use href="#ikona-taping"/><use href="#oczka"/></svg>
+    <button class="okaz" type="button" data-zabieg="taping" style="--kolor:#6b4434;--jasny:#eadbd0">
+      <span class="okaz__tablica">Tabl. IV</span>
+      <span class="okaz__winieta"></span>
       <span class="okaz__nazwa">Taping estetyczny</span>
+      <span class="okaz__krotko">plastry, które pracują po wizycie</span>
+      <span class="okaz__lupa" aria-hidden="true">przyjrzyj się</span>
     </button>
-
-    <svg class="szkielko__tlo" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <use href="#krwinka" x="90" y="360" transform="rotate(15 90 360)" opacity=".35"/>
-      <use href="#krwinka" x="720" y="70" opacity=".35"/>
-      <use href="#krwinka" x="420" y="390" transform="rotate(-20 420 390)" opacity=".25"/>
-      <circle cx="660" cy="350" r="9" fill="none" stroke="#2d2340" stroke-width="2" opacity=".25"/>
-      <circle cx="160" cy="70" r="6" fill="none" stroke="#2d2340" stroke-width="2" opacity=".25"/>
-    </svg>
   </div>
-  <p class="podpowiedz" aria-hidden="true">Wskazówka: lupę zamkniesz klawiszem Esc albo klikając obok</p>
 
-  <!-- Treść zabiegów (czytana też przez wyszukiwarki; lupa kopiuje ją do okienka) -->
+  <!-- Treść zabiegów (dla wyszukiwarek; lupa kopiuje ją do okienka) -->
   <div class="zabiegi-tresc">
-    <article id="zabieg-kobido" data-zabieg-tresc="kobido">
-      <p class="opis__pochodzenie">Japonia · ok. 60 min</p>
+    <article data-zabieg-tresc="kobido">
+      <p class="opis__pochodzenie">Tabl. I · Japonia · 60 lub 75 min</p>
       <h3>Kobido</h3>
       <p>Tradycyjny japoński masaż twarzy, nazywany „liftingiem bez skalpela”. Szybkie, rytmiczne ruchy, ugniatanie i&nbsp;oklepywanie pobudzają krążenie i&nbsp;odpływ limfy, a&nbsp;mięśnie mimiczne — napięte od codziennych min — wreszcie odpuszczają.</p>
       <ul>
@@ -123,10 +98,11 @@
         <li>mniej opuchnięć i cieni pod oczami</li>
         <li>wygładzone zmarszczki mimiczne</li>
       </ul>
-      <p class="opis__mikroskop"><strong>Pod mikroskopem:</strong> krwinki przyspieszają, więc komórki skóry dostają więcej tlenu i&nbsp;składników odżywczych.</p>
+      <p class="opis__mikroskop"><strong>Pod skórą:</strong> krew krąży szybciej, więc komórki skóry dostają więcej tlenu i&nbsp;składników odżywczych.</p>
+      <p class="opis__cena">od 220 zł</p>
     </article>
-    <article id="zabieg-zoga" data-zabieg-tresc="zoga">
-      <p class="opis__pochodzenie">Powięź · ok. 60 min</p>
+    <article data-zabieg-tresc="zoga">
+      <p class="opis__pochodzenie">Tabl. II · Powięź · 60 min</p>
       <h3>Zoga Face Integration</h3>
       <p>Twarz nie kończy się na brodzie. Ta technika łączy pracę na twarzy, szyi, karku i&nbsp;dekolcie: powolne, głębokie ruchy uwalniają napięcia powięzi, które ściągają rysy w&nbsp;dół — zaciśniętą żuchwę, zmarszczone czoło, spięte skronie.</p>
       <ul>
@@ -134,10 +110,11 @@
         <li>lepsza postawa głowy i szyi</li>
         <li>łagodniejsze, „odpoczęte” rysy twarzy</li>
       </ul>
-      <p class="opis__mikroskop"><strong>Pod mikroskopem:</strong> sklejone włókna powięzi odzyskują poślizg — jak rozplątana sieć, która znów się rozciąga.</p>
+      <p class="opis__mikroskop"><strong>Pod skórą:</strong> sklejone włókna powięzi odzyskują poślizg — jak rozplątana sieć, która znów się rozciąga.</p>
+      <p class="opis__cena">230 zł</p>
     </article>
-    <article id="zabieg-seikao" data-zabieg-tresc="seikao">
-      <p class="opis__pochodzenie">Japonia · ok. 60 min</p>
+    <article data-zabieg-tresc="seikao">
+      <p class="opis__pochodzenie">Tabl. III · Japonia · 60 min</p>
       <h3>Sei Kao</h3>
       <p>Japońska technika liftingująca: precyzyjna praca na mięśniach twarzy połączona z&nbsp;uciskiem wybranych punktów. Mięśnie są wzmacniane i&nbsp;„podnoszone” we właściwym kierunku, dzięki czemu twarz odzyskuje wyraźniejszy kontur.</p>
       <ul>
@@ -145,10 +122,11 @@
         <li>uniesione policzki i kąciki ust</li>
         <li>płytsze bruzdy nosowo-wargowe</li>
       </ul>
-      <p class="opis__mikroskop"><strong>Pod mikroskopem:</strong> włókna mięśni mimicznych dostają sygnał „do góry” — i&nbsp;z&nbsp;każdym zabiegiem lepiej go pamiętają.</p>
+      <p class="opis__mikroskop"><strong>Pod skórą:</strong> włókna mięśni mimicznych dostają sygnał „do góry” — i&nbsp;z&nbsp;każdym zabiegiem lepiej go pamiętają.</p>
+      <p class="opis__cena">230 zł</p>
     </article>
-    <article id="zabieg-taping" data-zabieg-tresc="taping">
-      <p class="opis__pochodzenie">Kinesiotaping · ok. 30 min</p>
+    <article data-zabieg-tresc="taping">
+      <p class="opis__pochodzenie">Tabl. IV · Kinesiotaping · 30 min</p>
       <h3>Taping estetyczny twarzy</h3>
       <p>Cienkie, elastyczne plastry naklejane wzdłuż dróg odpływu limfy. Delikatnie unoszą skórę, robiąc miejsce dla płynów pod spodem. Świetnie przedłuża efekt masażu — plastry pracują jeszcze kilka godzin po wyjściu z&nbsp;gabinetu.</p>
       <ul>
@@ -156,69 +134,255 @@
         <li>wygładzenie drobnych zmarszczek</li>
         <li>wsparcie po masażu lub jako osobny zabieg</li>
       </ul>
-      <p class="opis__mikroskop"><strong>Pod mikroskopem:</strong> pod uniesioną skórą limfa płynie jak po odblokowanej rurce — prosto do węzłów chłonnych.</p>
+      <p class="opis__mikroskop"><strong>Pod skórą:</strong> pod uniesioną skórą limfa płynie swobodniej — prosto do węzłów chłonnych.</p>
+      <p class="opis__cena">110 zł · do masażu +60 zł</p>
     </article>
   </div>
 </section>
 
 <!-- ============ POD SKÓRĄ ============ -->
-<section class="sekcja sekcja--kolor" id="pod-skora">
-  <p class="etykieta">Rozdział 2</p>
-  <h2>Co się dzieje pod skórą?</h2>
-  <p class="sekcja__lead">Masaż twarzy to nie tylko relaks. Oto cztery bohaterki każdego zabiegu.</p>
-  <div class="karty">
-    <article class="karta">
-      <svg viewBox="0 0 80 80" aria-hidden="true"><use href="#krwinka" x="40" y="40" transform="scale(1.3) translate(-9 -9)"/></svg>
-      <h3>Krew</h3>
-      <p>Niesie tlen i składniki odżywcze. Masaż przyspiesza krążenie — skóra dosłownie się rumieni z&nbsp;radości.</p>
-    </article>
-    <article class="karta">
-      <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 12 C 52 30, 60 40, 60 50 a20 20 0 0 1 -40 0 C 20 40, 28 30, 40 12 Z" fill="#8fb8e0" stroke="#2d2340" stroke-width="3"/><path d="M31 48 a9 9 0 0 0 7 10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
-      <h3>Limfa</h3>
-      <p>Sprząta zbędną wodę i produkty przemiany materii. Gdy stoi — twarz puchnie. Masaż i taping pokazują jej drogę.</p>
-    </article>
-    <article class="karta">
-      <svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#3fa792" stroke-width="3" stroke-linecap="round"><path d="M10 25 C 30 15, 50 35, 70 25"/><path d="M10 45 C 30 35, 50 55, 70 45"/><path d="M10 65 C 30 55, 50 75, 70 65"/><path d="M25 10 C 15 30, 35 50, 25 70"/><path d="M55 10 C 45 30, 65 50, 55 70"/></g></svg>
-      <h3>Powięź</h3>
-      <p>Cienka sieć otulająca mięśnie od czoła aż po plecy. Napięcie w&nbsp;karku potrafi „ściągać” twarz w&nbsp;dół.</p>
-    </article>
-    <article class="karta">
-      <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M20 62 C 14 40, 22 18, 40 14 C 58 18, 66 40, 60 62 C 50 70, 30 70, 20 62 Z" fill="#f4a6a0" stroke="#2d2340" stroke-width="3"/><g stroke="#c63f3a" stroke-width="2.5" stroke-linecap="round"><path d="M30 24 L 28 60"/><path d="M40 20 L 40 64"/><path d="M50 24 L 52 60"/></g></svg>
-      <h3>Mięśnie</h3>
-      <p>Twarz ma ich ponad 40. Jedne są przemęczone, inne leniwe — zabieg uczy je równowagi.</p>
-    </article>
+<section class="sekcja sekcja--pas" id="pod-skora">
+  <div class="sekcja__srodek">
+    <p class="etykieta">Rozdział II</p>
+    <h2>Co się dzieje <em>pod skórą?</em></h2>
+    <p class="sekcja__lead">Masaż twarzy to nie tylko relaks. Każdy zabieg pracuje na czterech poziomach.</p>
+    <div class="karty">
+      <article class="karta">
+        <svg viewBox="0 0 80 80" aria-hidden="true"><use href="#krwinka" transform="translate(40 40) scale(1.25)"/></svg>
+        <h3>Krew</h3>
+        <p>Niesie tlen i składniki odżywcze. Masaż przyspiesza krążenie — skóra nabiera kolorów.</p>
+      </article>
+      <article class="karta">
+        <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 12 C 52 30, 60 40, 60 50 a20 20 0 0 1 -40 0 C 20 40, 28 30, 40 12 Z" fill="#c9b8a0" stroke="#4a2a20" stroke-width="2"/><path d="M31 48 a9 9 0 0 0 7 10" fill="none" stroke="#f6efe4" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h3>Limfa</h3>
+        <p>Odprowadza nadmiar wody. Gdy stoi — twarz puchnie. Masaż i taping pokazują jej drogę.</p>
+      </article>
+      <article class="karta">
+        <svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#5b6b3a" stroke-width="2.2" stroke-linecap="round"><path d="M10 25 C 30 15, 50 35, 70 25"/><path d="M10 45 C 30 35, 50 55, 70 45"/><path d="M10 65 C 30 55, 50 75, 70 65"/><path d="M25 10 C 15 30, 35 50, 25 70"/><path d="M55 10 C 45 30, 65 50, 55 70"/></g></svg>
+        <h3>Powięź</h3>
+        <p>Cienka sieć otulająca mięśnie od czoła po plecy. Napięty kark potrafi „ściągać” twarz w&nbsp;dół.</p>
+      </article>
+      <article class="karta">
+        <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M20 62 C 14 40, 22 18, 40 14 C 58 18, 66 40, 60 62 C 50 70, 30 70, 20 62 Z" fill="#e2bfa6" stroke="#4a2a20" stroke-width="2"/><g stroke="#a0532f" stroke-width="2" stroke-linecap="round"><path d="M30 24 L 28 60"/><path d="M40 20 L 40 64"/><path d="M50 24 L 52 60"/></g></svg>
+        <h3>Mięśnie</h3>
+        <p>Twarz ma ich ponad 40. Jedne są przemęczone, inne leniwe — zabieg przywraca im równowagę.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JAK WYGLĄDA WIZYTA ============ -->
+<section class="sekcja" id="wizyta">
+  <p class="etykieta">Rozdział III</p>
+  <h2>Jak wygląda <em>wizyta</em></h2>
+  <ol class="kroki">
+    <li><span class="kroki__nr">1</span><h3>Rozmowa i oglądanie skóry</h3><p>Kilka minut na pytania o zdrowie, nawyki i to, co chcesz poprawić. Na tej podstawie dobieram technikę.</p></li>
+    <li><span class="kroki__nr">2</span><h3>Zabieg</h3><p>Ciepły gabinet, wygodny fotel, naturalne olejki. Makijaż zmywam na miejscu — nie musisz przychodzić bez niego.</p></li>
+    <li><span class="kroki__nr">3</span><h3>Zalecenia na dom</h3><p>Dostajesz 2–3 proste ćwiczenia automasażu i&nbsp;wskazówkę, kiedy wrócić, żeby efekt się utrwalił.</p></li>
+  </ol>
+</section>
+
+<!-- ============ CENNIK ============ -->
+<section class="sekcja sekcja--pas" id="cennik">
+  <div class="sekcja__srodek">
+    <p class="etykieta">Rozdział IV</p>
+    <h2>Cennik</h2>
+    <div class="cennik">
+      <div class="cennik__grupa">
+        <h3>Masaże twarzy</h3>
+        <dl>
+          <div><dt>Kobido <small>60 min</small></dt><dd>220 zł</dd></div>
+          <div><dt>Kobido z maską i masażem dekoltu <small>75 min</small></dt><dd>260 zł</dd></div>
+          <div><dt>Zoga Face Integration <small>60 min</small></dt><dd>230 zł</dd></div>
+          <div><dt>Sei Kao <small>60 min</small></dt><dd>230 zł</dd></div>
+        </dl>
+      </div>
+      <div class="cennik__grupa">
+        <h3>Taping</h3>
+        <dl>
+          <div><dt>Taping estetyczny twarzy <small>30 min</small></dt><dd>110 zł</dd></div>
+          <div><dt>Taping jako dodatek do masażu <small>+20 min</small></dt><dd>+60 zł</dd></div>
+        </dl>
+        <h3>Pakiety</h3>
+        <dl>
+          <div><dt>Rytuał Kothe. <small>Kobido + taping, 90 min</small></dt><dd>270 zł</dd></div>
+          <div><dt>Seria 5 zabiegów <small>dowolna technika, −10%</small></dt><dd>od 990 zł</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="cennik__uwaga">Pierwsza wizyta zawsze zaczyna się od krótkiej konsultacji — w&nbsp;cenie zabiegu.</p>
+  </div>
+</section>
+
+<!-- ============ BONY ============ -->
+<section class="sekcja bony" id="bony">
+  <div class="bon" aria-hidden="true">
+    <svg class="bon__liscie" viewBox="0 0 300 180" preserveAspectRatio="xMaxYMid slice"><g fill="none" stroke="#7c8a58" stroke-width="1.5"><path d="M300 10 C 240 40, 200 90, 190 180"/><path d="M300 50 C 250 70, 220 120, 220 180"/><path d="M300 90 C 270 110, 250 140, 250 180"/><path d="M250 30 C 230 50, 215 80, 205 110"/></g></svg>
+    <img src="media/znak-lisc.svg" alt="" width="40" height="46">
+    <span class="bon__marka">KOTHE<span class="kropka">.</span></span>
+    <span class="bon__haslo">the art of care</span>
+    <span class="bon__tytul">Voucher na masaż</span>
+  </div>
+  <div>
+    <p class="etykieta">Rozdział V</p>
+    <h2>Bon <em>podarunkowy</em></h2>
+    <p>Na wybrany zabieg albo dowolną kwotę. Drukowany na grubym papierze w&nbsp;kopercie — albo wysyłany jako PDF, jeśli prezent jest „na wczoraj”. Ważny 6&nbsp;miesięcy.</p>
+    <a class="btn" href="#kontakt">Zamów bon</a>
   </div>
 </section>
 
 <!-- ============ O MNIE ============ -->
-<section class="sekcja o-mnie" id="o-mnie">
-  <div class="o-mnie__foto" aria-hidden="true">
-    <svg viewBox="0 0 200 200"><use href="#blob" transform="translate(-10 -10) scale(1.55)" style="--kolor:#f4a6a0;--jasny:#ffe4dc"/><text x="100" y="112" text-anchor="middle" class="o-mnie__zdjecie-tekst">tu zdjęcie</text></svg>
-  </div>
-  <div>
-    <p class="etykieta">Rozdział 3</p>
-    <h2>Za drzwiami gabinetu</h2>
-    <p>Kothe. to kameralny gabinet, w którym twarz dostaje pełną godzinę uwagi. Każdy zabieg zaczynam od rozmowy i obejrzenia skóry — dopiero potem wybieramy technikę: czasem energiczne Kobido, czasem spokojną pracę z&nbsp;powięzią, a&nbsp;czasem plastry, które popracują za mnie w&nbsp;domu.</p>
-    <p>Lubię tłumaczyć, co dzieje się pod skórą — dlatego ta strona wygląda trochę jak lekcja biologii.</p>
+<section class="sekcja sekcja--pas o-mnie" id="o-mnie">
+  <div class="sekcja__srodek o-mnie__uklad">
+    <figure class="o-mnie__foto">
+      <div class="luk luk--maly" aria-hidden="true">
+        <svg viewBox="0 0 240 300">
+          <rect width="240" height="300" fill="#e7d8c3"/>
+          <!-- cień liści -->
+          <g fill="#4a2a20" opacity=".06"><path d="M180 0 C 150 40, 170 80, 240 90 V 0 Z"/><path d="M0 220 C 40 200, 70 240, 60 300 H 0 Z"/></g>
+          <!-- wieszak -->
+          <path d="M120 34 a10 10 0 1 1 10 -10" fill="none" stroke="#4a2a20" stroke-width="3" stroke-linecap="round"/>
+          <path d="M120 34 L 52 74 h136 Z" fill="none" stroke="#4a2a20" stroke-width="3" stroke-linejoin="round"/>
+          <!-- bluza medyczna / tunika masażystki -->
+          <path d="M70 70 C 84 66, 100 64, 104 62 L 120 74 L 136 62 C 140 64, 156 66, 170 70 L 200 112 L 180 126 L 168 112 L 170 236 C 140 242, 100 242, 70 236 L 72 112 L 60 126 L 40 112 Z" fill="#5b6b3a" stroke="#4a2a20" stroke-width="3" stroke-linejoin="round"/>
+          <!-- stójka -->
+          <path d="M104 62 C 108 56, 132 56, 136 62 L 128 68 C 124 66, 116 66, 112 68 Z" fill="#6e7d48" stroke="#4a2a20" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- skośne zapięcie -->
+          <path d="M120 74 C 128 100, 132 140, 132 238" fill="none" stroke="#4a2a20" stroke-width="2.5"/>
+          <g fill="#efe6d8" stroke="#4a2a20" stroke-width="1.5"><circle cx="127" cy="96" r="3"/><circle cx="131" cy="126" r="3"/><circle cx="132" cy="156" r="3"/><circle cx="132" cy="186" r="3"/></g>
+          <!-- kieszonka z logo -->
+          <path d="M84 118 h28 v26 q-14 6 -28 0 Z" fill="#6e7d48" stroke="#4a2a20" stroke-width="2.5"/>
+          <g transform="translate(91 120) scale(.1)" fill="#efe6d8"><path d="M44 14 C 34 48, 33 104, 40 146 C 46 106, 50 52, 44 14 Z"/><path d="M44 88 C 56 56, 82 26, 118 12 C 104 40, 78 70, 44 88 Z"/><path d="M44 90 C 62 96, 76 128, 104 134 C 116 136, 126 128, 132 114 C 128 134, 116 146, 100 144 C 70 140, 60 104, 44 90 Z"/></g>
+          <!-- długopis w kieszonce + szwy -->
+          <path d="M106 112 v12" stroke="#a0532f" stroke-width="3" stroke-linecap="round"/>
+          <path d="M72 220 C 100 226, 140 226, 168 220" fill="none" stroke="#4a2a20" stroke-width="1.5" stroke-dasharray="3 4" opacity=".6"/>
+          <!-- gałązka oliwna -->
+          <g transform="translate(176 230) rotate(-30)"><path d="M0 0 C 10 -20, 20 -40, 26 -64" fill="none" stroke="#4a2a20" stroke-width="2"/><g fill="#7c8a58" stroke="#4a2a20" stroke-width="1.2"><ellipse cx="8" cy="-18" rx="4" ry="11" transform="rotate(40 8 -18)"/><ellipse cx="18" cy="-30" rx="4" ry="11" transform="rotate(-30 18 -30)"/><ellipse cx="20" cy="-48" rx="4" ry="11" transform="rotate(40 20 -48)"/></g></g>
+          <text x="120" y="282" text-anchor="middle" class="o-mnie__podpis">tu będzie zdjęcie</text>
+        </svg>
+      </div>
+    </figure>
+    <div>
+      <p class="etykieta">Rozdział VI</p>
+      <h2>Za drzwiami <em>gabinetu</em></h2>
+      <p>Kothe. to kameralny gabinet, w którym twarz dostaje pełną godzinę uwagi. Każdy zabieg zaczynam od rozmowy i obejrzenia skóry — dopiero potem wybieramy technikę: czasem energiczne Kobido, czasem spokojną pracę z&nbsp;powięzią, a&nbsp;czasem plastry, które popracują za mnie w&nbsp;domu.</p>
+      <p>Lubię tłumaczyć, co dzieje się pod skórą — dlatego ta strona wygląda trochę jak atlas anatomii.</p>
+      <ul class="certyfikaty">
+        <li>Certyfikowany kurs Kobido — poziom I i II <small>(przykład)</small></li>
+        <li>Zoga Face Integration <small>(przykład)</small></li>
+        <li>Sei Kao — terapia twarzy, szyi i dekoltu <small>(przykład)</small></li>
+        <li>Kinesiotaping w kosmetologii <small>(przykład)</small></li>
+      </ul>
+    </div>
   </div>
 </section>
 
+<!-- ============ OPINIE ============ -->
+<section class="sekcja" id="opinie">
+  <p class="etykieta">Rozdział VII</p>
+  <h2>Co mówią <em>klientki</em></h2>
+  <div class="opinie">
+    <blockquote class="opinia"><p>„Po pierwszym Kobido koleżanka w pracy zapytała, czy byłam na urlopie. Wracam co dwa tygodnie.”</p><footer>Marta, Wrzeszcz <span class="przyklad">przykładowa opinia</span></footer></blockquote>
+    <blockquote class="opinia"><p>„Zaciskam zęby w nocy i myślałam, że tak już musi być. Po trzech zabiegach Zoga żuchwa wreszcie odpuściła.”</p><footer>Agnieszka, Oliwa <span class="przyklad">przykładowa opinia</span></footer></blockquote>
+    <blockquote class="opinia"><p>„Taping przed weselem — zero opuchnięcia rano, a na zdjęciach owal jak z reklamy.”</p><footer>Kasia, Gdynia <span class="przyklad">przykładowa opinia</span></footer></blockquote>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sekcja sekcja--pas" id="pytania">
+  <div class="sekcja__srodek">
+    <p class="etykieta">Rozdział VIII</p>
+    <h2>Pytania <em>przed wizytą</em></h2>
+    <div class="faq">
+      <details><summary>Jak przygotować się do zabiegu?</summary><p>Nie trzeba niczego specjalnego. Możesz przyjść w makijażu — zmyję go na miejscu. Dzień przed i w dniu zabiegu warto pić więcej wody i nie robić peelingów kwasowych.</p></details>
+      <details><summary>Czy masaż twarzy boli?</summary><p>Kobido jest intensywne i szybkie, ale nie powinno boleć. Zoga i Sei Kao są wolniejsze, momentami czuć mocniejszy ucisk punktów. Siłę zawsze dopasowuję do Ciebie.</p></details>
+      <details><summary>Kiedy widać efekty i ile wizyt potrzeba?</summary><p>Rozświetlenie i mniejszą opuchliznę widać od razu. Trwały efekt liftingu daje seria 5–10 zabiegów co 7–14 dni, a potem wizyta podtrzymująca raz w miesiącu.</p></details>
+      <details><summary>Przeciwwskazania</summary><p>Ostre stany zapalne i infekcje skóry, opryszczka, świeże zabiegi medycyny estetycznej (wypełniacze, toksyna — odczekaj 2–4 tygodnie), choroby nowotworowe, zakrzepica, gorączka. W ciąży — po wcześniejszej rozmowie. W razie wątpliwości zadzwoń.</p></details>
+      <details><summary>Czy taping może uczulać?</summary><p>Plastry są hipoalergiczne i na bazie bawełny, ale przy bardzo wrażliwej skórze zrobimy najpierw mały test na szyi.</p></details>
+      <details><summary>Jak odwołać lub przełożyć wizytę?</summary><p>Najpóźniej 24 godziny wcześniej — telefonicznie lub SMS-em. Dzięki temu termin może trafić do kogoś z listy oczekujących.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REZERWACJA ============ -->
+<section class="sekcja" id="rezerwacja">
+  <p class="etykieta">Rozdział IX</p>
+  <h2>Zarezerwuj <em>termin</em></h2>
+  <p class="sekcja__lead">Wybierz zabieg, dzień i godzinę. Potwierdzę wizytę SMS-em.</p>
+
+  <form class="rez" novalidate>
+    <ol class="rez__kroki" aria-hidden="true">
+      <li class="jest-aktywny" data-krok-nr="1">Zabieg</li>
+      <li data-krok-nr="2">Termin</li>
+      <li data-krok-nr="3">Twoje dane</li>
+    </ol>
+
+    <fieldset class="rez__krok" data-krok="1">
+      <legend>1. Wybierz zabieg</legend>
+      <div class="rez__uslugi"></div>
+      <div class="rez__nawigacja"><span></span><button class="btn btn--glowny" type="button" data-dalej>Dalej</button></div>
+    </fieldset>
+
+    <fieldset class="rez__krok" data-krok="2" hidden>
+      <legend>2. Wybierz dzień i godzinę</legend>
+      <div class="rez__termin">
+        <div class="kalendarz">
+          <div class="kalendarz__gora">
+            <button type="button" class="btn btn--okragly" data-tydz="-1" aria-label="Wcześniejsze dni">‹</button>
+            <span class="kalendarz__miesiac"></span>
+            <button type="button" class="btn btn--okragly" data-tydz="1" aria-label="Późniejsze dni">›</button>
+          </div>
+          <div class="kalendarz__dni"></div>
+        </div>
+        <div class="godziny">
+          <p class="godziny__info">Najpierw wybierz dzień.</p>
+          <div class="godziny__lista"></div>
+        </div>
+      </div>
+      <div class="rez__nawigacja"><button class="btn" type="button" data-wstecz>Wstecz</button><button class="btn btn--glowny" type="button" data-dalej>Dalej</button></div>
+    </fieldset>
+
+    <fieldset class="rez__krok" data-krok="3" hidden>
+      <legend>3. Twoje dane</legend>
+      <p class="rez__podsumowanie"></p>
+      <div class="pola">
+        <label>Imię i nazwisko<input name="imie" autocomplete="name" required></label>
+        <label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
+        <label>E-mail <small>(opcjonalnie)</small><input name="email" type="email" autocomplete="email"></label>
+        <label class="pola__szer">Uwagi <small>(np. pierwsza wizyta, alergie)</small><textarea name="uwagi" rows="3"></textarea></label>
+        <label class="pola__szer pola__zgoda"><input type="checkbox" name="zgoda" required> Zgadzam się na przetwarzanie moich danych w celu umówienia wizyty.</label>
+      </div>
+      <p class="rez__blad" role="alert"></p>
+      <div class="rez__nawigacja"><button class="btn" type="button" data-wstecz>Wstecz</button><button class="btn btn--glowny" type="submit">Rezerwuję</button></div>
+    </fieldset>
+
+    <div class="rez__gotowe" hidden tabindex="-1">
+      <img src="media/znak-lisc.svg" alt="" width="48" height="55">
+      <h3>Dziękuję!</h3>
+      <p class="rez__gotowe-tekst"></p>
+      <button class="btn" type="button" data-od-nowa>Zarezerwuj kolejny termin</button>
+    </div>
+  </form>
+</section>
+
 <!-- ============ KONTAKT ============ -->
-<section class="sekcja kontakt" id="kontakt">
-  <p class="etykieta">Rozdział 4</p>
-  <h2>Umów wizytę</h2>
-  <div class="kontakt__siatka">
-    <a class="kontakt__kafel" href="tel:+48000000000">
-      <span class="kontakt__ikona" aria-hidden="true">☎</span>
-      <span><strong>Zadzwoń</strong><br>000 000 000</span>
-    </a>
-    <a class="kontakt__kafel" href="#" rel="noopener">
-      <span class="kontakt__ikona" aria-hidden="true">✉</span>
-      <span><strong>Napisz na Instagramie</strong><br>@kothe</span>
-    </a>
-    <div class="kontakt__kafel">
-      <span class="kontakt__ikona" aria-hidden="true">⌂</span>
-      <span><strong>Gabinet</strong><br>adres wkrótce</span>
+<section class="sekcja sekcja--pas kontakt" id="kontakt">
+  <div class="sekcja__srodek">
+    <p class="etykieta">Rozdział X</p>
+    <h2>Kontakt</h2>
+    <div class="kontakt__siatka">
+      <div>
+        <h3>Gabinet</h3>
+        <p>ul. Przykładowa 12/3<br>80-001 Gdańsk Wrzeszcz<br><a href="https://maps.google.com/?q=Gdańsk+Wrzeszcz" target="_blank" rel="noopener">Pokaż na mapie</a></p>
+      </div>
+      <div>
+        <h3>Telefon i wiadomości</h3>
+        <p><a href="tel:+48500600700">500 600 700</a><br><a href="#" rel="noopener">Instagram @kothe.masaz</a><br><a href="mailto:kontakt@kothe.pl">kontakt@kothe.pl</a></p>
+      </div>
+      <div>
+        <h3>Godziny</h3>
+        <p>Pon–Pt 10:00–19:00<br>Sobota 9:00–14:00<br>Niedziela nieczynne</p>
+      </div>
     </div>
   </div>
 </section>
@@ -226,8 +390,10 @@
 </main>
 
 <footer class="stopka">
-  <p><span class="logo logo--maly">Kothe<span class="logo__kropka">.</span></span> · gabinet masażu twarzy</p>
-  <p class="stopka__male">Koniec odcinka. Do zobaczenia w gabinecie!</p>
+  <img src="media/znak-lisc.svg" alt="" width="34" height="39">
+  <p class="stopka__marka">KOTHE<span class="kropka">.</span></p>
+  <p class="stopka__haslo">the art of care</p>
+  <p class="stopka__male">© 2026 Kothe. · gabinet masażu twarzy · dane kontaktowe przykładowe</p>
 </footer>
 
 <!-- ============ LUPA (okienko) ============ -->
@@ -241,7 +407,7 @@
       <button class="opis__zamknij" type="button" aria-label="Zamknij lupę">×</button>
       <div class="opis__tresc"></div>
       <div class="opis__akcje">
-        <a class="btn btn--glowny" href="#kontakt" data-zamknij>Umów wizytę</a>
+        <a class="btn btn--glowny" href="#rezerwacja" data-zarezerwuj>Zarezerwuj</a>
         <span class="opis__nawigacja">
           <button class="btn btn--okragly" type="button" data-krok="-1" aria-label="Poprzedni zabieg">←</button>
           <button class="btn btn--okragly" type="button" data-krok="1" aria-label="Następny zabieg">→</button>
@@ -255,71 +421,36 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <g id="krwinka">
-      <ellipse rx="22" ry="17" fill="#e8574f" stroke="#2d2340" stroke-width="3"/>
-      <ellipse rx="10" ry="7" fill="#c63f3a"/>
-      <ellipse rx="7" ry="3" cy="-9" fill="#fff" opacity=".35"/>
+      <ellipse rx="22" ry="17" fill="#b5654a" stroke="#4a2a20" stroke-width="2"/>
+      <ellipse rx="10" ry="7" fill="#8f4630"/>
+      <ellipse rx="7" ry="3" cy="-9" fill="#fff" opacity=".3"/>
     </g>
-    <!-- okaz: błona komórkowa z rzęskami -->
-    <g id="blob">
-      <g stroke="#2d2340" stroke-width="3" stroke-linecap="round" class="rzeski">
-        <path d="M70 8 v-6"/><path d="M110 22 l5 -5"/><path d="M128 64 h6"/><path d="M116 108 l5 5"/><path d="M72 130 v6"/><path d="M28 112 l-5 5"/><path d="M10 68 h-6"/><path d="M26 24 l-5 -5"/>
-      </g>
-      <path d="M70 12 C 100 10, 126 32, 126 66 C 127 98, 104 126, 70 126 C 38 127, 12 102, 13 70 C 12 38, 38 13, 70 12 Z" style="fill:var(--jasny)" stroke="#2d2340" stroke-width="4"/>
-      <path d="M38 40 C 46 30, 58 26, 68 26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-    </g>
-    <g id="oczka">
-      <ellipse cx="56" cy="58" rx="7" ry="9" fill="#2d2340"/><ellipse cx="84" cy="58" rx="7" ry="9" fill="#2d2340"/>
-      <circle cx="58" cy="55" r="2.5" fill="#fff"/><circle cx="86" cy="55" r="2.5" fill="#fff"/>
-      <path d="M62 76 q8 7 16 0" fill="none" stroke="#2d2340" stroke-width="3" stroke-linecap="round"/>
-    </g>
-    <!-- ikony-jądra -->
-    <g id="ikona-kobido">
-      <circle cx="98" cy="96" r="17" style="fill:var(--kolor)" stroke="#2d2340" stroke-width="3"/>
-      <path d="M90 102 v-10 q0 -4 3 -4 q3 0 3 4 v-4 q0 -4 3 -4 q3 0 3 4 v4 q0 -4 3 -4 q3 0 3 4 v8 q0 8 -9 9 q-7 0 -9 -6 z" fill="#fff9f0" stroke="#2d2340" stroke-width="2"/>
-    </g>
-    <g id="ikona-zoga">
-      <circle cx="98" cy="96" r="17" style="fill:var(--kolor)" stroke="#2d2340" stroke-width="3"/>
-      <path d="M98 96 m0 -2 a2 2 0 1 1 -2 2 a5 5 0 0 1 5 -5 a8 8 0 0 1 8 8 a11 11 0 0 1 -11 11" fill="none" stroke="#fff9f0" stroke-width="2.5" stroke-linecap="round"/>
-    </g>
-    <g id="ikona-seikao">
-      <circle cx="98" cy="96" r="17" style="fill:var(--kolor)" stroke="#2d2340" stroke-width="3"/>
-      <g fill="#fff9f0" stroke="#2d2340" stroke-width="1.5">
-        <ellipse cx="98" cy="88" rx="4" ry="6"/><ellipse cx="98" cy="104" rx="4" ry="6"/><ellipse cx="90" cy="96" rx="6" ry="4"/><ellipse cx="106" cy="96" rx="6" ry="4"/>
-      </g>
-      <circle cx="98" cy="96" r="3" fill="#2d2340"/>
-    </g>
-    <g id="ikona-taping">
-      <circle cx="98" cy="96" r="17" style="fill:var(--kolor)" stroke="#2d2340" stroke-width="3"/>
-      <rect x="85" y="92" width="26" height="8" rx="4" fill="#fbe2a8" stroke="#2d2340" stroke-width="1.5" transform="rotate(35 98 96)"/>
-      <rect x="85" y="92" width="26" height="8" rx="4" fill="#f9c5bd" stroke="#2d2340" stroke-width="1.5" transform="rotate(-35 98 96)"/>
-    </g>
+    <radialGradient id="poswiata" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
   </defs>
 </svg>
 
 <!-- Duże ilustracje do lupy -->
 <template id="ilustracja-baza">
   <svg viewBox="0 0 300 300" class="ilustracja" aria-hidden="true">
-    <defs>
-      <radialGradient id="lupa-tlo" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#fff4ec"/><stop offset="1" style="stop-color:var(--jasny)"/></radialGradient>
-    </defs>
-    <rect width="300" height="300" fill="url(#lupa-tlo)"/>
-    <g class="ilustracja__tlo" opacity=".45">
+    <rect width="300" height="300" style="fill:var(--jasny)"/>
+    <rect width="300" height="300" fill="url(#poswiata)"/>
+    <g class="ilustracja__tlo" opacity=".3">
       <use href="#krwinka" x="34" y="60" transform="rotate(20 34 60)"/>
       <use href="#krwinka" x="262" y="90"/>
       <use href="#krwinka" x="40" y="250" transform="rotate(-15 40 250)"/>
       <use href="#krwinka" x="268" y="250"/>
     </g>
     <g class="ilustracja__twarz">
-      <path d="M60 300 q10 -58 90 -62 q80 4 90 62 Z" fill="#fff9f0" stroke="#2d2340" stroke-width="4"/>
-      <path d="M128 212 v40 q22 14 44 0 v-40" fill="#f6cba9" stroke="#2d2340" stroke-width="4"/>
-      <circle cx="150" cy="36" r="24" fill="#5a3a52" stroke="#2d2340" stroke-width="4"/>
-      <ellipse cx="150" cy="140" rx="74" ry="90" fill="#f6cba9" stroke="#2d2340" stroke-width="4"/>
-      <path d="M76 140 C 70 70, 116 50, 150 50 C 186 50, 232 70, 224 140 C 214 104, 196 86, 160 84 C 150 100, 120 108, 92 106 C 84 116, 80 126, 76 140 Z" fill="#5a3a52" stroke="#2d2340" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M108 142 q14 10 28 0 M164 142 q14 10 28 0" fill="none" stroke="#2d2340" stroke-width="4" stroke-linecap="round"/>
-      <path d="M112 147 l-4 5 M122 150 v6 M132 147 l4 5 M168 147 l-4 5 M178 150 v6 M188 147 l4 5" stroke="#2d2340" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M150 150 q-7 18 4 22" fill="none" stroke="#2d2340" stroke-width="3.5" stroke-linecap="round"/>
-      <ellipse cx="110" cy="176" rx="15" ry="9" fill="#f19a8f" opacity=".7"/><ellipse cx="190" cy="176" rx="15" ry="9" fill="#f19a8f" opacity=".7"/>
-      <path d="M134 196 q16 12 32 0" fill="none" stroke="#2d2340" stroke-width="4" stroke-linecap="round"/>
+      <path d="M60 300 q10 -58 90 -62 q80 4 90 62 Z" fill="#f6efe4" stroke="#4a2a20" stroke-width="3"/>
+      <path d="M128 212 v40 q22 14 44 0 v-40" fill="#ecc8aa" stroke="#4a2a20" stroke-width="3"/>
+      <circle cx="150" cy="36" r="24" fill="#5c3527" stroke="#4a2a20" stroke-width="3"/>
+      <ellipse cx="150" cy="140" rx="74" ry="90" fill="#ecc8aa" stroke="#4a2a20" stroke-width="3"/>
+      <path d="M76 140 C 70 70, 116 50, 150 50 C 186 50, 232 70, 224 140 C 214 104, 196 86, 160 84 C 150 100, 120 108, 92 106 C 84 116, 80 126, 76 140 Z" fill="#5c3527" stroke="#4a2a20" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M108 142 q14 10 28 0 M164 142 q14 10 28 0" fill="none" stroke="#4a2a20" stroke-width="3" stroke-linecap="round"/>
+      <path d="M112 147 l-4 5 M122 150 v6 M132 147 l4 5 M168 147 l-4 5 M178 150 v6 M188 147 l4 5" stroke="#4a2a20" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M150 150 q-7 18 4 22" fill="none" stroke="#4a2a20" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="110" cy="176" rx="15" ry="9" fill="#d98b6f" opacity=".7"/><ellipse cx="190" cy="176" rx="15" ry="9" fill="#d98b6f" opacity=".7"/>
+      <path d="M134 196 q16 12 32 0" fill="none" stroke="#4a2a20" stroke-width="3" stroke-linecap="round"/>
     </g>
     <g class="ilustracja__zabieg"></g>
   </svg>
@@ -328,16 +459,16 @@
 <template id="zabieg-rys-kobido"><svg>
   <g>
     <g class="dlon dlon--l">
-      <path d="M58 214 C 44 190, 50 150, 70 140 C 78 136, 84 144, 82 152 L 84 168 C 92 150, 104 158, 100 172 C 98 190, 94 206, 86 218 Z" fill="#fde0cb" stroke="#2d2340" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M58 214 C 44 190, 50 150, 70 140 C 78 136, 84 144, 82 152 L 84 168 C 92 150, 104 158, 100 172 C 98 190, 94 206, 86 218 Z" fill="#f3d6bf" stroke="#4a2a20" stroke-width="3" stroke-linejoin="round"/>
     </g>
     <g class="dlon dlon--p">
-      <path d="M242 214 C 256 190, 250 150, 230 140 C 222 136, 216 144, 218 152 L 216 168 C 208 150, 196 158, 200 172 C 202 190, 206 206, 214 218 Z" fill="#fde0cb" stroke="#2d2340" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M242 214 C 256 190, 250 150, 230 140 C 222 136, 216 144, 218 152 L 216 168 C 208 150, 196 158, 200 172 C 202 190, 206 206, 214 218 Z" fill="#f3d6bf" stroke="#4a2a20" stroke-width="3" stroke-linejoin="round"/>
     </g>
-    <g fill="none" stroke="#e8574f" stroke-width="4" stroke-linecap="round" class="ruch">
+    <g fill="none" stroke="#a0532f" stroke-width="3" stroke-linecap="round" class="ruch">
       <path d="M36 150 q-12 18 0 36"/><path d="M24 142 q-16 26 0 52"/>
       <path d="M264 150 q12 18 0 36"/><path d="M276 142 q16 26 0 52"/>
     </g>
-    <g class="iskry" fill="#f2b84b" stroke="#2d2340" stroke-width="2">
+    <g class="iskry" fill="#d4b483" stroke="#4a2a20" stroke-width="2">
       <path d="M232 70 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z"/>
       <path d="M62 92 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z"/>
     </g>
@@ -346,7 +477,7 @@
 
 <template id="zabieg-rys-zoga"><svg>
   <g>
-    <g fill="none" stroke="#3fa792" stroke-width="3" stroke-linecap="round" class="siec">
+    <g fill="none" stroke="#5b6b3a" stroke-width="3" stroke-linecap="round" class="siec">
       <path d="M86 112 C 120 100, 180 100, 214 112"/>
       <path d="M80 160 C 110 150, 120 190, 150 186 C 180 190, 190 150, 220 160"/>
       <path d="M98 200 C 120 214, 180 214, 202 200"/>
@@ -354,28 +485,28 @@
       <path d="M190 96 C 200 140, 180 190, 166 240 C 160 262, 180 280, 200 296"/>
       <path d="M150 230 C 150 256, 150 276, 150 300"/>
     </g>
-    <g fill="#3fa792" stroke="#2d2340" stroke-width="2">
+    <g fill="#5b6b3a" stroke="#4a2a20" stroke-width="2">
       <circle cx="113" cy="108" r="5"/><circle cx="187" cy="108" r="5"/><circle cx="150" cy="186" r="5"/><circle cx="121" cy="207" r="5"/><circle cx="179" cy="207" r="5"/><circle cx="134" cy="240" r="5"/><circle cx="166" cy="240" r="5"/>
     </g>
-    <path class="spirala" d="M240 66 m0 -3 a3 3 0 1 1 -3 3 a7 7 0 0 1 7 -7 a11 11 0 0 1 11 11 a15 15 0 0 1 -15 15" fill="none" stroke="#2d2340" stroke-width="3" stroke-linecap="round"/>
+    <path class="spirala" d="M240 66 m0 -3 a3 3 0 1 1 -3 3 a7 7 0 0 1 7 -7 a11 11 0 0 1 11 11 a15 15 0 0 1 -15 15" fill="none" stroke="#4a2a20" stroke-width="3" stroke-linecap="round"/>
   </g>
 </svg></template>
 
 <template id="zabieg-rys-seikao"><svg>
   <g>
-    <g stroke="#c63f3a" stroke-width="2" stroke-linecap="round" opacity=".55">
+    <g stroke="#a0532f" stroke-width="2" stroke-linecap="round" opacity=".55">
       <path d="M92 206 l8 -30 M100 212 l8 -30 M108 216 l8 -30"/>
       <path d="M208 206 l-8 -30 M200 212 l-8 -30 M192 216 l-8 -30"/>
     </g>
-    <g class="punkty" fill="#f2b84b" stroke="#2d2340" stroke-width="2.5">
+    <g class="punkty" fill="#d4b483" stroke="#4a2a20" stroke-width="2.5">
       <circle cx="150" cy="108" r="6"/><circle cx="100" cy="128" r="6"/><circle cx="200" cy="128" r="6"/>
       <circle cx="96" cy="182" r="6"/><circle cx="204" cy="182" r="6"/><circle cx="118" cy="214" r="6"/><circle cx="182" cy="214" r="6"/><circle cx="150" cy="228" r="6"/>
     </g>
-    <g fill="none" stroke="#e39b1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="strzalki">
+    <g fill="none" stroke="#a0532f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="strzalki">
       <path d="M70 230 L 58 176 M50 188 l8 -12 10 10"/>
       <path d="M230 230 L 242 176 M232 186 l10 -10 8 12"/>
     </g>
-    <g fill="#f9c5bd" stroke="#2d2340" stroke-width="2" class="platki">
+    <g fill="#ddb39a" stroke="#4a2a20" stroke-width="2" class="platki">
       <path d="M244 52 q10 -8 16 2 q-4 12 -16 -2 z"/><path d="M50 70 q8 -10 16 -2 q-6 12 -16 2 z"/>
     </g>
   </g>
@@ -383,18 +514,18 @@
 
 <template id="zabieg-rys-taping"><svg>
   <g>
-    <g stroke="#2d2340" stroke-width="2.5">
-      <rect x="116" y="110" width="68" height="12" rx="6" fill="#f9c5bd" transform="rotate(-3 150 116)"/>
-      <rect x="84" y="156" width="40" height="10" rx="5" fill="#c3ebe2" transform="rotate(28 104 161)"/>
-      <rect x="86" y="168" width="40" height="10" rx="5" fill="#c3ebe2" transform="rotate(12 106 173)"/>
-      <rect x="176" y="156" width="40" height="10" rx="5" fill="#c3ebe2" transform="rotate(-28 196 161)"/>
-      <rect x="174" y="168" width="40" height="10" rx="5" fill="#c3ebe2" transform="rotate(-12 194 173)"/>
-      <path d="M92 196 C 100 222, 120 232, 132 236" fill="none" stroke="#2d2340" stroke-width="14" stroke-linecap="round"/>
-      <path d="M92 196 C 100 222, 120 232, 132 236" fill="none" stroke="#ddd2f1" stroke-width="9" stroke-linecap="round"/>
-      <path d="M208 196 C 200 222, 180 232, 168 236" fill="none" stroke="#2d2340" stroke-width="14" stroke-linecap="round"/>
-      <path d="M208 196 C 200 222, 180 232, 168 236" fill="none" stroke="#ddd2f1" stroke-width="9" stroke-linecap="round"/>
+    <g stroke="#4a2a20" stroke-width="2.5">
+      <rect x="116" y="110" width="68" height="12" rx="6" fill="#ddb39a" transform="rotate(-3 150 116)"/>
+      <rect x="84" y="156" width="40" height="10" rx="5" fill="#bcc49c" transform="rotate(28 104 161)"/>
+      <rect x="86" y="168" width="40" height="10" rx="5" fill="#bcc49c" transform="rotate(12 106 173)"/>
+      <rect x="176" y="156" width="40" height="10" rx="5" fill="#bcc49c" transform="rotate(-28 196 161)"/>
+      <rect x="174" y="168" width="40" height="10" rx="5" fill="#bcc49c" transform="rotate(-12 194 173)"/>
+      <path d="M92 196 C 100 222, 120 232, 132 236" fill="none" stroke="#4a2a20" stroke-width="14" stroke-linecap="round"/>
+      <path d="M92 196 C 100 222, 120 232, 132 236" fill="none" stroke="#d6bf9f" stroke-width="9" stroke-linecap="round"/>
+      <path d="M208 196 C 200 222, 180 232, 168 236" fill="none" stroke="#4a2a20" stroke-width="14" stroke-linecap="round"/>
+      <path d="M208 196 C 200 222, 180 232, 168 236" fill="none" stroke="#d6bf9f" stroke-width="9" stroke-linecap="round"/>
     </g>
-    <g class="krople" fill="#8fb8e0" stroke="#2d2340" stroke-width="1.5">
+    <g class="krople" fill="#a9b8b0" stroke="#4a2a20" stroke-width="1.5">
       <path d="M60 200 c4 6 6 9 6 12 a6 6 0 0 1 -12 0 c0 -3 2 -6 6 -12 z"/>
       <path d="M240 200 c4 6 6 9 6 12 a6 6 0 0 1 -12 0 c0 -3 2 -6 6 -12 z"/>
       <path d="M150 262 c4 6 6 9 6 12 a6 6 0 0 1 -12 0 c0 -3 2 -6 6 -12 z"/>
@@ -402,6 +533,8 @@
   </g>
 </svg></template>
 
+<script src="js/config.js"></script>
 <script src="js/main.js" defer></script>
+<script src="js/rezerwacja.js" defer></script>
 </body>
 </html>

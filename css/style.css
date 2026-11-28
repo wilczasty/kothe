@@ -1,307 +1,404 @@
-/* Kothe. – styl inspirowany retro animacjami edukacyjnymi (komórki, mikroskop, lekcja biologii) */
+/* Kothe. – the art of care. Paleta z moodboardu: krem piaskowy, beż naturalny, terakota, oliwka, kakao.
+   Klimat: atlas / encyklopedia (tablice, ryciny), lupa nad zabiegami. */
 :root {
-  --krem: #fbf3e6;
-  --papier: #fff9f0;
-  --ink: #2d2340;
-  --ink-2: #5b4f6b;
-  --koral: #e8574f;
-  --roz: #f4a6a0;
-  --mieta: #3fa792;
-  --musztarda: #f2b84b;
-  --lawenda: #7f68b8;
-  --blekit: #8fb8e0;
-  --cien: 4px 4px 0 var(--ink);
-  --font-tytul: "Fraunces", Georgia, serif;
-  --font-tekst: "Nunito", system-ui, sans-serif;
-  --szer: 1120px;
+  --krem: #efe6d8;
+  --papier: #f6efe4;
+  --bez: #c9a882;
+  --bez-jasny: #e3d2bb;
+  --terakota: #a0532f;
+  --terakota-ciemna: #8a4528;
+  --oliwka: #5b6b3a;
+  --kakao: #4a2a20;
+  --kakao-2: #75584a;
+  --linia: rgba(74, 42, 32, .22);
+  --font-tytul: "Cormorant Garamond", Georgia, serif;
+  --font-tekst: "Jost", system-ui, sans-serif;
+  --szer: 1140px;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 
 body {
   margin: 0;
   background: var(--krem);
-  color: var(--ink);
-  font-family: var(--font-tekst);
-  font-size: 17px;
-  line-height: 1.6;
-  /* delikatna kratka jak w zeszycie laboratoryjnym */
-  background-image:
-    linear-gradient(rgba(45,35,64,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(45,35,64,.045) 1px, transparent 1px);
-  background-size: 28px 28px;
+  color: var(--kakao);
+  font: 400 17px/1.65 var(--font-tekst);
 }
 body.lupa-otwarta { overflow: hidden; }
 
-h1, h2, h3 { font-family: var(--font-tytul); line-height: 1.1; margin: 0 0 .4em; }
-h2 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 900; }
-h3 { font-size: 1.35rem; font-weight: 700; }
-a { color: inherit; }
-:focus-visible { outline: 3px dashed var(--koral); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-tytul); font-weight: 500; line-height: 1.1; margin: 0 0 .45em; }
+h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+h2 em, .hero__lead em { font-style: italic; color: var(--terakota); }
+h3 { font-size: 1.45rem; font-weight: 600; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--terakota); outline-offset: 3px; }
+.kropka { color: var(--terakota); }
 
-.pomin { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--papier); padding: 8px 14px; border-radius: 8px; z-index: 100; }
+.pomin { position: absolute; left: -999px; top: 8px; background: var(--kakao); color: var(--papier); padding: 8px 14px; z-index: 100; }
 .pomin:focus { left: 8px; }
 
 /* ---------- nagłówek ---------- */
 .naglowek {
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 12px max(16px, calc((100% - var(--szer)) / 2));
-  background: color-mix(in srgb, var(--krem) 88%, transparent);
-  backdrop-filter: blur(8px);
-  border-bottom: 2px solid var(--ink);
+  padding: 10px max(16px, calc((100% - var(--szer)) / 2));
+  background: color-mix(in srgb, var(--krem) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--linia);
 }
-.logo { font-family: var(--font-tytul); font-weight: 900; font-size: 1.8rem; text-decoration: none; letter-spacing: -.02em; }
-.logo--maly { font-size: 1.2rem; }
-.logo__kropka { color: var(--koral); }
-.menu { display: flex; gap: 22px; align-items: center; font-weight: 700; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo__znak { height: 34px; width: auto; }
+.logo__napis { font: 500 1.45rem var(--font-tytul); letter-spacing: .3em; }
+.menu { display: flex; gap: 26px; align-items: center; font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; }
 .menu a { text-decoration: none; }
-.menu a:hover { color: var(--koral); }
-.menu__cta { background: var(--koral); color: var(--papier) !important; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
-@media (max-width: 720px) {
-  .menu a:not(.menu__cta) { display: none; }
-}
+.menu a:hover { color: var(--terakota); }
+.menu__cta { border: 1px solid var(--terakota); color: var(--terakota); padding: 8px 18px; border-radius: 999px; }
+.menu__cta:hover { background: var(--terakota); color: var(--papier) !important; }
+@media (max-width: 860px) { .menu a:not(.menu__cta) { display: none; } }
 
 /* ---------- przyciski ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  font: 800 1rem var(--font-tekst);
-  padding: 12px 22px; border-radius: 999px;
-  border: 2.5px solid var(--ink); background: var(--papier); color: var(--ink);
+  font: 500 .85rem var(--font-tekst); letter-spacing: .14em; text-transform: uppercase;
+  padding: 14px 26px; border-radius: 999px;
+  border: 1px solid var(--kakao); background: transparent; color: var(--kakao);
   text-decoration: none; cursor: pointer;
-  box-shadow: var(--cien);
-  transition: transform .15s, box-shadow .15s;
+  transition: background .2s, color .2s, border-color .2s;
 }
-.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
-.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
-.btn--glowny { background: var(--koral); color: var(--papier); }
-.btn--okragly { width: 46px; height: 46px; padding: 0; font-size: 1.2rem; }
+.btn:hover { background: var(--kakao); color: var(--papier); }
+.btn--glowny { background: var(--terakota); border-color: var(--terakota); color: var(--papier); }
+.btn--glowny:hover { background: var(--terakota-ciemna); border-color: var(--terakota-ciemna); }
+.btn--okragly { width: 44px; height: 44px; padding: 0; font-size: 1.15rem; letter-spacing: 0; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
 
 .etykieta {
-  display: inline-block; margin: 0 0 12px;
-  font-weight: 800; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase;
-  background: var(--musztarda); border: 2px solid var(--ink); border-radius: 6px; padding: 3px 10px;
-  transform: rotate(-2deg);
+  margin: 0 0 10px;
+  font-size: .75rem; letter-spacing: .28em; text-transform: uppercase; color: var(--oliwka);
 }
+.etykieta::before { content: ""; display: inline-block; width: 28px; height: 1px; background: currentColor; vertical-align: middle; margin-right: 12px; }
+
+/* ---------- łuk (rama ilustracji / zdjęcia) ---------- */
+.luk {
+  position: relative; overflow: hidden;
+  border-radius: 999px 999px 6px 6px;
+  border: 1px solid var(--linia);
+  outline: 1px solid var(--linia); outline-offset: 8px;
+  background: var(--bez-jasny);
+}
+.luk svg { display: block; width: 100%; height: 100%; }
 
 /* ---------- hero ---------- */
 .hero {
-  max-width: var(--szer); margin: 0 auto; padding: 56px 16px 40px;
-  display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center;
+  max-width: var(--szer); margin: 0 auto; padding: 56px 16px 72px;
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center;
 }
-.hero__tytul { font-size: clamp(4.5rem, 13vw, 9rem); font-weight: 900; letter-spacing: -.04em; margin: 0; line-height: .9; }
-.hero__lead { font-size: 1.25rem; max-width: 30ch; margin: 18px 0 28px; color: var(--ink-2); }
-.hero__lead em { font-family: var(--font-tytul); font-style: italic; color: var(--koral); font-weight: 600; }
+.hero__znak { width: 96px; height: auto; margin-bottom: 10px; animation: wejscie 1.4s ease-out both; }
+@keyframes wejscie { from { opacity: 0; transform: translateY(10px); } }
+.hero__tytul { font-size: clamp(3.4rem, 8vw, 6rem); letter-spacing: .28em; margin: 0; line-height: 1; }
+.hero__haslo { margin: 10px 0 26px; font-size: .85rem; letter-spacing: .42em; text-transform: uppercase; color: var(--kakao-2); }
+.hero__lead { font-size: 1.15rem; max-width: 36ch; margin: 0 0 30px; color: var(--kakao-2); }
+.hero__lead em { font-family: var(--font-tytul); font-size: 1.35em; display: block; margin-bottom: 4px; }
 .hero__przyciski { display: flex; flex-wrap: wrap; gap: 14px; }
-
-.okular { margin: 0; text-align: center; }
-.okular__svg { width: 100%; max-width: 440px; filter: drop-shadow(8px 8px 0 var(--ink)); }
-.okular__podpis { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 8px 0 0; }
-.plyn { animation: plyn 14s linear infinite; }
-.plyn--2 { animation-duration: 19s; animation-direction: reverse; }
-@keyframes plyn { from { transform: translateX(-40px); } 50% { transform: translateX(40px) translateY(6px); } to { transform: translateX(-40px); } }
-.komorka-bohater { animation: kolysanie 5s ease-in-out infinite; transform-origin: 200px 210px; }
-@keyframes kolysanie { 50% { transform: translateY(-8px) rotate(-2deg); } }
-
-@media (max-width: 800px) {
-  .hero { grid-template-columns: 1fr; padding-top: 32px; text-align: center; }
+.hero__ryc { margin: 0; }
+.hero__ryc .luk { aspect-ratio: 4 / 5; max-width: 440px; margin-left: auto; background: radial-gradient(circle at 50% 40%, #faf3ea, var(--jasny) 70%); }
+.hero__ryc figcaption { margin-top: 18px; text-align: right; font: italic 500 1rem var(--font-tytul); color: var(--kakao-2); }
+@media (max-width: 820px) {
+  .hero__tytul { margin-right: -.28em; }
+  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 32px; gap: 36px; }
   .hero__lead { margin-inline: auto; }
   .hero__przyciski { justify-content: center; }
-  .okular__svg { max-width: 320px; }
+  .hero__ryc .luk { max-width: 300px; margin: 0 auto; }
+  .hero__ryc figcaption { text-align: center; }
 }
 
 /* ---------- sekcje ---------- */
-.sekcja { max-width: var(--szer); margin: 0 auto; padding: 64px 16px; }
-.sekcja__lead { font-size: 1.1rem; max-width: 60ch; color: var(--ink-2); }
-.sekcja--kolor { max-width: none; background: var(--papier); border-block: 2px solid var(--ink); }
-.sekcja--kolor > * { max-width: var(--szer); margin-inline: auto; }
+.sekcja { max-width: var(--szer); margin: 0 auto; padding: 80px 16px; }
+.sekcja__lead { font-size: 1.08rem; max-width: 58ch; color: var(--kakao-2); }
+.sekcja--pas { max-width: none; background: var(--papier); border-block: 1px solid var(--linia); }
+.sekcja__srodek { max-width: var(--szer); margin: 0 auto; }
 
-/* ---------- szkiełko z okazami ---------- */
-.szkielko {
-  position: relative; margin-top: 28px;
-  min-height: 440px;
-  border: 3px solid var(--ink); border-radius: 28px;
-  background:
-    radial-gradient(circle at 30% 30%, rgba(255,255,255,.7), transparent 60%),
-    linear-gradient(135deg, #e7f4f6, #f9e9ef);
-  box-shadow: 8px 8px 0 var(--ink);
-  overflow: hidden;
-}
-.szkielko__tlo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.szkielko__tabliczka {
-  position: absolute; left: 18px; top: 16px; z-index: 2;
-  font-size: .75rem; font-weight: 800; letter-spacing: .12em;
-  background: var(--papier); border: 2px solid var(--ink); border-radius: 4px; padding: 2px 8px;
-}
-
+/* ---------- atlas zabiegów (tablice encyklopedii) ---------- */
+.atlas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 40px; }
 .okaz {
-  position: absolute; z-index: 1;
-  width: 150px; padding: 0; border: 0; background: none; cursor: zoom-in;
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  font: inherit; color: inherit;
-  animation: unoszenie 6s ease-in-out infinite; animation-delay: var(--opoz);
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
+  padding: 22px 18px 20px;
+  font: inherit; color: inherit; cursor: zoom-in;
+  background: var(--papier);
+  border: 1px solid var(--linia);
+  outline: 1px solid var(--linia); outline-offset: -7px; /* podwójna ramka jak w starej książce */
+  transition: transform .3s, box-shadow .3s;
 }
-.okaz svg { width: 120px; height: 120px; overflow: visible; transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
-.okaz:hover svg, .okaz:focus-visible svg { transform: scale(1.12) rotate(-4deg); }
-.okaz .rzeski { animation: rzeski 1.6s ease-in-out infinite; transform-origin: 70px 70px; }
-.okaz__nazwa {
-  font-weight: 800; font-size: .9rem; line-height: 1.2; text-align: center;
-  background: var(--papier); border: 2px solid var(--ink); border-radius: 999px; padding: 3px 12px;
+.okaz:hover { transform: translateY(-4px); box-shadow: 0 18px 30px -18px rgba(74,42,32,.45); }
+.okaz:focus-visible { outline: 2px solid var(--terakota); outline-offset: 3px; }
+.okaz__tablica { font: italic 500 .95rem var(--font-tytul); color: var(--kakao-2); }
+.okaz__winieta {
+  display: block; width: 78%; aspect-ratio: 1; margin: 8px 0 12px;
+  border-radius: 50%; overflow: hidden;
+  border: 1px solid var(--kakao);
+  box-shadow: 0 0 0 5px var(--papier), 0 0 0 6px var(--linia);
 }
-.okaz:hover, .okaz:focus-visible { animation-play-state: paused; }
-.okaz.jest-pod-lupa { visibility: hidden; }
-.okaz--kobido { left: 9%; top: 22%; }
-.okaz--zoga   { left: 33%; top: 52%; }
-.okaz--seikao { left: 57%; top: 14%; }
-.okaz--taping { left: 78%; top: 50%; }
-@keyframes unoszenie { 0%,100% { transform: translate(0,0) rotate(0); } 33% { transform: translate(8px,-10px) rotate(3deg); } 66% { transform: translate(-6px,6px) rotate(-2deg); } }
-@keyframes rzeski { 50% { transform: rotate(6deg) scale(1.03); } }
+.okaz__winieta svg { display: block; width: 100%; height: 100%; }
+.okaz.jest-pod-lupa .okaz__winieta { visibility: hidden; }
+.okaz__nazwa { font: 600 1.4rem/1.15 var(--font-tytul); }
+.okaz__krotko { font-size: .9rem; color: var(--kakao-2); }
+.okaz__lupa { margin-top: 10px; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--kolor); }
+@media (max-width: 960px) { .atlas { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 420px) { .atlas { gap: 12px; } .okaz { padding: 16px 10px; } .okaz__nazwa { font-size: 1.15rem; } .okaz__krotko { font-size: .8rem; } }
 
-@media (max-width: 760px) {
-  .szkielko { min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 8px; padding: 64px 12px 28px; }
-  .okaz { position: relative; left: auto; top: auto; width: auto; }
-  .okaz svg { width: 96px; height: 96px; }
-}
-.podpowiedz { font-size: .85rem; color: var(--ink-2); margin-top: 18px; }
-@media (hover: none) { .podpowiedz { display: none; } }
-
-/* treść zabiegów – widoczna dla wyszukiwarek i czytników, wizualnie ukryta (pokazuje ją lupa) */
 .zabiegi-tresc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- lupa ---------- */
 .lupa-warstwa {
   position: fixed; inset: 0; z-index: 50;
-  background: rgba(45, 35, 64, .45);
-  backdrop-filter: blur(5px);
+  background: rgba(74, 42, 32, .42);
+  backdrop-filter: blur(6px);
   display: grid; place-items: center;
   overflow-y: auto; overflow-x: hidden; padding: 24px 16px;
 }
 .lupa-warstwa[hidden] { display: none; }
 .lupa-uklad {
   --rozmiar: min(62vh, 44vw, 500px);
-  display: grid; grid-template-columns: var(--rozmiar) minmax(0, 420px); gap: calc(var(--rozmiar) * .22 + 24px); align-items: center;
+  display: grid; grid-template-columns: var(--rozmiar) minmax(0, 430px);
+  gap: calc(var(--rozmiar) * .22 + 24px); align-items: center;
 }
 .lupa { position: relative; width: var(--rozmiar); aspect-ratio: 1; }
 .lupa__szklo {
   position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
-  border: 14px solid var(--ink);
-  box-shadow: 0 0 0 5px var(--musztarda), 0 0 0 8px var(--ink), 14px 14px 0 8px rgba(45,35,64,.35);
+  border: 12px solid var(--kakao);
+  box-shadow: 0 0 0 4px var(--bez), 0 0 0 6px var(--kakao), 0 30px 60px -20px rgba(30,15,10,.6);
   background: var(--papier);
 }
-/* odblask na szkle */
 .lupa__szklo::after {
   content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
   background:
-    radial-gradient(ellipse 40% 22% at 30% 20%, rgba(255,255,255,.7), transparent 70%),
-    radial-gradient(circle at 50% 50%, transparent 62%, rgba(45,35,64,.18) 100%);
+    radial-gradient(ellipse 40% 22% at 30% 20%, rgba(255,255,255,.6), transparent 70%),
+    radial-gradient(circle at 50% 50%, transparent 62%, rgba(74,42,32,.18) 100%);
 }
 .lupa__raczka {
-  position: absolute; width: 36%; height: 13%; right: -27%; bottom: 2%;
+  position: absolute; width: 36%; height: 12%; right: -27%; bottom: 2%;
   transform: rotate(45deg); transform-origin: left center;
-  background: linear-gradient(var(--koral), #c63f3a);
-  border: 4px solid var(--ink); border-radius: 0 999px 999px 0;
-  box-shadow: 4px 4px 0 var(--ink);
+  background: linear-gradient(#a86a45, #6e3d26);
+  border: 3px solid var(--kakao); border-radius: 0 999px 999px 0;
 }
-.lupa__raczka::before { /* oprawka */
-  content: ""; position: absolute; left: -16%; top: -12%; width: 22%; height: 124%;
-  background: var(--musztarda); border: 4px solid var(--ink); border-radius: 6px;
+.lupa__raczka::before {
+  content: ""; position: absolute; left: -16%; top: -14%; width: 22%; height: 128%;
+  background: var(--bez); border: 3px solid var(--kakao); border-radius: 5px;
 }
 .lupa__wnetrze { position: absolute; inset: 0; transform-origin: center; }
-.lupa__wnetrze .ilustracja { width: 100%; height: 100%; display: block; }
+.lupa__wnetrze .ilustracja { width: 100%; height: 100%; display: block; transition: transform .3s ease-out; }
 
 .opis {
   position: relative;
-  background: var(--papier); border: 3px solid var(--ink); border-radius: 22px;
-  box-shadow: 8px 8px 0 var(--ink);
-  padding: 26px 26px 22px;
+  background: var(--papier);
+  border: 1px solid var(--linia); outline: 1px solid var(--linia); outline-offset: -8px;
+  padding: 30px 30px 26px;
+  box-shadow: 0 30px 60px -25px rgba(30,15,10,.55);
 }
 .opis__zamknij {
-  position: absolute; right: 12px; top: 10px;
+  position: absolute; right: 14px; top: 14px;
   width: 40px; height: 40px; border-radius: 50%;
-  border: 2.5px solid var(--ink); background: var(--papier); font-size: 1.5rem; line-height: 1; cursor: pointer;
+  border: 1px solid var(--kakao); background: transparent; color: var(--kakao); font-size: 1.4rem; line-height: 1; cursor: pointer;
 }
-.opis__zamknij:hover { background: var(--roz); }
-.opis__pochodzenie { margin: 0 0 4px; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--kolor, var(--koral)); }
-.opis h3 { font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 900; padding-right: 40px; }
+.opis__zamknij:hover { background: var(--kakao); color: var(--papier); }
+.opis__pochodzenie { margin: 0 0 4px; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--kolor, var(--terakota)); }
+.opis h3 { font-size: clamp(2rem, 3vw, 2.5rem); font-weight: 500; padding-right: 44px; }
 .opis p { margin: 0 0 12px; }
 .opis ul { margin: 0 0 14px; padding: 0; list-style: none; }
-.opis li { padding-left: 26px; position: relative; margin-bottom: 4px; }
-.opis li::before {
-  content: ""; position: absolute; left: 2px; top: .45em; width: 12px; height: 10px; border-radius: 50%;
-  background: var(--kolor, var(--koral)); border: 2px solid var(--ink);
-}
-.opis__mikroskop { background: var(--jasny, #f9e9ef); border: 2px dashed var(--ink); border-radius: 12px; padding: 10px 14px; font-size: .95rem; }
-.opis__akcje { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.opis li { padding-left: 22px; position: relative; margin-bottom: 3px; }
+.opis li::before { content: ""; position: absolute; left: 2px; top: .8em; width: 10px; height: 1px; background: var(--kolor, var(--terakota)); }
+.opis__mikroskop { background: var(--jasny, var(--bez-jasny)); padding: 10px 14px; font-size: .95rem; border-left: 2px solid var(--kolor, var(--terakota)); }
+.opis__cena { font: 600 1.4rem var(--font-tytul); color: var(--kolor, var(--terakota)); }
+.opis__akcje { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
 .opis__nawigacja { display: flex; gap: 10px; }
-
-@media (max-width: 800px) {
+@media (max-width: 820px) {
   .lupa-warstwa { place-items: start center; }
   .lupa-uklad { --rozmiar: min(64vw, 300px, 38vh); grid-template-columns: 1fr; gap: 44px; justify-items: center; padding-bottom: 16px; }
   .lupa { margin-right: 14%; }
-  .opis { padding: 20px 18px 18px; }
+  .opis { padding: 24px 20px 20px; }
 }
 
-/* animacje w środku lupy */
+/* ruch w środku lupy (miniatury w atlasie są statyczne) */
 .lupa__wnetrze .ilustracja__tlo { animation: plyn 10s linear infinite; }
-.lupa__wnetrze .dlon--l { animation: masaz-l .5s ease-in-out infinite alternate; }
-.lupa__wnetrze .dlon--p { animation: masaz-p .5s ease-in-out infinite alternate; }
-@keyframes masaz-l { to { transform: translate(6px, -5px); } }
-@keyframes masaz-p { to { transform: translate(-6px, -5px); } }
-.lupa__wnetrze .ruch, .lupa__wnetrze .iskry { animation: mrug 1s ease-in-out infinite alternate; }
-@keyframes mrug { from { opacity: .35; } }
-.lupa__wnetrze .siec path { stroke-dasharray: 6 8; animation: przeplyw 2.4s linear infinite; }
+@keyframes plyn { from { transform: translateX(-30px); } 50% { transform: translateX(30px) translateY(5px); } to { transform: translateX(-30px); } }
+.lupa__wnetrze .dlon--l { animation: masaz-l .6s ease-in-out infinite alternate; }
+.lupa__wnetrze .dlon--p { animation: masaz-p .6s ease-in-out infinite alternate; }
+@keyframes masaz-l { to { transform: translate(5px, -5px); } }
+@keyframes masaz-p { to { transform: translate(-5px, -5px); } }
+.lupa__wnetrze .ruch, .lupa__wnetrze .iskry { animation: mrug 1.2s ease-in-out infinite alternate; }
+@keyframes mrug { from { opacity: .3; } }
+.lupa__wnetrze .siec path { stroke-dasharray: 6 8; animation: przeplyw 2.6s linear infinite; }
 @keyframes przeplyw { to { stroke-dashoffset: -28; } }
-.lupa__wnetrze .spirala { animation: obrot 6s linear infinite; transform-box: fill-box; transform-origin: center; }
+.lupa__wnetrze .spirala { animation: obrot 7s linear infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes obrot { to { transform: rotate(360deg); } }
-.lupa__wnetrze .punkty circle { animation: puls 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.lupa__wnetrze .punkty circle:nth-child(2n) { animation-delay: .8s; }
-@keyframes puls { 50% { transform: scale(1.5); fill: #fff3c4; } }
-.lupa__wnetrze .strzalki { animation: w-gore 1.4s ease-in-out infinite; }
+.lupa__wnetrze .punkty circle { animation: puls 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.lupa__wnetrze .punkty circle:nth-child(2n) { animation-delay: .9s; }
+@keyframes puls { 50% { transform: scale(1.45); fill: #f3e2c0; } }
+.lupa__wnetrze .strzalki { animation: w-gore 1.6s ease-in-out infinite; }
 @keyframes w-gore { 50% { transform: translateY(-8px); } }
-.lupa__wnetrze .krople path { animation: krople 2.2s ease-in infinite; }
-.lupa__wnetrze .krople path:nth-child(2) { animation-delay: .7s; }
-.lupa__wnetrze .krople path:nth-child(3) { animation-delay: 1.4s; }
+.lupa__wnetrze .krople path { animation: krople 2.4s ease-in infinite; }
+.lupa__wnetrze .krople path:nth-child(2) { animation-delay: .8s; }
+.lupa__wnetrze .krople path:nth-child(3) { animation-delay: 1.6s; }
 @keyframes krople { from { transform: translateY(-30px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(16px); opacity: 0; } }
 
-/* ---------- karty „pod skórą” ---------- */
-.karty { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 28px; }
-.karta {
-  background: var(--krem); border: 2.5px solid var(--ink); border-radius: 18px; padding: 20px;
-  box-shadow: var(--cien);
+/* ---------- pod skórą ---------- */
+.karty { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 36px; border-top: 1px solid var(--linia); }
+.karta { padding: 26px 22px 10px; border-right: 1px solid var(--linia); }
+.karta:last-child { border-right: 0; }
+.karta svg { width: 56px; height: 56px; }
+.karta p { margin: 0; font-size: .95rem; color: var(--kakao-2); }
+@media (max-width: 900px) { .karty { grid-template-columns: 1fr 1fr; } .karta:nth-child(2) { border-right: 0; } }
+@media (max-width: 480px) { .karty { grid-template-columns: 1fr; } .karta { border-right: 0; border-bottom: 1px solid var(--linia); padding-bottom: 22px; } }
+
+/* ---------- wizyta ---------- */
+.kroki { list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.kroki__nr { display: block; font: italic 500 3.4rem/1 var(--font-tytul); color: var(--bez); margin-bottom: 8px; }
+.kroki p { margin: 0; color: var(--kakao-2); }
+@media (max-width: 760px) { .kroki { grid-template-columns: 1fr; gap: 24px; } }
+
+/* ---------- cennik ---------- */
+.cennik { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 64px; margin-top: 28px; }
+.cennik h3 { margin-top: 18px; color: var(--oliwka); font-style: italic; font-weight: 500; }
+.cennik dl { margin: 0; }
+.cennik dl > div { display: flex; align-items: baseline; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--linia); }
+.cennik dt { flex: 1; }
+.cennik dt small { display: block; color: var(--kakao-2); font-size: .82rem; letter-spacing: .04em; }
+.cennik dd { margin: 0; font: 600 1.35rem var(--font-tytul); color: var(--terakota); white-space: nowrap; }
+.cennik__uwaga { margin-top: 26px; font: italic 500 1.15rem var(--font-tytul); color: var(--kakao-2); }
+@media (max-width: 760px) { .cennik { grid-template-columns: 1fr; } }
+
+/* ---------- bony ---------- */
+.bony { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.bon {
+  position: relative; overflow: hidden;
+  aspect-ratio: 1.65; border-radius: 6px;
+  background: var(--oliwka); color: #efe6d8;
+  display: flex; flex-direction: column; justify-content: center; padding: 0 9%;
+  box-shadow: 0 30px 50px -28px rgba(40,30,10,.7);
+  transform: rotate(-3deg);
 }
-.karta:nth-child(odd) { transform: rotate(-1deg); }
-.karta:nth-child(even) { transform: rotate(1deg); }
-.karta svg { width: 64px; height: 64px; }
-.karta p { margin: 0; font-size: .95rem; color: var(--ink-2); }
-@media (max-width: 900px) { .karty { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 480px) { .karty { grid-template-columns: 1fr; } }
+.bon__liscie { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bon img { filter: brightness(0) invert(.9) sepia(.25); width: 34px; height: auto; position: relative; }
+.bon__marka { position: relative; font: 500 1.8rem var(--font-tytul); letter-spacing: .3em; margin-top: 6px; }
+.bon__marka .kropka { color: #e6cfa8; }
+.bon__haslo { position: relative; font-size: .62rem; letter-spacing: .36em; text-transform: uppercase; opacity: .85; }
+.bon__tytul { position: relative; margin-top: 14%; font-size: .9rem; letter-spacing: .3em; text-transform: uppercase; }
+@media (max-width: 760px) { .bony { grid-template-columns: 1fr; gap: 36px; } .bon { max-width: 380px; } }
 
 /* ---------- o mnie ---------- */
-.o-mnie { display: grid; grid-template-columns: 280px 1fr; gap: 48px; align-items: center; }
-.o-mnie__foto svg { width: 100%; overflow: visible; }
-.o-mnie__zdjecie-tekst { font: 700 16px var(--font-tekst); fill: var(--ink-2); }
+.o-mnie__uklad { display: grid; grid-template-columns: 320px 1fr; gap: 64px; align-items: center; }
+.o-mnie__foto { margin: 0; }
+.o-mnie__foto .luk { aspect-ratio: 4 / 5; }
+.o-mnie__podpis { font: italic 500 15px var(--font-tytul); fill: var(--kakao-2); }
 .o-mnie p { max-width: 60ch; }
-@media (max-width: 720px) { .o-mnie { grid-template-columns: 1fr; gap: 16px; } .o-mnie__foto { max-width: 200px; } }
+.certyfikaty { list-style: none; padding: 0; margin: 18px 0 0; }
+.certyfikaty li { padding: 7px 0 7px 28px; border-bottom: 1px solid var(--linia); position: relative; }
+.certyfikaty li::before { content: "❧"; position: absolute; left: 0; color: var(--oliwka); }
+.certyfikaty small { color: var(--kakao-2); }
+@media (max-width: 760px) { .o-mnie__uklad { grid-template-columns: 1fr; gap: 28px; } .o-mnie__foto { max-width: 260px; } }
+
+/* ---------- opinie ---------- */
+.opinie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 32px; }
+.opinia { margin: 0; padding: 26px 0 0; border-top: 1px solid var(--kakao); }
+.opinia p { font: italic 500 1.3rem/1.4 var(--font-tytul); margin: 0 0 14px; }
+.opinia footer { font-size: .85rem; letter-spacing: .08em; color: var(--kakao-2); }
+.przyklad { display: inline-block; margin-left: 6px; padding: 1px 8px; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; background: var(--bez-jasny); }
+@media (max-width: 860px) { .opinie { grid-template-columns: 1fr; } }
+
+/* ---------- FAQ ---------- */
+.faq { margin-top: 28px; border-top: 1px solid var(--linia); max-width: 820px; }
+.faq details { border-bottom: 1px solid var(--linia); }
+.faq summary { cursor: pointer; list-style: none; padding: 18px 40px 18px 0; position: relative; font: 600 1.3rem var(--font-tytul); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font: 300 1.6rem var(--font-tekst); color: var(--terakota); transition: transform .2s; }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq details p { margin: 0 0 18px; color: var(--kakao-2); max-width: 70ch; }
+
+/* ---------- rezerwacja ---------- */
+.rez {
+  margin-top: 32px; background: var(--papier);
+  border: 1px solid var(--linia); outline: 1px solid var(--linia); outline-offset: -8px;
+  padding: clamp(20px, 4vw, 40px);
+}
+.rez__kroki { display: flex; gap: 8px; list-style: none; padding: 0; margin: 0 0 24px; }
+.rez__kroki li { flex: 1; padding-top: 10px; border-top: 2px solid var(--linia); font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--kakao-2); }
+.rez__kroki li.jest-aktywny, .rez__kroki li.jest-zrobiony { border-color: var(--terakota); color: var(--kakao); }
+.rez__krok { border: 0; padding: 0; margin: 0; min-width: 0; }
+.rez__krok legend { font: 500 1.6rem var(--font-tytul); padding: 0; margin-bottom: 16px; }
+.rez__uslugi { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.usluga { position: relative; display: block; cursor: pointer; }
+.usluga input { position: absolute; opacity: 0; }
+.usluga span { display: block; height: 100%; padding: 14px 16px; border: 1px solid var(--linia); background: var(--krem); transition: border-color .2s, background .2s; }
+.usluga strong { display: block; font: 600 1.2rem var(--font-tytul); }
+.usluga small { color: var(--kakao-2); }
+.usluga em { float: right; font: normal 600 1.15rem var(--font-tytul); color: var(--terakota); }
+.usluga input:checked + span { border-color: var(--terakota); background: #f3e1d3; box-shadow: inset 0 0 0 1px var(--terakota); }
+.usluga input:focus-visible + span { outline: 2px solid var(--terakota); outline-offset: 2px; }
+
+.rez__termin { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; }
+.kalendarz__gora { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.kalendarz__miesiac { font: 600 1.2rem var(--font-tytul); }
+.kalendarz__dni { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 600px) { .dzien__dlugie { display: none; } .kalendarz__dni { gap: 4px; } }
+.kalendarz__naglowek { text-align: center; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--kakao-2); padding-bottom: 4px; }
+.dzien {
+  aspect-ratio: 1; display: grid; place-items: center; align-content: center; line-height: 1.1;
+  border: 1px solid var(--linia); background: var(--krem); color: var(--kakao);
+  font: 500 1rem var(--font-tekst); cursor: pointer; padding: 0;
+}
+.dzien small { display: block; font-size: .58rem; color: var(--kakao-2); }
+.dzien:disabled { background: transparent; border-color: transparent; color: rgba(74,42,32,.3); cursor: default; }
+.dzien:not(:disabled):hover { border-color: var(--terakota); }
+.dzien[aria-pressed="true"] { background: var(--terakota); border-color: var(--terakota); color: var(--papier); }
+.dzien[aria-pressed="true"] small { color: var(--papier); }
+.godziny__info { margin: 0 0 12px; color: var(--kakao-2); }
+.godziny__lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
+.godzina { padding: 10px 0; border: 1px solid var(--linia); background: var(--krem); font: 500 .95rem var(--font-tekst); color: var(--kakao); cursor: pointer; }
+.godzina:hover { border-color: var(--terakota); }
+.godzina[aria-pressed="true"] { background: var(--terakota); border-color: var(--terakota); color: var(--papier); }
+
+.rez__podsumowanie { padding: 12px 16px; background: var(--krem); border-left: 2px solid var(--terakota); }
+.pola { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pola label { display: flex; flex-direction: column; gap: 6px; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+.pola small { text-transform: none; letter-spacing: 0; color: var(--kakao-2); }
+.pola input, .pola textarea { font: 400 1rem var(--font-tekst); color: var(--kakao); padding: 12px 14px; border: 1px solid var(--linia); background: var(--krem); border-radius: 0; }
+.pola input:focus, .pola textarea:focus { outline: none; border-color: var(--terakota); }
+.pola__szer { grid-column: 1 / -1; }
+.pola__zgoda { flex-direction: row !important; align-items: flex-start; text-transform: none !important; letter-spacing: 0 !important; font-size: .9rem !important; }
+.pola__zgoda input { margin-top: 4px; accent-color: var(--terakota); }
+.rez__blad { color: #9b2c1c; min-height: 1.4em; margin: 12px 0 0; }
+.rez__nawigacja { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
+.rez__gotowe { text-align: center; padding: 24px 0; }
+.rez__gotowe:focus { outline: none; }
+.rez__gotowe h3 { font-size: 2.4rem; font-weight: 500; margin-top: 10px; }
+.rez__gotowe p { max-width: 52ch; margin: 0 auto 22px; }
+@media (max-width: 760px) {
+  .rez__termin { grid-template-columns: 1fr; }
+  .pola { grid-template-columns: 1fr; }
+  .rez__kroki li { font-size: .62rem; letter-spacing: .1em; }
+}
 
 /* ---------- kontakt ---------- */
-.kontakt__siatka { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px; }
-.kontakt__kafel {
-  display: flex; gap: 14px; align-items: center;
-  background: var(--papier); border: 2.5px solid var(--ink); border-radius: 18px; padding: 18px 20px;
-  box-shadow: var(--cien); text-decoration: none;
-}
-a.kontakt__kafel:hover { background: var(--roz); }
-.kontakt__ikona { width: 48px; height: 48px; flex: none; display: grid; place-items: center; font-size: 1.4rem; border-radius: 50%; background: var(--musztarda); border: 2.5px solid var(--ink); }
-@media (max-width: 760px) { .kontakt__siatka { grid-template-columns: 1fr; } }
+.kontakt__siatka { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 24px; }
+.kontakt__siatka h3 { color: var(--oliwka); font-style: italic; font-weight: 500; }
+.kontakt__siatka p { margin: 0; }
+@media (max-width: 760px) { .kontakt__siatka { grid-template-columns: 1fr; gap: 20px; } }
 
 /* ---------- stopka ---------- */
-.stopka { text-align: center; padding: 36px 16px 48px; border-top: 2px solid var(--ink); background: var(--papier); }
+.stopka { text-align: center; padding: 56px 16px 40px; background: var(--kakao); color: var(--krem); }
+.stopka img { filter: brightness(0) invert(.9) sepia(.25); width: 34px; height: auto; }
 .stopka p { margin: 0; }
-.stopka__male { font-family: var(--font-tytul); font-style: italic; color: var(--ink-2); margin-top: 6px !important; }
+.stopka__marka { font: 500 1.6rem var(--font-tytul); letter-spacing: .3em; margin-top: 8px !important; }
+.stopka__marka .kropka { color: var(--bez); }
+.stopka__haslo { font-size: .7rem; letter-spacing: .4em; text-transform: uppercase; opacity: .8; }
+.stopka__male { margin-top: 26px !important; font-size: .8rem; opacity: .6; }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-.lupa__wnetrze .ilustracja { transition: transform .3s ease-out; }
+
+/* cieńsza, „rycinowa” kreska w ilustracjach */
+.ilustracja__twarz * { stroke-width: 2.2px; }
+.okaz__winieta .ilustracja__twarz * { stroke-width: 2.6px; }

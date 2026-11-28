@@ -2,9 +2,10 @@
 
 Strona gabinetu masażu twarzy Kothe. (Kobido, Zoga Face Integration, Sei Kao, taping estetyczny twarzy).
 
-Czysty HTML/CSS/JS bez budowania – `index.html`, `css/style.css`, `js/main.js`.
+Czysty HTML/CSS/JS bez budowania – `index.html`, `css/style.css`, `js/main.js` (lupa), `js/rezerwacja.js` (kalendarz).
+Zabiegi, ceny i godziny do rezerwacji: `js/config.js`. Logo: `media/znak-*.svg`, porównanie wariantów: `logo.html`.
 Podgląd lokalny: `python3 -m http.server 8771` → http://localhost:8771/
 
 - Treść zabiegów: bloki `<article data-zabieg-tresc="…">` w `index.html` (lupa kopiuje je do okienka).
 - Rysunki w lupie: `<template id="zabieg-rys-…">`, wspólna twarz: `<template id="ilustracja-baza">`.
-- Okazy na szkiełku: przyciski `.okaz` (kolory w atrybucie `style`, pozycje w CSS `.okaz--…`).
+- Tablice zabiegów: przyciski `.okaz` (kolory w atrybucie `style`), miniatura generowana z tych samych rysunków co lupa.
