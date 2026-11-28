@@ -14,7 +14,7 @@
   const godzLista = form.querySelector('.godziny__lista');
   const blad = form.querySelector('.rez__blad');
   const gotowe = form.querySelector('.rez__gotowe');
-  const demo = !K.rezerwacjeUrl;
+  const demo = !K.skryptUrl;
 
   const stan = { krok: 1, zabieg: null, dzien: null, godzina: null, strona: 0 };
   const DZIEN_MS = 864e5;
@@ -157,7 +157,7 @@
     if (cyfry.length < 9) return pokazBlad('Podaj numer telefonu (9 cyfr).');
     if (!dane.zgoda) return pokazBlad('Zaznacz zgodę na przetwarzanie danych.');
 
-    const rezerwacja = {
+    const rezerwacja = { typ: 'rezerwacja',
       zabieg: stan.zabieg.nazwa, min: stan.zabieg.min, cena: stan.zabieg.cena,
       data: iso(stan.dzien), godzina: stan.godzina,
       imie: dane.imie.trim(), telefon: dane.telefon.trim(), email: dane.email || '', uwagi: dane.uwagi || '',
@@ -168,7 +168,7 @@
       tekst = `To wersja demonstracyjna — rezerwacja <strong>${rezerwacja.zabieg}</strong> (${kiedy}) nie została nigdzie wysłana. Aby umówić wizytę, zadzwoń: <a href="tel:${K.telefon.replace(/\s/g, '')}">${K.telefon}</a>.`;
     } else {
       try {
-        await fetch(K.rezerwacjeUrl, { method: 'POST', body: JSON.stringify(rezerwacja), headers: { 'Content-Type': 'text/plain' } });
+        await fetch(K.skryptUrl, { method: 'POST', body: JSON.stringify(rezerwacja), headers: { 'Content-Type': 'text/plain' } });
         tekst = `Zarezerwowano <strong>${rezerwacja.zabieg}</strong> — ${kiedy}. Potwierdzenie przyjdzie SMS-em.`;
       } catch {
         return pokazBlad(`Nie udało się wysłać rezerwacji. Zadzwoń: ${K.telefon}.`);

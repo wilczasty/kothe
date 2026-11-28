@@ -1,15 +1,22 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" data-wersja="a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kothe. — masaż twarzy · the art of care</title>
-<meta name="description" content="Kothe. — gabinet masażu twarzy w Gdańsku: Kobido, Zoga Face Integration, Sei Kao i taping estetyczny twarzy. Rezerwacja online.">
-<meta name="theme-color" content="#efe6d8">
+<meta name="description" content="Kothe. — gabinet masażu twarzy w Gdańsku: Kobido, Zoga Face Integration, Sei Kao i taping estetyczny twarzy. Rezerwacja online, vouchery, warsztaty automasażu.">
+<meta name="theme-color" content="#f9efe7">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+  // wersja wyglądu: ?wersja=b (domyślnie A). Do wyboru przez żonę – potem zostanie jedna.
+  (function () {
+    var w = new URLSearchParams(location.search).get('wersja');
+    if (w === 'a' || w === 'b') document.documentElement.dataset.wersja = w;
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Josefin+Sans:wght@300;400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -18,14 +25,17 @@
 
 <header class="naglowek">
   <a class="logo" href="#" aria-label="Kothe. — strona główna">
-    <img class="logo__znak" src="media/znak-lisc.svg" alt="" width="28" height="32">
+    <svg class="logo__znak" viewBox="0 0 64 64" aria-hidden="true"><use href="#znak"/></svg>
     <span class="logo__napis">KOTHE<span class="kropka">.</span></span>
   </a>
-  <nav class="menu" aria-label="Menu">
+  <button class="menu__przycisk" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav class="menu" id="menu" aria-label="Menu">
     <a href="#zabiegi">Zabiegi</a>
     <a href="#cennik">Cennik</a>
+    <a href="#vouchery">Vouchery</a>
+    <a href="#warsztaty">Warsztaty</a>
     <a href="#o-mnie">O mnie</a>
-    <a href="#pytania">Pytania</a>
+    <a href="#kontakt">Kontakt</a>
     <a class="menu__cta" href="#rezerwacja">Zarezerwuj</a>
   </nav>
 </header>
@@ -34,51 +44,56 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero">
+  <div class="plamy" aria-hidden="true">
+    <svg class="plama plama--1" viewBox="0 0 200 200"><path d="M0 0 H150 L140 70 C 120 90, 80 110, 60 150 C 40 180, 10 190, 0 200 Z"/></svg>
+    <svg class="plama plama--2" viewBox="-75 -75 150 150"><path d="M43 -58C55 -47 63 -32 66 -16C69 1 67 19 58 33C49 47 33 57 15 63C-3 69 -23 71 -38 62C-53 53 -63 33 -67 13C-71 -7 -69 -27 -58 -41C-47 -55 -27 -63 -8 -61C11 -59 31 -69 43 -58Z"/></svg>
+    <svg class="plama plama--3" viewBox="-75 -75 150 150"><path d="M38 -52C50 -42 60 -28 63 -12C66 4 62 21 52 35C42 49 26 60 8 63C-10 66 -30 61 -45 49C-60 37 -70 18 -69 0C-68 -18 -56 -36 -41 -47C-26 -58 -9 -62 7 -63C23 -64 26 -62 38 -52Z"/></svg>
+  </div>
   <div class="hero__tekst">
-    <img class="hero__znak" src="media/znak-lisc.svg" alt="" width="120" height="137">
+    <svg class="hero__znak" viewBox="0 0 64 64" aria-hidden="true"><use href="#znak"/></svg>
     <h1 class="hero__tytul">KOTHE<span class="kropka">.</span></h1>
     <p class="hero__haslo">the art of care</p>
     <p class="hero__lead"><em>Sztuka troski o Twoją twarz.</em> Japońskie i&nbsp;manualne masaże twarzy, które działają od środka — na krążenie, limfę, powięź i&nbsp;mięśnie.</p>
     <div class="hero__przyciski">
       <a class="btn btn--glowny" href="#rezerwacja">Zarezerwuj wizytę</a>
-      <a class="btn" href="#zabiegi">Poznaj zabiegi</a>
+      <a class="btn" href="#vouchery">Kup voucher</a>
     </div>
   </div>
   <figure class="hero__ryc">
-    <div class="luk" id="hero-ilustracja" style="--jasny:#ead8c4"></div>
+    <div class="luk" id="hero-ilustracja"></div>
     <figcaption>Ryc. 1. Twarz w stanie głębokiego relaksu</figcaption>
   </figure>
 </section>
 
 <!-- ============ ZABIEGI (atlas) ============ -->
 <section class="sekcja" id="zabiegi">
-  <p class="etykieta">Rozdział I · Atlas zabiegów</p>
+  <p class="etykieta"><span class="rozdzial">Rozdział I · </span>Atlas zabiegów</p>
   <h2>Zabiegi <em>pod lupą</em></h2>
   <p class="sekcja__lead">Cztery techniki, cztery tablice. Kliknij ilustrację, a&nbsp;lupa pokaże, co dzieje się w&nbsp;trakcie zabiegu.</p>
 
   <div class="atlas">
-    <button class="okaz" type="button" data-zabieg="kobido" style="--kolor:#a0532f;--jasny:#efd9c8">
+    <button class="okaz" type="button" data-zabieg="kobido">
       <span class="okaz__tablica">Tabl. I</span>
       <span class="okaz__winieta"></span>
       <span class="okaz__nazwa">Kobido</span>
       <span class="okaz__krotko">japoński lifting bez skalpela</span>
       <span class="okaz__lupa" aria-hidden="true">przyjrzyj się</span>
     </button>
-    <button class="okaz" type="button" data-zabieg="zoga" style="--kolor:#5b6b3a;--jasny:#e0e2cc">
+    <button class="okaz" type="button" data-zabieg="zoga">
       <span class="okaz__tablica">Tabl. II</span>
       <span class="okaz__winieta"></span>
       <span class="okaz__nazwa">Zoga Face Integration</span>
       <span class="okaz__krotko">twarz, szyja i powięź jako całość</span>
       <span class="okaz__lupa" aria-hidden="true">przyjrzyj się</span>
     </button>
-    <button class="okaz" type="button" data-zabieg="seikao" style="--kolor:#9b7448;--jasny:#f1e4cf">
+    <button class="okaz" type="button" data-zabieg="seikao">
       <span class="okaz__tablica">Tabl. III</span>
       <span class="okaz__winieta"></span>
       <span class="okaz__nazwa">Sei Kao</span>
       <span class="okaz__krotko">modelowanie mięśni i punktów</span>
       <span class="okaz__lupa" aria-hidden="true">przyjrzyj się</span>
     </button>
-    <button class="okaz" type="button" data-zabieg="taping" style="--kolor:#6b4434;--jasny:#eadbd0">
+    <button class="okaz" type="button" data-zabieg="taping">
       <span class="okaz__tablica">Tabl. IV</span>
       <span class="okaz__winieta"></span>
       <span class="okaz__nazwa">Taping estetyczny</span>
@@ -143,7 +158,7 @@
 <!-- ============ POD SKÓRĄ ============ -->
 <section class="sekcja sekcja--pas" id="pod-skora">
   <div class="sekcja__srodek">
-    <p class="etykieta">Rozdział II</p>
+    <p class="etykieta"><span class="rozdzial">Rozdział II · </span>Pod skórą</p>
     <h2>Co się dzieje <em>pod skórą?</em></h2>
     <p class="sekcja__lead">Masaż twarzy to nie tylko relaks. Każdy zabieg pracuje na czterech poziomach.</p>
     <div class="karty">
@@ -173,7 +188,7 @@
 
 <!-- ============ JAK WYGLĄDA WIZYTA ============ -->
 <section class="sekcja" id="wizyta">
-  <p class="etykieta">Rozdział III</p>
+  <p class="etykieta"><span class="rozdzial">Rozdział III · </span>Wizyta</p>
   <h2>Jak wygląda <em>wizyta</em></h2>
   <ol class="kroki">
     <li><span class="kroki__nr">1</span><h3>Rozmowa i oglądanie skóry</h3><p>Kilka minut na pytania o zdrowie, nawyki i to, co chcesz poprawić. Na tej podstawie dobieram technikę.</p></li>
@@ -185,7 +200,7 @@
 <!-- ============ CENNIK ============ -->
 <section class="sekcja sekcja--pas" id="cennik">
   <div class="sekcja__srodek">
-    <p class="etykieta">Rozdział IV</p>
+    <p class="etykieta"><span class="rozdzial">Rozdział IV · </span>Cennik</p>
     <h2>Cennik</h2>
     <div class="cennik">
       <div class="cennik__grupa">
@@ -196,77 +211,130 @@
           <div><dt>Zoga Face Integration <small>60 min</small></dt><dd>230 zł</dd></div>
           <div><dt>Sei Kao <small>60 min</small></dt><dd>230 zł</dd></div>
         </dl>
-      </div>
-      <div class="cennik__grupa">
         <h3>Taping</h3>
         <dl>
           <div><dt>Taping estetyczny twarzy <small>30 min</small></dt><dd>110 zł</dd></div>
           <div><dt>Taping jako dodatek do masażu <small>+20 min</small></dt><dd>+60 zł</dd></div>
         </dl>
+      </div>
+      <div class="cennik__grupa">
         <h3>Pakiety</h3>
         <dl>
           <div><dt>Rytuał Kothe. <small>Kobido + taping, 90 min</small></dt><dd>270 zł</dd></div>
           <div><dt>Seria 5 zabiegów <small>dowolna technika, −10%</small></dt><dd>od 990 zł</dd></div>
         </dl>
+        <h3>Vouchery i warsztaty</h3>
+        <dl>
+          <div><dt>Voucher kwotowy <small>dowolna kwota od 100 zł</small></dt><dd>od 100 zł</dd></div>
+          <div><dt>Warsztaty automasażu twarzy <small>2,5 h, grupa do 6 osób</small></dt><dd>220 zł</dd></div>
+        </dl>
       </div>
     </div>
-    <p class="cennik__uwaga">Pierwsza wizyta zawsze zaczyna się od krótkiej konsultacji — w&nbsp;cenie zabiegu.</p>
+    <p class="cennik__uwaga">Pierwsza wizyta zawsze zaczyna się od krótkiej konsultacji — w&nbsp;cenie zabiegu. Płatność na miejscu: gotówka, karta lub BLIK.</p>
   </div>
 </section>
 
-<!-- ============ BONY ============ -->
-<section class="sekcja bony" id="bony">
-  <div class="bon" aria-hidden="true">
-    <svg class="bon__liscie" viewBox="0 0 300 180" preserveAspectRatio="xMaxYMid slice"><g fill="none" stroke="#7c8a58" stroke-width="1.5"><path d="M300 10 C 240 40, 200 90, 190 180"/><path d="M300 50 C 250 70, 220 120, 220 180"/><path d="M300 90 C 270 110, 250 140, 250 180"/><path d="M250 30 C 230 50, 215 80, 205 110"/></g></svg>
-    <img src="media/znak-lisc.svg" alt="" width="40" height="46">
-    <span class="bon__marka">KOTHE<span class="kropka">.</span></span>
-    <span class="bon__haslo">the art of care</span>
-    <span class="bon__tytul">Voucher na masaż</span>
+<!-- ============ VOUCHERY ============ -->
+<section class="sekcja" id="vouchery">
+  <div class="vouchery">
+    <div class="vouchery__karta">
+      <div class="bon" aria-hidden="true">
+        <svg class="bon__liscie" viewBox="0 0 300 180" preserveAspectRatio="xMaxYMid slice"><g fill="none" stroke="var(--bon-linie)" stroke-width="1.2" opacity=".7"><path d="M300 10 C 240 40, 200 90, 190 180"/><path d="M300 50 C 250 70, 220 120, 220 180"/><path d="M300 90 C 270 110, 250 140, 250 180"/><path d="M250 30 C 230 50, 215 80, 205 110"/></g></svg>
+        <svg class="bon__znak" viewBox="0 0 64 64"><use href="#znak"/></svg>
+        <span class="bon__marka">KOTHE<span class="kropka">.</span></span>
+        <span class="bon__haslo">the art of care</span>
+        <span class="bon__tytul" data-bon-wartosc>Voucher · 250 zł</span>
+        <span class="bon__dla" data-bon-dla>dla Ciebie</span>
+      </div>
+      <p class="vouchery__info">Ważny 6&nbsp;miesięcy · do wykorzystania na dowolny zabieg lub warsztaty</p>
+    </div>
+    <div>
+      <p class="etykieta"><span class="rozdzial">Rozdział V · </span>Vouchery</p>
+      <h2>Podaruj <em>chwilę troski</em></h2>
+      <p>Na wybrany zabieg albo dowolną kwotę. Wyślę go jako elegancki PDF (idealny, gdy prezent jest „na wczoraj”) albo wydrukuję na grubym papierze w&nbsp;kopercie. Voucher możesz też kupić na miejscu w&nbsp;gabinecie.</p>
+
+      <form class="voucher-form" novalidate>
+        <fieldset>
+          <legend>Na co?</legend>
+          <div class="wybor">
+            <label><input type="radio" name="rodzaj" value="kwota" checked> Kwota</label>
+            <label><input type="radio" name="rodzaj" value="zabieg"> Konkretny zabieg</label>
+          </div>
+          <div class="pola pola--2">
+            <label data-pokaz-dla="kwota">Kwota
+              <select name="kwota"><option value="150">150 zł</option><option value="200">200 zł</option><option value="250" selected>250 zł</option><option value="300">300 zł</option><option value="400">400 zł</option><option value="500">500 zł</option></select></label>
+            <label data-pokaz-dla="zabieg" hidden>Zabieg<select name="zabieg"></select></label>
+            <label>Forma
+              <select name="forma">
+                <option value="pdf">PDF na e-mail</option>
+                <option value="koperta">W kopercie – odbiór w gabinecie</option>
+                <option value="poczta">W kopercie – wysyłka pocztą (+15 zł)</option>
+              </select></label>
+            <label>Dla kogo <small>(imię na voucherze, opcjonalnie)</small><input name="dla" maxlength="40"></label>
+            <label>Twoje imię i nazwisko<input name="imie" autocomplete="name" required></label>
+            <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+            <label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
+            <label class="pola__szer pola__zgoda"><input type="checkbox" name="zgoda" required> Zgadzam się na przetwarzanie moich danych w celu realizacji zamówienia.</label>
+          </div>
+        </fieldset>
+        <p class="formularz__blad" role="alert"></p>
+        <div class="voucher-form__dol">
+          <p class="voucher-form__suma">Do zapłaty: <strong data-suma>250 zł</strong></p>
+          <button class="btn btn--glowny" type="submit">Zamawiam voucher</button>
+        </div>
+        <p class="formularz__male">Po zamówieniu dostaniesz link do płatności (BLIK lub przelew). Voucher wysyłam zaraz po zaksięgowaniu wpłaty.</p>
+      </form>
+      <div class="formularz__gotowe" hidden tabindex="-1"></div>
+    </div>
   </div>
-  <div>
-    <p class="etykieta">Rozdział V</p>
-    <h2>Bon <em>podarunkowy</em></h2>
-    <p>Na wybrany zabieg albo dowolną kwotę. Drukowany na grubym papierze w&nbsp;kopercie — albo wysyłany jako PDF, jeśli prezent jest „na wczoraj”. Ważny 6&nbsp;miesięcy.</p>
-    <a class="btn" href="#kontakt">Zamów bon</a>
+</section>
+
+<!-- ============ WARSZTATY ============ -->
+<section class="sekcja sekcja--pas" id="warsztaty">
+  <div class="sekcja__srodek warsztaty">
+    <div>
+      <p class="etykieta"><span class="rozdzial">Rozdział VI · </span>Warsztaty</p>
+      <h2>Automasaż <em>w Twoich dłoniach</em></h2>
+      <p class="sekcja__lead">Kameralne warsztaty, na których uczysz się kilku prostych technik Kobido i&nbsp;pracy z&nbsp;powięzią — tak, żeby 10 minut wieczorem robiło różnicę.</p>
+      <ul class="warsztaty__lista">
+        <li><strong>2,5 godziny</strong> praktyki na własnej twarzy, krok po kroku</li>
+        <li><strong>do 6 osób</strong> — każdą poprawiam indywidualnie</li>
+        <li><strong>w cenie:</strong> olejek do masażu, ściągawka z ćwiczeniami, herbata</li>
+        <li>na zamówienie: warsztaty dla przyjaciółek, wieczór panieński, firma</li>
+      </ul>
+    </div>
+    <div class="warsztaty__karta">
+      <p class="warsztaty__cena"><span data-warsztaty-cena>220</span> zł <small>/ osoba</small></p>
+      <div class="warsztaty__terminy" data-warsztaty-terminy></div>
+      <form class="zapis-form" data-typ="warsztaty" novalidate>
+        <p class="zapis-form__tytul">Daj znać, że chcesz przyjść — napiszę, gdy ruszą zapisy.</p>
+        <label class="zapis-form__pole"><span class="sr">E-mail</span><input name="email" type="email" placeholder="Twój e-mail" autocomplete="email" required></label>
+        <label class="zapis-form__zgoda"><input type="checkbox" name="zgoda" required> Zgadzam się na kontakt w sprawie warsztatów.</label>
+        <p class="formularz__blad" role="alert"></p>
+        <button class="btn btn--glowny" type="submit">Zapisz mnie na listę</button>
+      </form>
+      <div class="formularz__gotowe" hidden tabindex="-1"></div>
+    </div>
   </div>
 </section>
 
 <!-- ============ O MNIE ============ -->
-<section class="sekcja sekcja--pas o-mnie" id="o-mnie">
+<section class="sekcja o-mnie" id="o-mnie">
   <div class="sekcja__srodek o-mnie__uklad">
     <figure class="o-mnie__foto">
-      <div class="luk luk--maly" aria-hidden="true">
-        <svg viewBox="0 0 240 300">
-          <rect width="240" height="300" fill="#e7d8c3"/>
-          <!-- cień liści -->
-          <g fill="#4a2a20" opacity=".06"><path d="M180 0 C 150 40, 170 80, 240 90 V 0 Z"/><path d="M0 220 C 40 200, 70 240, 60 300 H 0 Z"/></g>
-          <!-- wieszak -->
-          <path d="M120 34 a10 10 0 1 1 10 -10" fill="none" stroke="#4a2a20" stroke-width="3" stroke-linecap="round"/>
-          <path d="M120 34 L 52 74 h136 Z" fill="none" stroke="#4a2a20" stroke-width="3" stroke-linejoin="round"/>
-          <!-- bluza medyczna / tunika masażystki -->
-          <path d="M70 70 C 84 66, 100 64, 104 62 L 120 74 L 136 62 C 140 64, 156 66, 170 70 L 200 112 L 180 126 L 168 112 L 170 236 C 140 242, 100 242, 70 236 L 72 112 L 60 126 L 40 112 Z" fill="#5b6b3a" stroke="#4a2a20" stroke-width="3" stroke-linejoin="round"/>
-          <!-- stójka -->
-          <path d="M104 62 C 108 56, 132 56, 136 62 L 128 68 C 124 66, 116 66, 112 68 Z" fill="#6e7d48" stroke="#4a2a20" stroke-width="2.5" stroke-linejoin="round"/>
-          <!-- skośne zapięcie -->
-          <path d="M120 74 C 128 100, 132 140, 132 238" fill="none" stroke="#4a2a20" stroke-width="2.5"/>
-          <g fill="#efe6d8" stroke="#4a2a20" stroke-width="1.5"><circle cx="127" cy="96" r="3"/><circle cx="131" cy="126" r="3"/><circle cx="132" cy="156" r="3"/><circle cx="132" cy="186" r="3"/></g>
-          <!-- kieszonka z logo -->
-          <path d="M84 118 h28 v26 q-14 6 -28 0 Z" fill="#6e7d48" stroke="#4a2a20" stroke-width="2.5"/>
-          <g transform="translate(91 120) scale(.1)" fill="#efe6d8"><path d="M44 14 C 34 48, 33 104, 40 146 C 46 106, 50 52, 44 14 Z"/><path d="M44 88 C 56 56, 82 26, 118 12 C 104 40, 78 70, 44 88 Z"/><path d="M44 90 C 62 96, 76 128, 104 134 C 116 136, 126 128, 132 114 C 128 134, 116 146, 100 144 C 70 140, 60 104, 44 90 Z"/></g>
-          <!-- długopis w kieszonce + szwy -->
-          <path d="M106 112 v12" stroke="#a0532f" stroke-width="3" stroke-linecap="round"/>
-          <path d="M72 220 C 100 226, 140 226, 168 220" fill="none" stroke="#4a2a20" stroke-width="1.5" stroke-dasharray="3 4" opacity=".6"/>
-          <!-- gałązka oliwna -->
-          <g transform="translate(176 230) rotate(-30)"><path d="M0 0 C 10 -20, 20 -40, 26 -64" fill="none" stroke="#4a2a20" stroke-width="2"/><g fill="#7c8a58" stroke="#4a2a20" stroke-width="1.2"><ellipse cx="8" cy="-18" rx="4" ry="11" transform="rotate(40 8 -18)"/><ellipse cx="18" cy="-30" rx="4" ry="11" transform="rotate(-30 18 -30)"/><ellipse cx="20" cy="-48" rx="4" ry="11" transform="rotate(40 20 -48)"/></g></g>
-          <text x="120" y="282" text-anchor="middle" class="o-mnie__podpis">tu będzie zdjęcie</text>
-        </svg>
+      <span class="plama plama--foto" aria-hidden="true"></span>
+      <div class="luk">
+        <picture>
+          <source type="image/webp" srcset="media/o-mnie-400.webp 400w, media/o-mnie-640.webp 640w" sizes="(max-width: 760px) 260px, 320px">
+          <img src="media/o-mnie-640.jpg" srcset="media/o-mnie-400.jpg 400w, media/o-mnie-640.jpg 640w" sizes="(max-width: 760px) 260px, 320px" width="640" height="800" alt="Właścicielka gabinetu Kothe. — portret" loading="lazy">
+        </picture>
       </div>
     </figure>
     <div>
-      <p class="etykieta">Rozdział VI</p>
+      <p class="etykieta"><span class="rozdzial">Rozdział VII · </span>O mnie</p>
       <h2>Za drzwiami <em>gabinetu</em></h2>
       <p>Kothe. to kameralny gabinet, w którym twarz dostaje pełną godzinę uwagi. Każdy zabieg zaczynam od rozmowy i obejrzenia skóry — dopiero potem wybieramy technikę: czasem energiczne Kobido, czasem spokojną pracę z&nbsp;powięzią, a&nbsp;czasem plastry, które popracują za mnie w&nbsp;domu.</p>
-      <p>Lubię tłumaczyć, co dzieje się pod skórą — dlatego ta strona wygląda trochę jak atlas anatomii.</p>
+      <p>Lubię tłumaczyć, co dzieje się pod skórą — dlatego przy każdym zabiegu na tej stronie znajdziesz lupę.</p>
       <ul class="certyfikaty">
         <li>Certyfikowany kurs Kobido — poziom I i II <small>(przykład)</small></li>
         <li>Zoga Face Integration <small>(przykład)</small></li>
@@ -278,20 +346,22 @@
 </section>
 
 <!-- ============ OPINIE ============ -->
-<section class="sekcja" id="opinie">
-  <p class="etykieta">Rozdział VII</p>
+<section class="sekcja sekcja--pas" id="opinie">
+  <div class="sekcja__srodek">
+  <p class="etykieta"><span class="rozdzial">Rozdział VIII · </span>Opinie</p>
   <h2>Co mówią <em>klientki</em></h2>
   <div class="opinie">
     <blockquote class="opinia"><p>„Po pierwszym Kobido koleżanka w pracy zapytała, czy byłam na urlopie. Wracam co dwa tygodnie.”</p><footer>Marta, Wrzeszcz <span class="przyklad">przykładowa opinia</span></footer></blockquote>
     <blockquote class="opinia"><p>„Zaciskam zęby w nocy i myślałam, że tak już musi być. Po trzech zabiegach Zoga żuchwa wreszcie odpuściła.”</p><footer>Agnieszka, Oliwa <span class="przyklad">przykładowa opinia</span></footer></blockquote>
-    <blockquote class="opinia"><p>„Taping przed weselem — zero opuchnięcia rano, a na zdjęciach owal jak z reklamy.”</p><footer>Kasia, Gdynia <span class="przyklad">przykładowa opinia</span></footer></blockquote>
+    <blockquote class="opinia"><p>„Dostałam voucher na urodziny i to był najlepszy prezent od lat. Teraz sama kupuję je mamie.”</p><footer>Kasia, Gdynia <span class="przyklad">przykładowa opinia</span></footer></blockquote>
+  </div>
   </div>
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="sekcja sekcja--pas" id="pytania">
+<section class="sekcja" id="pytania">
   <div class="sekcja__srodek">
-    <p class="etykieta">Rozdział VIII</p>
+    <p class="etykieta"><span class="rozdzial">Rozdział IX · </span>Pytania</p>
     <h2>Pytania <em>przed wizytą</em></h2>
     <div class="faq">
       <details><summary>Jak przygotować się do zabiegu?</summary><p>Nie trzeba niczego specjalnego. Możesz przyjść w makijażu — zmyję go na miejscu. Dzień przed i w dniu zabiegu warto pić więcej wody i nie robić peelingów kwasowych.</p></details>
@@ -306,7 +376,7 @@
 
 <!-- ============ REZERWACJA ============ -->
 <section class="sekcja" id="rezerwacja">
-  <p class="etykieta">Rozdział IX</p>
+  <p class="etykieta"><span class="rozdzial">Rozdział X · </span>Rezerwacja</p>
   <h2>Zarezerwuj <em>termin</em></h2>
   <p class="sekcja__lead">Wybierz zabieg, dzień i godzinę. Potwierdzę wizytę SMS-em.</p>
 
@@ -357,7 +427,7 @@
     </fieldset>
 
     <div class="rez__gotowe" hidden tabindex="-1">
-      <img src="media/znak-lisc.svg" alt="" width="48" height="55">
+      <svg class="rez__znak" viewBox="0 0 64 64" aria-hidden="true"><use href="#znak"/></svg>
       <h3>Dziękuję!</h3>
       <p class="rez__gotowe-tekst"></p>
       <button class="btn" type="button" data-od-nowa>Zarezerwuj kolejny termin</button>
@@ -365,10 +435,26 @@
   </form>
 </section>
 
+<!-- ============ NEWSLETTER ============ -->
+<section class="sekcja newsletter" id="newsletter">
+  <div class="newsletter__ramka">
+    <p class="etykieta"><span class="rozdzial">Rozdział XI · </span>Newsletter</p>
+    <h2>Listy <em>z gabinetu</em></h2>
+    <p class="sekcja__lead">Raz w miesiącu: jedno ćwiczenie automasażu, wolne terminy i&nbsp;terminy warsztatów. Zero spamu — wypisujesz się jednym kliknięciem.</p>
+    <form class="zapis-form zapis-form--poziomo" data-typ="newsletter" novalidate>
+      <label class="zapis-form__pole"><span class="sr">E-mail</span><input name="email" type="email" placeholder="Twój e-mail" autocomplete="email" required></label>
+      <button class="btn btn--glowny" type="submit">Zapisuję się</button>
+      <label class="zapis-form__zgoda"><input type="checkbox" name="zgoda" required> Zgadzam się na otrzymywanie newslettera Kothe.</label>
+      <p class="formularz__blad" role="alert"></p>
+    </form>
+    <div class="formularz__gotowe" hidden tabindex="-1"></div>
+  </div>
+</section>
+
 <!-- ============ KONTAKT ============ -->
 <section class="sekcja sekcja--pas kontakt" id="kontakt">
   <div class="sekcja__srodek">
-    <p class="etykieta">Rozdział X</p>
+    <p class="etykieta"><span class="rozdzial">Rozdział XII · </span>Kontakt</p>
     <h2>Kontakt</h2>
     <div class="kontakt__siatka">
       <div>
@@ -390,7 +476,7 @@
 </main>
 
 <footer class="stopka">
-  <img src="media/znak-lisc.svg" alt="" width="34" height="39">
+  <svg class="stopka__znak" viewBox="0 0 64 64" aria-hidden="true"><use href="#znak"/></svg>
   <p class="stopka__marka">KOTHE<span class="kropka">.</span></p>
   <p class="stopka__haslo">the art of care</p>
   <p class="stopka__male">© 2026 Kothe. · gabinet masażu twarzy · dane kontaktowe przykładowe</p>
@@ -417,9 +503,34 @@
   </div>
 </div>
 
+<!-- ============ POPUP z kodem rabatowym (włączany w js/config.js) ============ -->
+<dialog class="popup" aria-labelledby="popup-tytul">
+  <button class="popup__zamknij" type="button" aria-label="Zamknij" data-popup-zamknij>×</button>
+  <svg class="popup__znak" viewBox="0 0 64 64" aria-hidden="true"><use href="#znak"/></svg>
+  <h2 id="popup-tytul"><span data-popup-rabat>−15%</span> <em>na pierwszy masaż</em></h2>
+  <p>Zapisz się do newslettera, a kod rabatowy pojawi się tutaj od razu.</p>
+  <form class="zapis-form" data-typ="newsletter-popup" novalidate>
+    <label class="zapis-form__pole"><span class="sr">E-mail</span><input name="email" type="email" placeholder="Twój e-mail" autocomplete="email" required></label>
+    <label class="zapis-form__zgoda"><input type="checkbox" name="zgoda" required> Zgadzam się na otrzymywanie newslettera.</label>
+    <p class="formularz__blad" role="alert"></p>
+    <button class="btn btn--glowny" type="submit">Odbieram kod</button>
+  </form>
+  <div class="formularz__gotowe" hidden tabindex="-1"></div>
+  <button class="popup__nie" type="button" data-popup-zamknij>Nie, dziękuję</button>
+</dialog>
+
+<!-- przełącznik wersji – tylko na czas wyboru (wyłączany w js/config.js) -->
+<div class="przelacznik" role="group" aria-label="Wersja wyglądu" hidden>
+  <span>Wersja</span>
+  <a href="?wersja=a" data-wersja-link="a">A</a>
+  <a href="?wersja=b" data-wersja-link="b">B</a>
+  <a href="logo.html">logo</a>
+</div>
+
 <!-- ============ RYSUNKI (symbole SVG) ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <symbol id="znak" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M25 63 C 23 52, 20 42, 21 30" stroke-width="1.43"/><circle cx="21" cy="29" r="1.8" fill="currentColor" stroke="none"/><path d="M21 29 L22.8 18.7"/><circle cx="22.8" cy="18.7" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L20.1 20.0"/><circle cx="20.1" cy="20.0" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L17.1 19.3"/><circle cx="17.1" cy="19.3" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L15.5 21.9"/><circle cx="15.5" cy="21.9" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L12.5 22.8"/><circle cx="12.5" cy="22.8" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L12.5 25.9"/><circle cx="12.5" cy="25.9" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L10.5 28.3"/><circle cx="10.5" cy="28.3" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L12.2 30.9"/><circle cx="12.2" cy="30.9" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L11.7 33.9"/><circle cx="11.7" cy="33.9" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L14.5 35.3"/><circle cx="14.5" cy="35.3" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L15.7 38.1"/><circle cx="15.7" cy="38.1" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L18.8 37.7"/><circle cx="18.8" cy="37.7" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L21.4 39.5"/><circle cx="21.4" cy="39.5" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L23.8 37.6"/><circle cx="23.8" cy="37.6" r=".9" fill="currentColor" stroke="none"/><path d="M21 29 L25.6 25.1" opacity=".6"/><path d="M21 29 L25.9 29.9" opacity=".6"/><g transform="translate(37 22) rotate(58) scale(1)"><path d="M0 0 V-7 M0 -7 L-3.2 -10.5 M0 -7 L-1.3 -11.6 M0 -7 L1.3 -11.6 M0 -7 L3.2 -10.5"/><ellipse cx="0" cy=".8" rx=".8" ry="1.4" fill="currentColor" stroke="none"/></g><g transform="translate(46 13) rotate(72) scale(0.9)"><path d="M0 0 V-7 M0 -7 L-3.2 -10.5 M0 -7 L-1.3 -11.6 M0 -7 L1.3 -11.6 M0 -7 L3.2 -10.5"/><ellipse cx="0" cy=".8" rx=".8" ry="1.4" fill="currentColor" stroke="none"/></g><g transform="translate(55 19) rotate(84) scale(0.8)"><path d="M0 0 V-7 M0 -7 L-3.2 -10.5 M0 -7 L-1.3 -11.6 M0 -7 L1.3 -11.6 M0 -7 L3.2 -10.5"/><ellipse cx="0" cy=".8" rx=".8" ry="1.4" fill="currentColor" stroke="none"/></g><g transform="translate(60 7) rotate(95) scale(0.65)"><path d="M0 0 V-7 M0 -7 L-3.2 -10.5 M0 -7 L-1.3 -11.6 M0 -7 L1.3 -11.6 M0 -7 L3.2 -10.5"/><ellipse cx="0" cy=".8" rx=".8" ry="1.4" fill="currentColor" stroke="none"/></g><path d="M30 40 C 38 37, 46 37, 54 33" stroke-width=".8" stroke-dasharray="1 3" opacity=".5"/></g></symbol>
     <g id="krwinka">
       <ellipse rx="22" ry="17" fill="#b5654a" stroke="#4a2a20" stroke-width="2"/>
       <ellipse rx="10" ry="7" fill="#8f4630"/>
@@ -536,5 +647,6 @@
 <script src="js/config.js"></script>
 <script src="js/main.js" defer></script>
 <script src="js/rezerwacja.js" defer></script>
+<script src="js/formularze.js" defer></script>
 </body>
 </html>

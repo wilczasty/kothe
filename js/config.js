@@ -1,8 +1,9 @@
-// Ustawienia strony Kothe. – tu zmieniasz zabiegi, ceny i godziny w kalendarzu rezerwacji.
+// Ustawienia strony Kothe. – tu zmieniasz zabiegi, ceny, godziny, warsztaty i popup.
 window.KOTHE = {
-  // Adres skryptu, który przyjmuje rezerwacje (np. Google Apps Script). Pusty = tryb demonstracyjny:
-  // formularz działa, ale nic nie jest wysyłane, a klientka widzi prośbę o telefon.
-  rezerwacjeUrl: '',
+  // Adres skryptu, który przyjmuje formularze (rezerwacje, vouchery, newsletter, zapisy na warsztaty),
+  // np. Google Apps Script NA KONCIE ŻONY. Każde zgłoszenie ma pole „typ”.
+  // Pusty = tryb demonstracyjny: formularze działają, ale nic nie jest wysyłane.
+  skryptUrl: '',
   telefon: '500 600 700',
 
   // id = do wyboru z lupy (data-zabieg); min = czas trwania
@@ -19,4 +20,21 @@ window.KOTHE = {
   godziny: { 0: null, 1: [10, 19], 2: [10, 19], 3: [10, 19], 4: [10, 19], 5: [10, 19], 6: [9, 14] },
   krokMin: 30,        // co ile minut można zacząć wizytę
   dniDoPrzodu: 42,    // jak daleko w przód można rezerwować
+
+  vouchery: { wysylkaPoczta: 15 },
+
+  // warsztaty automasażu: pusta lista terminów = „wkrótce” + zapis na listę chętnych
+  warsztaty: {
+    cena: 220,
+    terminy: [
+      // { data: '2027-01-18', godzina: '17:00', miejsca: 6, wolne: 4 },
+    ],
+  },
+
+  // popup z kodem na pierwszy masaż (pokazuje się raz, po kilku sekundach).
+  // Podgląd przy wyłączonym: dopisz do adresu ?popup=1
+  popup: { wlaczony: false, rabat: '−15%', kod: 'PIERWSZY15', poSekundach: 12 },
+
+  // przełącznik wersji A/B w rogu – tylko na czas wybierania wyglądu
+  przelacznikWersji: true,
 };

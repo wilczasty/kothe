@@ -24,7 +24,7 @@
   function wypelnij(okaz) {
     const z = okaz.dataset.zabieg;
     // kolory okazu przechodzą na lupę i opis
-    ['--kolor', '--jasny'].forEach(v => uklad.style.setProperty(v, okaz.style.getPropertyValue(v)));
+    ['--kolor', '--jasny'].forEach(v => uklad.style.setProperty(v, getComputedStyle(okaz).getPropertyValue(v)));
     wnetrze.replaceChildren(ilustracja(z));
     const art = document.querySelector(`[data-zabieg-tresc="${z}"]`).cloneNode(true);
     art.removeAttribute('id');
@@ -125,15 +125,7 @@
         <path d="M270 80 C 230 110, 220 150, 250 200 C 262 170, 270 130, 270 80 Z"/>
         <path d="M30 230 C 70 210, 100 230, 110 310 H 30 Z"/>
       </g>
-      <g transform="translate(236 300) rotate(-18)">
-        <path d="M0 0 C 4 -40, 10 -80, 24 -120" fill="none" stroke="#4a2a20" stroke-width="1.6"/>
-        <g fill="#7c8a58" stroke="#4a2a20" stroke-width="1">
-          <ellipse cx="2" cy="-30" rx="5" ry="15" transform="rotate(38 2 -30)"/>
-          <ellipse cx="12" cy="-50" rx="5" ry="15" transform="rotate(-30 12 -50)"/>
-          <ellipse cx="14" cy="-78" rx="5" ry="15" transform="rotate(36 14 -78)"/>
-          <ellipse cx="24" cy="-100" rx="5" ry="15" transform="rotate(-28 24 -100)"/>
-        </g>
-      </g>`);
+      <use href="#znak" x="196" y="196" width="104" height="104" class="hero__dmuchawiec"/>`);
     hero.appendChild(baza);
   }
 
