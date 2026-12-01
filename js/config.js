@@ -37,7 +37,7 @@ window.KOTHE = {
 
   // voucher „w bibule”: karta w sekcji Vouchery najpierw zawinięta w bibułę ze sznurkiem i dmuchawcem,
   // klik rozwiązuje kokardę i rozkłada bibułę. Podgląd przy wyłączonym: dopisz do adresu ?koperta=1
-  kopertaVouchera: false,
+  kopertaVouchera: true,
 
   // przełącznik wersji A/B w rogu – tylko na czas wybierania wyglądu
   przelacznikWersji: true,
@@ -45,5 +45,6 @@ window.KOTHE = {
   // dodatki (js/dodatki.js) – lista włączonych, np. ['quiz', 'mapa']. Do wyboru: 'quiz' (dobierz zabieg), 'mapa' (mapa twarzy),
   // 'automasaz' (3 minuty automasażu), 'czymoge' (czy mogę przyjść?), 'seria' (co daje seria), 'polecenie' (poleć przyjaciółce).
   // Podgląd bez zmiany: dopisz do adresu ?dodatki=quiz,mapa  albo  ?dodatki=wszystkie
-  dodatki: [],
+  // 'czymoge' celowo wyłączone, dopóki żona nie sprawdzi przeciwwskazań (porady zdrowotne)
+  dodatki: ['quiz', 'mapa', 'automasaz', 'seria', 'polecenie'],
 };
