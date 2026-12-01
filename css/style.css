@@ -234,17 +234,17 @@ a { color: inherit; text-underline-offset: 3px; }
 }
 .lupa__raczka {
   /* zaczepiona w środku szkła i przesunięta wzdłuż osi 45° do zewnętrznej krawędzi obręczy (box-shadow 6px) –
-     dzięki temu oś rączki zawsze przechodzi przez środek koła, niezależnie od rozmiaru */
+     oś rączki zawsze przechodzi przez środek koła. Trzonek i tuleja to jeden SVG (viewBox 180×60, oś na y=30),
+     więc tuleja jest zawsze symetrycznie na trzonku – bez procentów liczonych od różnych pudełek. */
   position: absolute; width: 36%; height: 12%; left: 50%; top: 44%;
   transform-origin: 0 50%;
   transform: rotate(45deg) translateX(calc(var(--rozmiar) / 2 + 4px));
-  background: linear-gradient(var(--raczka-1), var(--raczka-2));
-  border: 3px solid var(--tekst); border-radius: 0 999px 999px 0;
 }
-.lupa__raczka::before {
-  content: ""; position: absolute; left: -3px; top: -14%; width: 22%; height: 128%;
-  background: var(--ton); border: 3px solid var(--tekst); border-radius: 5px;
-}
+.lupa__raczka svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.lupa__trzonek, .lupa__tuleja { stroke: var(--tekst); stroke-width: 3px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.lupa__trzonek { fill: url(#raczka-grad); }
+.lupa__tuleja { fill: var(--ton); }
+#raczka-grad stop:first-child { stop-color: var(--raczka-1); } #raczka-grad stop:last-child { stop-color: var(--raczka-2); }
 .lupa__wnetrze { position: absolute; inset: 0; transform-origin: center; }
 .lupa__wnetrze .ilustracja { width: 100%; height: 100%; display: block; transition: transform .3s ease-out; }
 
@@ -670,8 +670,8 @@ body.lupa-otwarta .przelacznik { display: none; }
 [data-wersja="b"] .warsztaty__karta { background: #fff; box-shadow: 0 30px 60px -36px color-mix(in srgb, var(--ton) 80%, transparent); }
 [data-wersja="b"] .newsletter__ramka { background: linear-gradient(135deg, var(--ton-jasny), #eef2f6); }
 [data-wersja="b"] .lupa__szklo { border-color: var(--ton); box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--ton), 0 30px 60px -20px rgba(77,63,56,.5); }
-[data-wersja="b"] .lupa__raczka, [data-wersja="b"] .lupa__raczka::before { border-color: var(--ton); }
-[data-wersja="b"] .lupa__raczka::before { background: var(--roz); }
+[data-wersja="b"] .lupa__trzonek, [data-wersja="b"] .lupa__tuleja { stroke: var(--ton); }
+[data-wersja="b"] .lupa__tuleja { fill: var(--roz); }
 [data-wersja="b"] .lupa-warstwa { background: rgba(143, 163, 181, .45); }
 [data-wersja="b"] .bon { border-radius: 22px; }
 [data-wersja="b"] .opinia { border-top-color: var(--roz); border-top-width: 3px; }

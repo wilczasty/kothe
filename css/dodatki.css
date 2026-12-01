@@ -62,10 +62,13 @@
   position: absolute; width: 30px; height: 30px; translate: -50% -50%; padding: 0; border: 0; border-radius: 50%;
   background: transparent; cursor: pointer;
 }
-.dod-mapa__punkt::before, .dod-mapa__punkt::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--akcent); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
-.dod-mapa__punkt::after { inset: 0; background: none; border: 2px solid var(--akcent); box-shadow: none; animation: dodPuls 2.4s ease-out infinite; }
+/* kropki niebieskie, nie czerwone – czerwone kojarzyły się z wypryskami */
+.dod-mapa { --punkt: #6f93b8; --punkt-wybrany: #3f6a96; }
+[data-wersja="f"] .dod-mapa { --punkt: #8fb0d2; --punkt-wybrany: #5d86b0; }
+.dod-mapa__punkt::before, .dod-mapa__punkt::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--punkt); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+.dod-mapa__punkt::after { inset: 0; background: none; border: 2px solid var(--punkt); box-shadow: none; animation: dodPuls 2.4s ease-out infinite; }
 .dod-mapa__punkt:nth-of-type(2n)::after { animation-delay: -1.2s; }
-.dod-mapa__punkt[aria-pressed="true"]::before { inset: 4px; background: var(--wyroznienie); }
+.dod-mapa__punkt[aria-pressed="true"]::before { inset: 4px; background: var(--punkt-wybrany); }
 @keyframes dodPuls { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
 .dod-mapa__dymek {
   position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 4px; white-space: nowrap; pointer-events: none;
