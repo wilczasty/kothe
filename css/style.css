@@ -330,16 +330,19 @@ a { color: inherit; text-underline-offset: 3px; }
 /* ---------- bony ---------- */
 .bony { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
 .bon {
-  position: relative; overflow: hidden;
+  position: relative; overflow: hidden; container-type: inline-size;
   aspect-ratio: 1.65; border-radius: 6px;
   background: var(--bon-tlo); color: var(--bon-tekst);
   display: flex; flex-direction: column; justify-content: center; padding: 0 9%;
   box-shadow: 0 30px 50px -28px color-mix(in srgb, var(--tekst) 60%, transparent);
   transform: rotate(-3deg);
 }
-.bon__liscie { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bon__dmuchawiec { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--bon-kropka); opacity: .9; }
+.bon__nasionko { animation: bonNasionko 6s ease-in-out infinite; animation-delay: calc(var(--i) * -1.1s); }
+@keyframes bonNasionko { 0%, 100% { translate: 0 0; } 50% { translate: 3px -4px; } }
+@media (prefers-reduced-motion: reduce) { .bon__nasionko { animation: none; } }
 .bon__znak { width: 44px; height: 44px; position: relative; color: var(--bon-kropka); margin-left: -6px; }
-.bon__marka { position: relative; font-size: 3.4rem; margin-bottom: 4px; }
+.bon__marka { position: relative; font-size: min(3.4rem, 10.5cqw); margin-bottom: 4px; }
 .bon__marka .kropka { color: var(--bon-kropka); }
 .bon__haslo { position: relative; font-size: .62rem; letter-spacing: .36em; text-transform: uppercase; opacity: .85; }
 .bon__tytul { position: relative; margin-top: 14%; font-size: .9rem; letter-spacing: .3em; text-transform: uppercase; }
