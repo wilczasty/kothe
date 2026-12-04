@@ -864,3 +864,13 @@ body.lupa-otwarta .przelacznik { display: none; }
 .przelacznik__obraz { display: contents; }
 .przelacznik__obraz > span { margin: 0 6px 0 10px; opacity: .75; }
 @media (max-width: 480px) { .przelacznik__obraz > span { display: none; } .przelacznik { flex-wrap: wrap; max-width: calc(100vw - 24px); } }
+
+/* wariant „dojrzałych” ilustracji zabiegów (?zabiegi=dojrzale, generator: narzedzia/zabiegi-dojrzale.py) */
+.ilustracja--d .d-opaska { fill: color-mix(in srgb, var(--kolor, var(--akcent)) 18%, #fffaf5); }
+.ilustracja--d .d-recznik { fill: #fbf6ef; }
+.ilustracja--d .d-recznik-2 { fill: none; }
+.d-akcent { fill: var(--kolor, var(--akcent)); }
+.d-akcent-kreska { stroke: var(--kolor, var(--akcent)); }
+.d-akcent-jasny { fill: color-mix(in srgb, var(--kolor, var(--akcent)) 30%, #fff); }
+.d-tasma { stroke: color-mix(in srgb, var(--kolor, var(--akcent)) 28%, #f7e6d6); }
+.lupa__wnetrze .ilustracja__tlo-d { animation: none; }

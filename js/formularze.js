@@ -150,5 +150,17 @@
         history.replaceState(null, '', u);
       });
     });
+    const z = document.documentElement.dataset.zabiegi;
+    przel.querySelectorAll('[data-zabiegi-link]').forEach(a => {
+      if (a.dataset.zabiegiLink === z) a.setAttribute('aria-current', 'true');
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.documentElement.dataset.zabiegi = a.dataset.zabiegiLink;
+        przel.querySelectorAll('[data-zabiegi-link]').forEach(x => x.toggleAttribute('aria-current', x === a));
+        const u = new URL(location.href); u.searchParams.set('zabiegi', a.dataset.zabiegiLink);
+        history.replaceState(null, '', u);
+        window.dispatchEvent(new Event('kothe:zabiegi'));
+      });
+    });
   }
 })();

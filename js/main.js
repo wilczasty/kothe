@@ -13,9 +13,11 @@
   let aktywny = null;   // przycisk okazu, który jest pod lupą
   let trwa = false;     // animacja w toku
 
+  // wariant rysunków: <html data-zabiegi="proste|dojrzale"> (dojrzałe = szablony z końcówką -d)
   function ilustracja(zabieg) {
-    const baza = document.getElementById('ilustracja-baza').content.cloneNode(true);
-    const rys = document.getElementById('zabieg-rys-' + zabieg).content.querySelector('svg');
+    const d = document.documentElement.dataset.zabiegi === 'dojrzale' ? '-d' : '';
+    const baza = document.getElementById('ilustracja-baza' + d).content.cloneNode(true);
+    const rys = document.getElementById('zabieg-rys-' + zabieg + d).content.querySelector('svg');
     const cel = baza.querySelector('.ilustracja__zabieg');
     [...rys.children].forEach(el => cel.appendChild(el.cloneNode(true)));
     return baza;
@@ -108,7 +110,9 @@
   }
 
   // miniatury na tablicach atlasu (statyczne – ruch jest dopiero pod lupą)
-  okazy.forEach(o => o.querySelector('.okaz__winieta').appendChild(ilustracja(o.dataset.zabieg)));
+  const rysujOkazy = () => okazy.forEach(o => o.querySelector('.okaz__winieta').replaceChildren(ilustracja(o.dataset.zabieg)));
+  rysujOkazy();
+  window.addEventListener('kothe:zabiegi', rysujOkazy);
 
   okazy.forEach(o => o.addEventListener('click', () => otworz(o)));
   opis.querySelector('.opis__zamknij').addEventListener('click', zamknij);
