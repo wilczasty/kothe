@@ -13,10 +13,11 @@
   let aktywny = null;   // przycisk okazu, który jest pod lupą
   let trwa = false;     // animacja w toku
 
-  // wariant rysunków: <html data-zabiegi="proste|dojrzale"> (dojrzałe = szablony z końcówką -d)
+  // wariant rysunków: <html data-zabiegi="proste|dojrzale|anatomia"> (szablony z końcówką -d; anatomia = baza -a z mięśniami)
   function ilustracja(zabieg) {
-    const d = document.documentElement.dataset.zabiegi === 'dojrzale' ? '-d' : '';
-    const baza = document.getElementById('ilustracja-baza' + d).content.cloneNode(true);
+    const w = document.documentElement.dataset.zabiegi;
+    const d = w === 'dojrzale' || w === 'anatomia' ? '-d' : '';
+    const baza = document.getElementById('ilustracja-baza' + (w === 'anatomia' ? '-a' : d)).content.cloneNode(true);
     const rys = document.getElementById('zabieg-rys-' + zabieg + d).content.querySelector('svg');
     const cel = baza.querySelector('.ilustracja__zabieg');
     [...rys.children].forEach(el => cel.appendChild(el.cloneNode(true)));
